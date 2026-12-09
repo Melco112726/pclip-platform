@@ -110,7 +110,7 @@
   }
   .actor-code   { background: rgba(31, 78, 121, 0.12); color: var(--primary); border-color: rgba(31, 78, 121, 0.25); }
   .actor-tpl    { background: var(--accent-surface); color: var(--accent); border-color: rgba(15, 118, 110, 0.28); }
-  .actor-human  { background: rgba(147, 51, 234, 0.11); color: #7e22ce; border-color: rgba(147, 51, 234, 0.25); }
+  .actor-human  { background: rgba(147, 51, 234, 0.14); color: var(--chart-5, #9333ea); border-color: rgba(147, 51, 234, 0.30); }
   .actor-ai     { background: var(--warning-surface); color: var(--warning); border-color: rgba(217, 119, 6, 0.30); }
 
   .tag-img  { background: rgba(15, 118, 110, 0.10); color: var(--accent); padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; }
@@ -166,7 +166,7 @@
   .stores-col {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 18px;
     z-index: 3;
   }
   .col-head {
@@ -187,7 +187,7 @@
     cursor: pointer;
     transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
   }
-  .store-card.ext { border-left-color: #7e22ce; }
+  .store-card.ext { border-left-color: var(--chart-5, #9333ea); }
   .store-card.rule-store { border-left-color: var(--destructive); }
   .store-card.api-store { border-left-color: var(--warning); }
   .store-name {
@@ -213,7 +213,7 @@
     font-weight: 600;
     color: var(--primary);
   }
-  .store-card.ext .store-kind { color: #7e22ce; }
+  .store-card.ext .store-kind { color: var(--chart-5, #9333ea); }
 
   /* Right area: layered flow (middle step + right output) */
   .layers-col {
@@ -331,6 +331,8 @@
     font-size: 11px;
     font-weight: 600;
     color: var(--card-foreground);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .write-pill {
     font-size: 10px;
@@ -574,7 +576,7 @@
           </div>
           <div class="out-card" data-for="s3">
             <div class="out-title">产出</div>
-            <div class="out-text">/、/model、/evaluation、/cases、/about</div>
+            <div class="out-text">首页 / 模型 / 测试 / 案例 / 关于（5 页）</div>
           </div>
         </div>
 
@@ -593,7 +595,7 @@
           </div>
           <div class="out-card" data-for="s4">
             <div class="out-title">产出</div>
-            <div class="out-text">/resources 与 /resources/[id]</div>
+            <div class="out-text">资源列表页 + 四图对照详情页</div>
           </div>
         </div>
 
@@ -613,7 +615,7 @@
           </div>
           <div class="out-card" data-for="s5">
             <div class="out-title">产出</div>
-            <div class="out-text">/metrics 及 3 个专项指标子页</div>
+            <div class="out-text">指标总览 + 3 个专项指标子页</div>
           </div>
         </div>
       </div>
