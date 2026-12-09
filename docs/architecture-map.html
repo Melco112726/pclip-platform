@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>象形文字文化教育智能平台（PCLIP）· 一期架构总图</title>
+<title>象形文字文化教育智能平台（PCLIP）· 一期架构总图（已冻结）</title>
 <style>
   :root {
     --background: #ffffff;
@@ -415,7 +415,7 @@
 <div class="map-root">
   <!-- 一句话目标与图例 -->
   <div class="goal-box">
-    <div class="goal-kicker">PCLIP · 一期架构总图（按「暂无数据 / 演示模板」模式设计）</div>
+    <div class="goal-kicker">PCLIP · 一期架构总图 · 已冻结（2026-12-09）</div>
     <div class="goal-text">一句话目标：评审专家或老师打开网址，无需配置环境，即可选一个示范概念走通「四图对照 → 三类原始指标 → 活动设计 → 匿名任务演示 → 学习报告」，且每处数据真假与接入状态一目了然。</div>
     <div class="goal-sub">三列结构：左列是所有数据仓库与规则来源 → 中列按 4 层从上往下加工展示 → 右列是产出与回写闭环。点击或悬停任意卡片可高亮关联链路。</div>
     <div class="legend-bar">
@@ -433,7 +433,7 @@
         <span class="tag-data">数据</span>
       </div>
       <div class="legend-group">
-        <span class="pending-note">橙底块：拍板前待确认项</span>
+        <span class="pending-note">橙底块：待实验室确认的专业口径</span>
       </div>
     </div>
   </div>
@@ -520,9 +520,8 @@
               <span class="inp"><span class="tag-data">数据</span>源表/占位 ← 源表模板</span>
               <span class="inp"><span class="tag-img">图像</span>四类图 ← 资产包</span>
             </div>
-            <div class="step-body">生成规范的演示概念与矢量占位图，每条记录强挂状态标签；未来直接替换真实 Excel 与图片。</div>
+            <div class="step-body">建立示范概念 A / B / C（占位示例），统一标「演示数据（非真实研究结果）」。配带资源编号的四类图像矢量占位框。A 四图与三类指标展示结构齐全，B 缺东巴文图与客观指标，C 标「待专家审核」。</div>
             <div class="step-fail">失败处理：缺字段原样留空并列清单，绝不猜文件名或补假数。</div>
-            <div class="step-pending">待拍板：演示用「1 完整 + 2 缺态」还是全空框模板？</div>
           </div>
           <div class="out-card" data-for="s1">
             <div class="out-title">产出</div>
@@ -570,9 +569,10 @@
               <span class="inp"><span class="tag-data">数据</span>核实统计 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-rule">规则</span>学术风格与声明 ← 红线词典</span>
             </div>
-            <div class="step-body">吸收师兄站清晰叙事：首页四步流程图 + 核心模块入口 + 模型架构页、待开展测试页与关于页。</div>
+            <div class="step-body">桌面端一行导航：首页 / 资源库 / 指标体系 / 应用体验 / 模型技术 / 测试案例 / 关于。测试案例保留测试与案例两页。</div>
+            <div class="step-body">象形文字文化教育智能平台（PCLIP）署名儿童文化与脑智实验室，页脚提供数据与隐私声明链接、「V1.0 演示原型」及联系方式占位。</div>
+            <div class="step-body">模型与技术页为图片上传及真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
             <div class="step-fail">失败处理：无真实成果时展示规范「规划中/待开展」卡片。</div>
-            <div class="step-pending">待拍板：顶栏用精简 7 项命名还是再收窄？</div>
           </div>
           <div class="out-card" data-for="s3">
             <div class="out-title">产出</div>
@@ -609,9 +609,9 @@
               <span class="inp"><span class="tag-data">数据</span>主观/客观/复杂度 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-rule">规则</span>禁合总分/禁红绿灯 ← 红线词典</span>
             </div>
-            <div class="step-body">三类指标分栏独立出图并配同步数据表，注明量尺、单位、算法版本、样本量与口径说明卡。</div>
+            <div class="step-body">三类指标独立展示。示范概念 A 的通用图表和同步表格显著标「示意占位值，非真实研究结论」。指标总览、资源详情及测试与应用页分指标设置「口径与方法说明卡」。</div>
             <div class="step-fail">失败处理：null 值标注「暂无数据」，绝不画成 0。</div>
-            <div class="step-pending">待拍板：附录 B 未定口径一律标「待实验室确认」</div>
+            <div class="step-pending">附录 B 未定内容显示「待实验室专业口径确认」。禁用「越高越好」和红绿灯评价。</div>
           </div>
           <div class="out-card" data-for="s5">
             <div class="out-title">产出</div>
@@ -630,27 +630,46 @@
         <div class="step-row">
           <div class="step-card" data-node="s6" data-reads="st-json,st-adapter,st-rules">
             <div class="step-top">
-              <span class="step-name">6. 资源分析体验与活动设计</span>
-              <span class="step-actors"><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
+              <span class="step-name">6. 资源特征分析体验</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
             </div>
             <div class="step-inputs">
               <span class="inp"><span class="tag-data">数据</span>所选概念指标 ← 静态 JSON 库</span>
-              <span class="inp"><span class="tag-rule">规则</span>analyze/design 适配器 ← AI 接口层</span>
+              <span class="inp"><span class="tag-rule">规则</span>analyzeResource 适配器 ← AI 接口层</span>
             </div>
-            <div class="step-body">读取选定概念的指标摘要；按年龄段/目标/时长/场景匹配活动模板，显式标「预置演示方案」。</div>
-            <div class="step-fail">失败处理：二期 API 报错时自动回退演示模板并友好提示。</div>
-            <div class="step-pending">待拍板：年龄段是否按 3–4 / 4–5 / 5–6 / 6–7 岁设？</div>
+            <div class="step-body">展示所选概念的已有指标和缺失提示。图片上传与真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
+            <div class="step-fail">失败处理：未来 API 调用失败时提示并回到已有数据摘要。</div>
           </div>
           <div class="out-card" data-for="s6">
             <div class="out-title">产出</div>
-            <div class="out-text">特征分析摘要 + 情境化活动方案</div>
+            <div class="out-text">资源特征摘要</div>
           </div>
         </div>
 
         <div class="step-row">
-          <div class="step-card" data-node="s7" data-reads="st-assets,st-tpl,st-adapter,st-rules" data-writes="st-session">
+          <div class="step-card" data-node="s7" data-reads="st-json,st-tpl,st-adapter">
             <div class="step-top">
-              <span class="step-name">7. 匿名儿童学习任务演示</span>
+              <span class="step-name">7. 情境化教育活动设计</span>
+              <span class="step-actors"><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>所选概念与参数 ← 资源分析 / 访客选择</span>
+              <span class="inp"><span class="tag-rule">规则</span>活动方案 ← 模板库</span>
+              <span class="inp"><span class="tag-rule">规则</span>designActivity 适配器 ← AI 接口层</span>
+            </div>
+            <div class="step-body">年龄段为 3–4 岁（小班）、4–5 岁（中班）、5–6 岁（大班）、6–7 岁（幼小衔接）。场景为学校（幼儿园）、家庭、社会（博物馆）。按条件匹配活动模板，标「模拟演示（预置结果）」。</div>
+            <div class="step-fail">失败处理：无完全匹配时展示通用模板并说明适用范围。</div>
+          </div>
+          <div class="out-card" data-for="s7">
+            <div class="out-title">产出</div>
+            <div class="out-text">情境化教育活动方案</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s8" data-reads="st-assets,st-tpl,st-adapter,st-rules" data-writes="st-session">
+            <div class="step-top">
+              <span class="step-name">8. 匿名儿童学习任务演示</span>
               <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-tpl">预置模板</span></span>
             </div>
             <div class="step-inputs">
@@ -660,7 +679,7 @@
             <div class="step-body">生成匿名演示编号，前端交互演示符号匹配与情境迁移，不采集姓名、学校或任何可识别信息。</div>
             <div class="step-fail">失败处理：未答完支持按缺项展示或返回补做。</div>
           </div>
-          <div class="out-card" data-for="s7">
+          <div class="out-card" data-for="s8">
             <div class="out-title">产出</div>
             <div class="out-text">匿名答题轨迹记录</div>
             <div class="write-pill">写入：匿名会话状态</div>
@@ -668,19 +687,19 @@
         </div>
 
         <div class="step-row">
-          <div class="step-card" data-node="s8" data-reads="st-session,st-tpl,st-adapter,st-rules">
+          <div class="step-card" data-node="s9" data-reads="st-session,st-tpl,st-adapter,st-rules">
             <div class="step-top">
-              <span class="step-name">8. 学习表现报告与回环跳转</span>
+              <span class="step-name">9. 学习表现报告与回环跳转</span>
               <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
             </div>
             <div class="step-inputs">
               <span class="inp"><span class="tag-data">数据</span>匿名作答 ← 匿名会话状态</span>
               <span class="inp"><span class="tag-rule">规则</span>禁诊断红线 ← 红线词典</span>
             </div>
-            <div class="step-body">呈现前/中/后测示意对比与教育支持建议，支持一键回跳资源库/活动设计形成完整闭环。</div>
+            <div class="step-body">呈现前测、过程、后测的报告结构、任务完成情况与教育支持建议，可返回资源库或活动设计页。正式任务答案、测评维度与计分待实验室确认后启用。</div>
             <div class="step-fail">失败处理：直接访问时提供「载入预置演示报告」入口。</div>
           </div>
-          <div class="out-card" data-for="s8">
+          <div class="out-card" data-for="s9">
             <div class="out-title">产出</div>
             <div class="out-text">匿名学习演示报告（附演示标签）</div>
           </div>
@@ -695,22 +714,21 @@
         </div>
 
         <div class="step-row">
-          <div class="step-card" data-node="s9" data-reads="st-json,st-rules" data-writes="st-dist">
+          <div class="step-card" data-node="s10" data-reads="st-json,st-rules" data-writes="st-dist">
             <div class="step-top">
-              <span class="step-name">9. 全站自检、静态构建与部署</span>
+              <span class="step-name">10. 全站自检、静态构建与部署</span>
               <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-human">人工审核</span></span>
             </div>
             <div class="step-inputs">
               <span class="inp"><span class="tag-data">数据</span>静态 JSON 与全站代码 ← 上游全部</span>
               <span class="inp"><span class="tag-rule">规则</span>11 项验收标准 ← 红线词典</span>
             </div>
-            <div class="step-body">运行数据校验 + <code>next build</code> 静态导出，核对无死链、无隐私泄露、桌面/平板/手机可读；推 GitHub Pages 自动上线。</div>
+            <div class="step-body">运行数据校验与 <code>next build</code> 静态导出，检查链接、隐私及多端可读性。阶段 05 由 GitHub Actions 将公开仓库 <code>Melco112726/pclip-platform</code> 发布到 GitHub Pages。</div>
             <div class="step-fail">失败处理：任一校验失败阻断发布，保留线上旧版本。</div>
-            <div class="step-pending">待拍板：GitHub 仓库名（如 pclip-platform）是否公开？</div>
           </div>
-          <div class="out-card" data-for="s9">
+          <div class="out-card" data-for="s10">
             <div class="out-title">产出</div>
-            <div class="out-text">在线网址 + 验收清单 + README</div>
+            <div class="out-text">计划网址 https://melco112726.github.io/pclip-platform/，以及验收清单与 README</div>
             <div class="write-pill">写入：静态发布产物</div>
           </div>
         </div>
@@ -745,16 +763,16 @@
       <ul class="cross-list">
         <li>Next.js App Router + TS + Tailwind + Recharts</li>
         <li>静态导出 <code>output: "export"</code>，兼容 <code>basePath</code></li>
-        <li>集中式 Design Tokens，后续改 UI 零返工</li>
-        <li>GitHub Actions 自动推 GitHub Pages（Melco112726）</li>
-        <li>100% 静态产物，随时可零改代码挂 Cloudflare Pages</li>
+        <li>纸白底与留白，深靛蓝导航和标题，青绿资源标签，暖橙状态提示</li>
+        <li>儿童学习任务演示页使用更大字号、圆角卡片和温和的交互反馈</li>
+        <li>静态产物兼容 Cloudflare Pages</li>
       </ul>
     </div>
   </div>
 
   <div class="hint-foot">
     <span>操作提示：鼠标移到左侧仓库或中间环节卡可高亮对应虚线链路；点击锁定，再点空白处取消。</span>
-    <span>唯一依据文档：docs/设计.md · 待确认清单：docs/一期拍板清单.md</span>
+    <span><a href="设计.md">一期设计（唯一开发依据）</a> · <a href="一期拍板清单.md">一期拍板记录（10 项已确认）</a></span>
   </div>
 </div>
 
