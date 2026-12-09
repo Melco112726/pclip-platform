@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>象形文字文化教育智能平台（PCLIP）· 一期架构总图</title>
+<style>
+  :root {
+    --background: #ffffff;
+    --foreground: #182230;
+    --muted: #f3f5f8;
+    --muted-foreground: #5c6b7e;
+    --card: #ffffff;
+    --card-foreground: #182230;
+    --secondary: #eef2f6;
+    --border: #d8e0ea;
+    --primary: #1f4e79;
+    --primary-foreground: #ffffff;
+    --accent: #0f766e;
+    --accent-surface: rgba(15, 118, 110, 0.10);
+    --info: #2563eb;
+    --success: #15803d;
+    --warning: #c2590c;
+    --warning-surface: rgba(217, 119, 6, 0.12);
+    --destructive: #b91c1c;
+    --destructive-surface: rgba(185, 28, 28, 0.10);
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .map-root {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Goal & legend strip */
+  .goal-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .goal-kicker {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .goal-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-foreground);
+  }
+  .goal-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-label {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  /* Actor & type badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .actor-code   { background: rgba(31, 78, 121, 0.12); color: var(--primary); border-color: rgba(31, 78, 121, 0.25); }
+  .actor-tpl    { background: var(--accent-surface); color: var(--accent); border-color: rgba(15, 118, 110, 0.28); }
+  .actor-human  { background: rgba(147, 51, 234, 0.11); color: #7e22ce; border-color: rgba(147, 51, 234, 0.25); }
+  .actor-ai     { background: var(--warning-surface); color: var(--warning); border-color: rgba(217, 119, 6, 0.30); }
+
+  .tag-img  { background: rgba(15, 118, 110, 0.10); color: var(--accent); padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .tag-rule { background: rgba(185, 28, 28, 0.09); color: var(--destructive); padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .tag-data { background: rgba(37, 99, 235, 0.10); color: var(--info); padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+
+  .pending-note {
+    color: var(--warning);
+    font-weight: 600;
+  }
+
+  /* Main 3-column interactive canvas */
+  .canvas-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 152px 34px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  svg#wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1.3;
+    stroke-dasharray: 4 3;
+    transition: stroke 0.15s, stroke-width 0.15s, opacity 0.15s;
+  }
+  .wire.writeback {
+    stroke: var(--accent);
+    stroke-dasharray: 2 3;
+    opacity: 0.45;
+  }
+  .canvas-wrap.has-focus .wire { opacity: 0.10; }
+  .canvas-wrap.has-focus .wire.active {
+    opacity: 1;
+    stroke: var(--primary);
+    stroke-width: 2.2;
+    stroke-dasharray: none;
+  }
+  .canvas-wrap.has-focus .wire.writeback.active {
+    stroke: var(--accent);
+  }
+
+  /* Left column: stores */
+  .stores-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 3;
+  }
+  .col-head {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    letter-spacing: 0.05em;
+    padding: 0 2px 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2px;
+  }
+  .store-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 8px 9px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  }
+  .store-card.ext { border-left-color: #7e22ce; }
+  .store-card.rule-store { border-left-color: var(--destructive); }
+  .store-card.api-store { border-left-color: var(--warning); }
+  .store-name {
+    font-weight: 700;
+    font-size: 11.5px;
+    color: var(--card-foreground);
+    margin-bottom: 2px;
+  }
+  .store-desc {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    line-height: 1.35;
+  }
+  .store-meta {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .store-kind {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .store-card.ext .store-kind { color: #7e22ce; }
+
+  /* Right area: layered flow (middle step + right output) */
+  .layers-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3;
+  }
+  .layer-group {
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .layer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .layer-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .layer-trigger {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .step-name {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--card-foreground);
+  }
+  .step-actors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .step-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+  .step-inputs span.inp {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .step-body {
+    font-size: 11px;
+    color: var(--card-foreground);
+  }
+  .step-fail {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+  .step-pending {
+    font-size: 10.5px;
+    background: var(--warning-surface);
+    color: var(--warning);
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .out-card {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    transition: border-color 0.15s, opacity 0.15s;
+  }
+  .out-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    letter-spacing: 0.04em;
+  }
+  .out-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--card-foreground);
+  }
+  .write-pill {
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-surface);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  /* Focus highlighting */
+  .canvas-wrap.has-focus .store-card,
+  .canvas-wrap.has-focus .step-card,
+  .canvas-wrap.has-focus .out-card {
+    opacity: 0.34;
+  }
+  .canvas-wrap.has-focus .store-card.active,
+  .canvas-wrap.has-focus .step-card.active,
+  .canvas-wrap.has-focus .out-card.active {
+    opacity: 1;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(31, 78, 121, 0.15);
+  }
+
+  /* Cross-cutting components */
+  .cross-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cross-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cross-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--card-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cross-list {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .hint-foot {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .canvas-wrap {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    svg#wires, .wire-gutter { display: none; }
+    .step-row { grid-template-columns: 1fr; }
+    .cross-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="map-root">
+  <!-- 一句话目标与图例 -->
+  <div class="goal-box">
+    <div class="goal-kicker">PCLIP · 一期架构总图（按「暂无数据 / 演示模板」模式设计）</div>
+    <div class="goal-text">一句话目标：评审专家或老师打开网址，无需配置环境，即可选一个示范概念走通「四图对照 → 三类原始指标 → 活动设计 → 匿名任务演示 → 学习报告」，且每处数据真假与接入状态一目了然。</div>
+    <div class="goal-sub">三列结构：左列是所有数据仓库与规则来源 → 中列按 4 层从上往下加工展示 → 右列是产出与回写闭环。点击或悬停任意卡片可高亮关联链路。</div>
+    <div class="legend-bar">
+      <div class="legend-group">
+        <span class="legend-label">执行者：</span>
+        <span class="badge actor-code">程序</span>
+        <span class="badge actor-tpl">预置模板</span>
+        <span class="badge actor-human">人工审核</span>
+        <span class="badge actor-ai">AI接口（二期预留）</span>
+      </div>
+      <div class="legend-group">
+        <span class="legend-label">输入类型：</span>
+        <span class="tag-img">图像</span>
+        <span class="tag-rule">规则/模板</span>
+        <span class="tag-data">数据</span>
+      </div>
+      <div class="legend-group">
+        <span class="pending-note">橙底块：拍板前待确认项</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三列主图区 -->
+  <div class="canvas-wrap" id="canvas">
+    <svg id="wires"></svg>
+
+    <!-- 左列：仓库（来源） -->
+    <div class="stores-col">
+      <div class="col-head">来源与仓库（左列）</div>
+
+      <div class="store-card ext" data-node="st-excel">
+        <div class="store-name">实验室源表模板</div>
+        <div class="store-desc">Excel 7 表：概念、符号、对应、主观/客观/复杂度、来源</div>
+        <div class="store-meta"><span class="store-kind">外部</span><span>人工/模板</span></div>
+      </div>
+
+      <div class="store-card ext" data-node="st-assets">
+        <div class="store-name">图像资产包</div>
+        <div class="store-desc">实物/甲骨文/东巴文/简体字图（一期为编号占位示意）</div>
+        <div class="store-meta"><span class="store-kind">外部</span><span>人工/占位</span></div>
+      </div>
+
+      <div class="store-card rule-store" data-node="st-rules">
+        <div class="store-name">红线与状态词典</div>
+        <div class="store-desc">5 类真实性标签、禁 0 代 null、禁演变误写与诊断词</div>
+        <div class="store-meta"><span class="store-kind">内部规则</span><span>人工锁死</span></div>
+      </div>
+
+      <div class="store-card" data-node="st-json">
+        <div class="store-name">校验后静态 JSON 库</div>
+        <div class="store-desc">全站唯一可信数据源（data/*.json）</div>
+        <div class="store-meta"><span class="store-kind">内部</span><span>写入：校验构建</span></div>
+      </div>
+
+      <div class="store-card" data-node="st-tpl">
+        <div class="store-name">活动与任务模板库</div>
+        <div class="store-desc">情境活动预置方案、匿名演示题与报告结构</div>
+        <div class="store-meta"><span class="store-kind">内部</span><span>人工/模板</span></div>
+      </div>
+
+      <div class="store-card api-store" data-node="st-adapter">
+        <div class="store-name">AI 适配器接口层</div>
+        <div class="store-desc">5 个标准服务口（一期 demo，二期无缝换真 API）</div>
+        <div class="store-meta"><span class="store-kind">接口预留</span><span>开发预设</span></div>
+      </div>
+
+      <div class="store-card" data-node="st-session">
+        <div class="store-name">匿名演示会话状态</div>
+        <div class="store-desc">本次浏览临时作答记录，不存姓名/学校/照片</div>
+        <div class="store-meta"><span class="store-kind">临时内存</span><span>写入：任务演示</span></div>
+      </div>
+
+      <div class="store-card" data-node="st-dist">
+        <div class="store-name">静态发布产物</div>
+        <div class="store-desc">Next.js 静态 out/ 网页包 + 验收清单与 README</div>
+        <div class="store-meta"><span class="store-kind">发布产物</span><span>写入：自检部署</span></div>
+      </div>
+    </div>
+
+    <!-- 中间连线通道 -->
+    <div class="wire-gutter"></div>
+
+    <!-- 中+右列：4 层环节卡与产出 -->
+    <div class="layers-col">
+      <div class="col-head">加工环节与流转（中列） → 产出与回写（右列）</div>
+
+      <!-- 第 1 层 -->
+      <div class="layer-group">
+        <div class="layer-head">
+          <span class="layer-title">第 1 层 · 原料与数据校验</span>
+          <span class="layer-trigger">平时维护 · 人工导入或生成模板后触发</span>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s1" data-reads="st-excel,st-assets,st-rules" data-writes="st-excel,st-assets">
+            <div class="step-top">
+              <span class="step-name">1. 原料整理与演示模板准备</span>
+              <span class="step-actors"><span class="badge actor-human">人工审核</span><span class="badge actor-code">程序</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-rule">规则</span>7表字段与命名 ← 红线词典</span>
+              <span class="inp"><span class="tag-data">数据</span>源表/占位 ← 源表模板</span>
+              <span class="inp"><span class="tag-img">图像</span>四类图 ← 资产包</span>
+            </div>
+            <div class="step-body">生成规范的演示概念与矢量占位图，每条记录强挂状态标签；未来直接替换真实 Excel 与图片。</div>
+            <div class="step-fail">失败处理：缺字段原样留空并列清单，绝不猜文件名或补假数。</div>
+            <div class="step-pending">待拍板：演示用「1 完整 + 2 缺态」还是全空框模板？</div>
+          </div>
+          <div class="out-card" data-for="s1">
+            <div class="out-title">产出</div>
+            <div class="out-text">规范 7 表模板 + 命名一致占位图包</div>
+            <div class="write-pill">写入：源表 / 资产包</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s2" data-reads="st-excel,st-assets,st-rules" data-writes="st-json">
+            <div class="step-top">
+              <span class="step-name">2. 规则校验与静态 JSON 构建</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>7表源数据 ← 源表模板</span>
+              <span class="inp"><span class="tag-img">图像</span>路径清单 ← 资产包</span>
+              <span class="inp"><span class="tag-rule">规则</span>红线断言 ← 红线词典</span>
+            </div>
+            <div class="step-body">自动校验：禁 0 替代 null、查图片存在性、查状态标签与隐私列、阻断跨量表/跨版本硬合并。</div>
+            <div class="step-fail">失败处理：阻断构建并精确报行号与字段名，交给人修正。</div>
+          </div>
+          <div class="out-card" data-for="s2">
+            <div class="out-title">产出</div>
+            <div class="out-text">全站唯一可信 JSON 数据层</div>
+            <div class="write-pill">写入：静态 JSON 库</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 2 层 -->
+      <div class="layer-group">
+        <div class="layer-head">
+          <span class="layer-title">第 2 层 · 专业资源与指标展示</span>
+          <span class="layer-trigger">访客随时浏览 · 纯静态渲染</span>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s3" data-reads="st-json,st-rules">
+            <div class="step-top">
+              <span class="step-name">3. 项目总览与学术门面</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>核实统计 ← 静态 JSON 库</span>
+              <span class="inp"><span class="tag-rule">规则</span>学术风格与声明 ← 红线词典</span>
+            </div>
+            <div class="step-body">吸收师兄站清晰叙事：首页四步流程图 + 核心模块入口 + 模型架构页、待开展测试页与关于页。</div>
+            <div class="step-fail">失败处理：无真实成果时展示规范「规划中/待开展」卡片。</div>
+            <div class="step-pending">待拍板：顶栏用精简 7 项命名还是再收窄？</div>
+          </div>
+          <div class="out-card" data-for="s3">
+            <div class="out-title">产出</div>
+            <div class="out-text">/、/model、/evaluation、/cases、/about</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s4" data-reads="st-json,st-assets,st-rules">
+            <div class="step-top">
+              <span class="step-name">4. 专业资源库与四图对照详情</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>概念/符号/映射 ← 静态 JSON 库</span>
+              <span class="inp"><span class="tag-img">图像</span>实物/甲骨/东巴/简体 ← 资产包</span>
+            </div>
+            <div class="step-body">搜索、按文字系统/指标/状态筛选；详情页四图放大对照并标注「概念对应说明（非演变谱系）」。</div>
+            <div class="step-fail">失败处理：缺图或裂图显示带资源编号的规范占位框。</div>
+          </div>
+          <div class="out-card" data-for="s4">
+            <div class="out-title">产出</div>
+            <div class="out-text">/resources 与 /resources/[id]</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s5" data-reads="st-json,st-rules">
+            <div class="step-top">
+              <span class="step-name">5. 三类原始指标独立可视化</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>主观/客观/复杂度 ← 静态 JSON 库</span>
+              <span class="inp"><span class="tag-rule">规则</span>禁合总分/禁红绿灯 ← 红线词典</span>
+            </div>
+            <div class="step-body">三类指标分栏独立出图并配同步数据表，注明量尺、单位、算法版本、样本量与口径说明卡。</div>
+            <div class="step-fail">失败处理：null 值标注「暂无数据」，绝不画成 0。</div>
+            <div class="step-pending">待拍板：附录 B 未定口径一律标「待实验室确认」</div>
+          </div>
+          <div class="out-card" data-for="s5">
+            <div class="out-title">产出</div>
+            <div class="out-text">/metrics 及 3 个专项指标子页</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 3 层 -->
+      <div class="layer-group">
+        <div class="layer-head">
+          <span class="layer-title">第 3 层 · 智能应用体验闭环</span>
+          <span class="layer-trigger">访客交互触发 · 一期预置模板 / 二期无缝换 AI</span>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s6" data-reads="st-json,st-adapter,st-rules">
+            <div class="step-top">
+              <span class="step-name">6. 资源分析体验与活动设计</span>
+              <span class="step-actors"><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>所选概念指标 ← 静态 JSON 库</span>
+              <span class="inp"><span class="tag-rule">规则</span>analyze/design 适配器 ← AI 接口层</span>
+            </div>
+            <div class="step-body">读取选定概念的指标摘要；按年龄段/目标/时长/场景匹配活动模板，显式标「预置演示方案」。</div>
+            <div class="step-fail">失败处理：二期 API 报错时自动回退演示模板并友好提示。</div>
+            <div class="step-pending">待拍板：年龄段是否按 3–4 / 4–5 / 5–6 / 6–7 岁设？</div>
+          </div>
+          <div class="out-card" data-for="s6">
+            <div class="out-title">产出</div>
+            <div class="out-text">特征分析摘要 + 情境化活动方案</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s7" data-reads="st-assets,st-tpl,st-adapter,st-rules" data-writes="st-session">
+            <div class="step-top">
+              <span class="step-name">7. 匿名儿童学习任务演示</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-tpl">预置模板</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-img">图像</span>刺激图 ← 图像资产包</span>
+              <span class="inp"><span class="tag-rule">规则</span>匹配/观察/迁移题 ← 模板库</span>
+            </div>
+            <div class="step-body">生成匿名演示编号，前端交互演示符号匹配与情境迁移，不采集姓名、学校或任何可识别信息。</div>
+            <div class="step-fail">失败处理：未答完支持按缺项展示或返回补做。</div>
+          </div>
+          <div class="out-card" data-for="s7">
+            <div class="out-title">产出</div>
+            <div class="out-text">匿名答题轨迹记录</div>
+            <div class="write-pill">写入：匿名会话状态</div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s8" data-reads="st-session,st-tpl,st-adapter,st-rules">
+            <div class="step-top">
+              <span class="step-name">8. 学习表现报告与回环跳转</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-tpl">预置模板</span><span class="badge actor-ai">AI接口（二期预留）</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>匿名作答 ← 匿名会话状态</span>
+              <span class="inp"><span class="tag-rule">规则</span>禁诊断红线 ← 红线词典</span>
+            </div>
+            <div class="step-body">呈现前/中/后测示意对比与教育支持建议，支持一键回跳资源库/活动设计形成完整闭环。</div>
+            <div class="step-fail">失败处理：直接访问时提供「载入预置演示报告」入口。</div>
+          </div>
+          <div class="out-card" data-for="s8">
+            <div class="out-title">产出</div>
+            <div class="out-text">匿名学习演示报告（附演示标签）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 4 层 -->
+      <div class="layer-group">
+        <div class="layer-head">
+          <span class="layer-title">第 4 层 · 全站验收与静态上线</span>
+          <span class="layer-trigger">开发验收 · 推送仓库自动发布</span>
+        </div>
+
+        <div class="step-row">
+          <div class="step-card" data-node="s9" data-reads="st-json,st-rules" data-writes="st-dist">
+            <div class="step-top">
+              <span class="step-name">9. 全站自检、静态构建与部署</span>
+              <span class="step-actors"><span class="badge actor-code">程序</span><span class="badge actor-human">人工审核</span></span>
+            </div>
+            <div class="step-inputs">
+              <span class="inp"><span class="tag-data">数据</span>静态 JSON 与全站代码 ← 上游全部</span>
+              <span class="inp"><span class="tag-rule">规则</span>11 项验收标准 ← 红线词典</span>
+            </div>
+            <div class="step-body">运行数据校验 + <code>next build</code> 静态导出，核对无死链、无隐私泄露、桌面/平板/手机可读；推 GitHub Pages 自动上线。</div>
+            <div class="step-fail">失败处理：任一校验失败阻断发布，保留线上旧版本。</div>
+            <div class="step-pending">待拍板：GitHub 仓库名（如 pclip-platform）是否公开？</div>
+          </div>
+          <div class="out-card" data-for="s9">
+            <div class="out-title">产出</div>
+            <div class="out-text">在线网址 + 验收清单 + README</div>
+            <div class="write-pill">写入：静态发布产物</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 横切组件 -->
+  <div class="cross-grid">
+    <div class="cross-card">
+      <div class="cross-title">外部接口预留 <span class="badge actor-ai">二期切换</span></div>
+      <ul class="cross-list">
+        <li><code>analyzeResource()</code> 资源特征解释</li>
+        <li><code>designActivity()</code> 活动方案生成</li>
+        <li><code>runLearningTask()</code> 任务反馈</li>
+        <li><code>evaluateLearning()</code> / <code>generateReport()</code></li>
+        <li>一期全走 <code>demo</code>，API 密钥严禁进前端</li>
+      </ul>
+    </div>
+    <div class="cross-card">
+      <div class="cross-title">真实性与学术红线 <span class="badge actor-code">4 检查点</span></div>
+      <ul class="cross-list">
+        <li>导入时：禁 0 代 null、查隐私列与来源</li>
+        <li>展示时：强制挂 5 类状态角标与口径</li>
+        <li>应用时：禁冒充 AI、禁临床诊断用语</li>
+        <li>发布前：对照第 13 章 11 项验收标准</li>
+        <li>规则只许收紧，不许自动放宽</li>
+      </ul>
+    </div>
+    <div class="cross-card">
+      <div class="cross-title">技术与部署底座 <span class="badge actor-tpl">免费静态</span></div>
+      <ul class="cross-list">
+        <li>Next.js App Router + TS + Tailwind + Recharts</li>
+        <li>静态导出 <code>output: "export"</code>，兼容 <code>basePath</code></li>
+        <li>集中式 Design Tokens，后续改 UI 零返工</li>
+        <li>GitHub Actions 自动推 GitHub Pages（Melco112726）</li>
+        <li>100% 静态产物，随时可零改代码挂 Cloudflare Pages</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hint-foot">
+    <span>操作提示：鼠标移到左侧仓库或中间环节卡可高亮对应虚线链路；点击锁定，再点空白处取消。</span>
+    <span>唯一依据文档：docs/设计.md · 待确认清单：docs/一期拍板清单.md</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('canvas');
+  const svg = document.getElementById('wires');
+  const stores = [...document.querySelectorAll('.store-card')];
+  const steps = [...document.querySelectorAll('.step-card')];
+  const outs = [...document.querySelectorAll('.out-card')];
+  let lockedId = null;
+
+  function drawWires() {
+    if (window.innerWidth <= 640) { svg.innerHTML = ''; return; }
+    const cr = canvas.getBoundingClientRect();
+    svg.setAttribute('width', Math.ceil(cr.width));
+    svg.setAttribute('height', Math.ceil(cr.height));
+    svg.innerHTML = '';
+
+    const storeMap = {};
+    stores.forEach(el => {
+      const r = el.getBoundingClientRect();
+      storeMap[el.dataset.node] = {
+        x: r.right - cr.left,
+        y: r.top - cr.top + r.height / 2,
+        el
+      };
+    });
+
+    steps.forEach(step => {
+      const sr = step.getBoundingClientRect();
+      const sx = sr.left - cr.left;
+      const sy = sr.top - cr.top + sr.height / 2;
+      const reads = (step.dataset.reads || '').split(',').filter(Boolean);
+      const writes = (step.dataset.writes || '').split(',').filter(Boolean);
+
+      reads.forEach((stId, idx) => {
+        const st = storeMap[stId];
+        if (!st) return;
+        const yTarget = sr.top - cr.top + ((idx + 1) / (reads.length + 1)) * sr.height;
+        const dx = Math.max(20, (sx - st.x) * 0.55);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${st.x} ${st.y} C ${st.x + dx} ${st.y}, ${sx - dx} ${yTarget}, ${sx} ${yTarget}`);
+        path.setAttribute('class', 'wire');
+        path.dataset.from = stId;
+        path.dataset.to = step.dataset.node;
+        svg.appendChild(path);
+      });
+
+      writes.forEach(stId => {
+        const st = storeMap[stId];
+        if (!st) return;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const yFrom = sr.bottom - cr.top - 10;
+        const dx = Math.max(18, (sx - st.x) * 0.45);
+        path.setAttribute('d', `M ${sx} ${yFrom} C ${sx - dx} ${yFrom}, ${st.x + dx} ${st.y + 8}, ${st.x} ${st.y + 8}`);
+        path.setAttribute('class', 'wire writeback');
+        path.dataset.from = step.dataset.node;
+        path.dataset.to = stId;
+        svg.appendChild(path);
+      });
+    });
+
+    if (lockedId) applyFocus(lockedId);
+  }
+
+  function applyFocus(nodeId) {
+    const wires = [...svg.querySelectorAll('.wire')];
+    if (!nodeId) {
+      canvas.classList.remove('has-focus');
+      [...stores, ...steps, ...outs, ...wires].forEach(el => el.classList.remove('active'));
+      return;
+    }
+    canvas.classList.add('has-focus');
+    const activeNodes = new Set([nodeId]);
+    wires.forEach(w => {
+      const hit = w.dataset.from === nodeId || w.dataset.to === nodeId;
+      w.classList.toggle('active', hit);
+      if (hit) {
+        activeNodes.add(w.dataset.from);
+        activeNodes.add(w.dataset.to);
+      }
+    });
+    stores.forEach(el => el.classList.toggle('active', activeNodes.has(el.dataset.node)));
+    steps.forEach(el => el.classList.toggle('active', activeNodes.has(el.dataset.node)));
+    outs.forEach(el => el.classList.toggle('active', activeNodes.has(el.dataset.for)));
+  }
+
+  [...stores, ...steps].forEach(el => {
+    const id = el.dataset.node;
+    el.addEventListener('mouseenter', () => { if (!lockedId) applyFocus(id); });
+    el.addEventListener('mouseleave', () => { if (!lockedId) applyFocus(null); });
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      lockedId = lockedId === id ? null : id;
+      applyFocus(lockedId);
+    });
+  });
+
+  document.addEventListener('click', () => {
+    if (lockedId) { lockedId = null; applyFocus(null); }
+  });
+
+  window.addEventListener('resize', drawWires);
+  requestAnimationFrame(drawWires);
+})();
+</script>
+</body>
+</html>
