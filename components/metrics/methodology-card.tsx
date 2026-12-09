@@ -43,35 +43,32 @@ export function MethodologyCard({ spec, compact = false }: MethodologyCardProps)
   return (
     <section
       aria-label={`${spec.title}口径与方法说明卡`}
-      className="rounded-panel border border-rule bg-paper p-4 md:p-5"
+      className="rounded-[18px] border border-rule/80 bg-[#faf8f4] p-4 md:p-5"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2.5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule/70 pb-2.5">
         <div className="flex items-center gap-2">
-          <Info size={16} className="shrink-0 text-indigo-ink" aria-hidden />
-          <h3 className="text-base font-semibold text-indigo-ink">
-            口径与方法说明卡 · {spec.title}
+          <Info size={16} className="shrink-0 text-[#9e241b]" aria-hidden />
+          <h3 className="text-sm font-semibold text-ink">
+            口径与方法说明卡（{spec.title}）
           </h3>
         </div>
-        <span className="chip text-xs text-secondary">独立口径 · 禁止合并总分</span>
+        <span className="chip text-xs text-secondary">独立口径，禁止合并总分</span>
       </div>
 
       {!compact && <p className="mb-4 text-sm text-secondary">{spec.subtitle}</p>}
 
-      <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid gap-x-6 gap-y-3 text-xs sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-control border border-rule bg-panel px-3 py-2.5"
-          >
-            <dt className="text-xs font-semibold text-secondary">{item.label}</dt>
-            <dd className={`mt-1 ${item.pending ? "text-secondary" : "text-ink"}`}>
+          <div key={item.label} className="border-l-2 border-rule pl-3">
+            <dt className="font-semibold text-secondary">{item.label}</dt>
+            <dd className={`mt-0.5 leading-relaxed ${item.pending ? "text-secondary" : "text-ink"}`}>
               {item.value}
             </dd>
           </div>
         ))}
       </dl>
 
-      <p className="mt-3 rounded-control bg-indigo-tint px-3 py-2 text-xs leading-relaxed text-indigo-ink">
+      <p className="mt-4 rounded-xl bg-[#efeae0] px-3.5 py-2.5 text-xs leading-relaxed text-ink">
         <strong>口径边界：</strong>
         {spec.boundaryNote}
       </p>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title">
+  <title id="title">实物图「马」视觉排版示例 · DEMO_A</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="72%" stop-color="#ECE7DC"/>
+      <stop offset="100%" stop-color="#E1D9C9"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#9A6847"/>
+      <stop offset="52%" stop-color="#7C4E32"/>
+      <stop offset="100%" stop-color="#5B3620"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#352319"/>
+      <stop offset="100%" stop-color="#1E130D"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#3A2D22" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3A2D22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <!-- 柔和地面投影 -->
+  <ellipse cx="244" cy="296" rx="126" ry="16" fill="url(#shadow)"/>
+  <!-- 远侧前腿与后腿 -->
+  <path d="M180 202 L175 248 L167 284 L177 286 L187 248 L195 205 Z" fill="#5D3822"/>
+  <path d="M294 205 L306 246 L316 284 L326 284 L318 244 L312 202 Z" fill="#5D3822"/>
+  <!-- 蓬松马尾 -->
+  <path d="M332 152 C360 156 374 186 368 228 C365 246 355 258 346 264 C349 242 350 220 345 198 C341 181 334 170 326 164 Z" fill="url(#mane)"/>
+  <!-- 马身、脖颈与头部 -->
+  <path d="M112 118
+           C102 122 96 130 98 138
+           C101 146 112 146 124 142
+           C134 139 144 134 150 130
+           C146 150 148 176 160 194
+           C166 204 180 212 204 214
+           C236 216 274 214 300 206
+           C318 200 330 186 334 166
+           C337 148 328 134 312 130
+           C288 124 252 134 226 134
+           C206 134 196 124 188 106
+           C181 90 172 78 160 72
+           L154 56 L146 69 L136 62 L136 78
+           C126 88 120 104 112 118 Z" fill="url(#coat)"/>
+  <!-- 近侧前腿与后腿 -->
+  <path d="M164 196 L158 244 L152 292 L164 292 L172 246 L182 204 Z" fill="url(#coat)"/>
+  <path d="M298 198 C312 214 316 234 308 252 L298 292 L310 292 L322 250 C330 232 332 204 326 184 Z" fill="url(#coat)"/>
+  <!-- 马蹄 -->
+  <path d="M150 288 L165 288 L166 296 L149 296 Z" fill="#231812"/>
+  <path d="M166 282 L178 282 L179 289 L165 289 Z" fill="#231812"/>
+  <path d="M296 288 L311 288 L312 296 L295 296 Z" fill="#231812"/>
+  <path d="M315 280 L327 280 L328 287 L314 287 Z" fill="#231812"/>
+  <!-- 飘逸鬃毛 -->
+  <path d="M155 71 C172 74 186 90 196 112 C201 124 205 132 212 136 C201 138 190 132 183 120 C175 106 168 92 156 83 Z" fill="url(#mane)"/>
+  <!-- 眼睛与鼻孔微细节 -->
+  <circle cx="136" cy="96" r="3.4" fill="#1C120D"/>
+  <circle cx="135" cy="95" r="1.1" fill="#FBF8F3"/>
+  <ellipse cx="107" cy="133" rx="2.5" ry="1.6" fill="#3B2214" transform="rotate(-18 107 133)"/>
+  <!-- 背部柔光高光 -->
+  <path d="M214 140 C244 141 282 134 306 138" stroke="#BC8B67" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

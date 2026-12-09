@@ -32,13 +32,13 @@ export function SafeAssetImage({
       <div
         role="img"
         aria-label={`${slotLabel}暂无图像，资源编号 ${resourceId}`}
-        className={`flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-control border border-dashed border-rule bg-paper px-4 py-6 text-center ${className}`}
+        className={`flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-[16px] border border-dashed border-[#6e6e73]/30 bg-[#f6f4ef] px-4 py-6 text-center ${className}`}
       >
-        <ImageOff size={22} className="text-secondary" aria-hidden />
-        <p className="text-sm font-semibold text-indigo-ink">暂无图像 / 待补充</p>
+        <ImageOff size={20} className="text-secondary" aria-hidden />
+        <p className="text-sm font-semibold text-ink">暂无图像 / 待补充</p>
         <p className="text-xs text-secondary">{slotLabel}</p>
-        <p className="font-mono text-xs text-secondary">
-          {secondaryId ? `${resourceId} · ${secondaryId}` : resourceId}
+        <p className="font-mono text-[11px] text-secondary">
+          {secondaryId ? `${resourceId} / ${secondaryId}` : resourceId}
         </p>
         {hasError && (
           <p className="text-xs text-warning">图像资源加载失败，已切换为编号占位框</p>
@@ -49,7 +49,7 @@ export function SafeAssetImage({
 
   return (
     <div
-      className={`flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-control border border-rule bg-paper p-2 ${className}`}
+      className={`flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#f7f6f2] p-2 ${className}`}
     >
       <img
         src={resolvedSrc}
@@ -58,7 +58,7 @@ export function SafeAssetImage({
         height={360}
         loading="lazy"
         onError={() => setFailedSrc(resolvedSrc)}
-        className="h-full w-full object-contain"
+        className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
       />
     </div>
   );

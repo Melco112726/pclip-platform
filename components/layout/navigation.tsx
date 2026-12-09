@@ -7,12 +7,17 @@ import { navigation } from "@/lib/routes";
 function NavigationLinks({ pathname }: { pathname: string }) {
   const path = pathname.endsWith("/") ? pathname : pathname + "/";
   return (
-    <ul className="grid gap-1 lg:flex" aria-label="站点栏目">
+    <ul className="grid gap-1 lg:flex lg:items-center lg:gap-1" aria-label="站点栏目">
       {navigation.map(({ href, label }) => {
-        const section = href !== "/" && (path.startsWith(href) || (href === "/evaluation/" && path === "/cases/"));
+        const section =
+          href !== "/" && (path.startsWith(href) || (href === "/evaluation/" && path === "/cases/"));
         return (
           <li key={href}>
-            <Link href={href} className="nav-link" aria-current={path === href ? "page" : section ? "location" : undefined}>
+            <Link
+              href={href}
+              className="nav-link"
+              aria-current={path === href ? "page" : section ? "location" : undefined}
+            >
               {label}
             </Link>
           </li>
@@ -30,8 +35,13 @@ export function Navigation() {
         <NavigationLinks pathname={pathname} />
       </nav>
       <details key={pathname} className="relative lg:hidden">
-        <summary className="nav-link text-sm font-semibold">导航</summary>
-        <nav className="absolute right-0 z-10 mt-2 w-40 rounded-panel border border-rule bg-panel p-2 shadow-sm" aria-label="主导航">
+        <summary className="nav-link cursor-pointer list-none rounded-full border border-[#fff4e0]/15 bg-[#fff8ec]/8 px-3.5 py-1.5 text-xs font-semibold text-[#faf3e3]">
+          导航
+        </summary>
+        <nav
+          className="absolute right-0 z-20 mt-2 w-44 rounded-2xl border border-[#fff4e0]/15 bg-[#1d1714]/95 p-2 shadow-2xl backdrop-blur-xl"
+          aria-label="主导航"
+        >
           <NavigationLinks pathname={pathname} />
         </nav>
       </details>

@@ -1,17 +1,17 @@
 [
   {
     "conceptId": "DEMO_A",
-    "conceptName": "示范概念 A（占位示例）",
+    "conceptName": "示范概念 A（马 · 视觉排版示例）",
     "description": null,
     "objectImages": [
       {
-        "imageId": "DEMO_A_object_placeholder_v1",
+        "imageId": "DEMO_A_object_demo_v1",
         "scriptSystem": "object",
-        "variant": "placeholder",
+        "variant": "demo",
         "version": "v1",
-        "src": "/assets/objects/DEMO_A_object_placeholder_v1.svg",
+        "src": "/assets/objects/DEMO_A_object_demo_v1.svg",
         "thumbnailSrc": null,
-        "alt": "实物图占位图，资源编号 DEMO_A",
+        "alt": "实物图「马」视觉排版示例（非真实研究结果），资源编号 DEMO_A",
         "licenseStatus": "placeholder",
         "preprocessing": null,
         "derivedFromImageId": null,
