@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title">
   <title id="title">简体汉字「马」视觉排版示例 · DEMO_A</title>
-  <rect width="480" height="360" fill="#FBF9F4"/>
+  <rect width="480" height="360" fill="#FFFFFF"/>
   <!-- 柔和米字格 -->
   <rect x="120" y="60" width="240" height="240" rx="22" fill="#FFFFFF" stroke="#DDD4C3" stroke-width="2"/>
   <line x1="240" y1="74" x2="240" y2="286" stroke="#C87A72" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 5"/>

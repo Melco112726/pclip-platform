@@ -49,7 +49,7 @@ export function SafeAssetImage({
 
   return (
     <div
-      className={`flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#f7f6f2] p-2 ${className}`}
+      className={`flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white p-2 ring-1 ring-[#1d1d1f]/[0.05] ${className}`}
     >
       <img
         src={resolvedSrc}

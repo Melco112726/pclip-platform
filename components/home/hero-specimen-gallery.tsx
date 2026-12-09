@@ -95,7 +95,7 @@ export function HomeSpecimenGallery({ concepts }: { concepts: HomeGalleryConcept
                     : "ios-specimen-card group flex cursor-pointer flex-col gap-3 p-2.5 pb-3.5"
                 }
               >
-                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] bg-[#f7f6f2]">
+                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] bg-white ring-1 ring-[#1d1d1f]/[0.05]">
                   {isMissing ? (
                     <div className="flex flex-col items-center gap-1.5 px-4 text-center text-[#6e6e73]">
                       <ImageOff size={20} aria-hidden />
