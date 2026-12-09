@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local env & logs
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS & platform caches
+.DS_Store
+.vercel

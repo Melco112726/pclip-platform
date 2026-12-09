@@ -1,0 +1,22 @@
+[
+  {
+    "metricId": "OBJ_DEMO_A",
+    "conceptId": "DEMO_A",
+    "glyphId": null,
+    "definition": null,
+    "direction": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE",
+    "metricName": null,
+    "algorithmName": null,
+    "algorithmVersion": null,
+    "value": null,
+    "standardizedValue": null,
+    "unit": null,
+    "normalization": null,
+    "inputImageId": null,
+    "parameters": null,
+    "computedAt": null,
+    "methodFamily": null
+  }
+]

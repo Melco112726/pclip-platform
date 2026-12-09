@@ -1,0 +1,266 @@
+[
+  {
+    "glyphId": "DEMO_A_oracle_bone",
+    "conceptId": "DEMO_A",
+    "scriptSystem": "oracle_bone",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_A_oracle_bone_placeholder_v1",
+        "scriptSystem": "oracle_bone",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/oracle-bone/DEMO_A_oracle_bone_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "甲骨文占位图，资源编号 DEMO_A",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_A_dongba",
+    "conceptId": "DEMO_A",
+    "scriptSystem": "dongba",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_A_dongba_placeholder_v1",
+        "scriptSystem": "dongba",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/dongba/DEMO_A_dongba_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "东巴文占位图，资源编号 DEMO_A",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_A_simplified_hanzi",
+    "conceptId": "DEMO_A",
+    "scriptSystem": "simplified_hanzi",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_A_simplified_hanzi_placeholder_v1",
+        "scriptSystem": "simplified_hanzi",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/simplified-chinese/DEMO_A_simplified_hanzi_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "简体字占位图，资源编号 DEMO_A",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_B_oracle_bone",
+    "conceptId": "DEMO_B",
+    "scriptSystem": "oracle_bone",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_B_oracle_bone_placeholder_v1",
+        "scriptSystem": "oracle_bone",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/oracle-bone/DEMO_B_oracle_bone_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "甲骨文占位图，资源编号 DEMO_B",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_B_dongba",
+    "conceptId": "DEMO_B",
+    "scriptSystem": "dongba",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": null,
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_B_simplified_hanzi",
+    "conceptId": "DEMO_B",
+    "scriptSystem": "simplified_hanzi",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_B_simplified_hanzi_placeholder_v1",
+        "scriptSystem": "simplified_hanzi",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/simplified-chinese/DEMO_B_simplified_hanzi_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "简体字占位图，资源编号 DEMO_B",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_C_oracle_bone",
+    "conceptId": "DEMO_C",
+    "scriptSystem": "oracle_bone",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_C_oracle_bone_placeholder_v1",
+        "scriptSystem": "oracle_bone",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/oracle-bone/DEMO_C_oracle_bone_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "甲骨文占位图，资源编号 DEMO_C",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": "pending",
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_C_dongba",
+    "conceptId": "DEMO_C",
+    "scriptSystem": "dongba",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_C_dongba_placeholder_v1",
+        "scriptSystem": "dongba",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/dongba/DEMO_C_dongba_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "东巴文占位图，资源编号 DEMO_C",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": "pending",
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "glyphId": "DEMO_C_simplified_hanzi",
+    "conceptId": "DEMO_C",
+    "scriptSystem": "simplified_hanzi",
+    "displayName": null,
+    "meaning": null,
+    "pronunciation": null,
+    "period": null,
+    "variant": null,
+    "version": null,
+    "images": [
+      {
+        "imageId": "DEMO_C_simplified_hanzi_placeholder_v1",
+        "scriptSystem": "simplified_hanzi",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/simplified-chinese/DEMO_C_simplified_hanzi_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "简体字占位图，资源编号 DEMO_C",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": "pending",
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  }
+]

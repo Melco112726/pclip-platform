@@ -1,0 +1,23 @@
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-paper: #fbfaf6;
+  --color-panel: #fffefa;
+  --color-ink: #26344a;
+  --color-indigo-ink: #253454;
+  --color-indigo-tint: #edf0f7;
+  --color-secondary: #526177;
+  --color-rule: #dce0e5;
+  --color-accent: #17695f;
+  --color-accent-tint: #e8f3ed;
+  --color-warning: #8f460b;
+  --color-warning-tint: #fff0dc;
+  --color-neutral-tint: #eeefee;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-learning: 1.25rem;
+  --radius-pill: 999px;
+  --container-site: 72rem;
+}

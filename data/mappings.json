@@ -1,0 +1,82 @@
+[
+  {
+    "mappingId": "MAP_DEMO_A_oracle_bone",
+    "conceptId": "DEMO_A",
+    "glyphId": "DEMO_A_oracle_bone",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_A_dongba",
+    "conceptId": "DEMO_A",
+    "glyphId": "DEMO_A_dongba",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_A_simplified_hanzi",
+    "conceptId": "DEMO_A",
+    "glyphId": "DEMO_A_simplified_hanzi",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_B_oracle_bone",
+    "conceptId": "DEMO_B",
+    "glyphId": "DEMO_B_oracle_bone",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_B_simplified_hanzi",
+    "conceptId": "DEMO_B",
+    "glyphId": "DEMO_B_simplified_hanzi",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_C_oracle_bone",
+    "conceptId": "DEMO_C",
+    "glyphId": "DEMO_C_oracle_bone",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": "pending",
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_C_dongba",
+    "conceptId": "DEMO_C",
+    "glyphId": "DEMO_C_dongba",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": "pending",
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "mappingId": "MAP_DEMO_C_simplified_hanzi",
+    "conceptId": "DEMO_C",
+    "glyphId": "DEMO_C_simplified_hanzi",
+    "relationType": "concept_correspondence",
+    "explanation": null,
+    "expertReviewStatus": "pending",
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  }
+]

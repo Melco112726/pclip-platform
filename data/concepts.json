@@ -1,0 +1,77 @@
+[
+  {
+    "conceptId": "DEMO_A",
+    "conceptName": "示范概念 A（占位示例）",
+    "description": null,
+    "objectImages": [
+      {
+        "imageId": "DEMO_A_object_placeholder_v1",
+        "scriptSystem": "object",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/objects/DEMO_A_object_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "实物图占位图，资源编号 DEMO_A",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "conceptId": "DEMO_B",
+    "conceptName": "示范概念 B（占位示例）",
+    "description": null,
+    "objectImages": [
+      {
+        "imageId": "DEMO_B_object_placeholder_v1",
+        "scriptSystem": "object",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/objects/DEMO_B_object_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "实物图占位图，资源编号 DEMO_B",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": null,
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  },
+  {
+    "conceptId": "DEMO_C",
+    "conceptName": "示范概念 C（占位示例）",
+    "description": null,
+    "objectImages": [
+      {
+        "imageId": "DEMO_C_object_placeholder_v1",
+        "scriptSystem": "object",
+        "variant": "placeholder",
+        "version": "v1",
+        "src": "/assets/objects/DEMO_C_object_placeholder_v1.svg",
+        "thumbnailSrc": null,
+        "alt": "实物图占位图，资源编号 DEMO_C",
+        "licenseStatus": "placeholder",
+        "preprocessing": null,
+        "derivedFromImageId": null,
+        "dataStatus": "demo",
+        "sourceId": "DEMO_SOURCE"
+      }
+    ],
+    "expertReviewStatus": "pending",
+    "updatedAt": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE"
+  }
+]

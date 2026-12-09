@@ -1,0 +1,42 @@
+[
+  {
+    "metricId": "CMP_DEMO_A",
+    "conceptId": "DEMO_A",
+    "glyphId": null,
+    "definition": null,
+    "direction": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE",
+    "metricName": null,
+    "algorithmName": null,
+    "algorithmVersion": null,
+    "value": null,
+    "standardizedValue": null,
+    "unit": null,
+    "normalization": null,
+    "inputImageId": null,
+    "parameters": null,
+    "computedAt": null,
+    "methodDescription": null
+  },
+  {
+    "metricId": "CMP_DEMO_B",
+    "conceptId": "DEMO_B",
+    "glyphId": null,
+    "definition": null,
+    "direction": null,
+    "dataStatus": "demo",
+    "sourceId": "DEMO_SOURCE",
+    "metricName": null,
+    "algorithmName": null,
+    "algorithmVersion": null,
+    "value": null,
+    "standardizedValue": null,
+    "unit": null,
+    "normalization": null,
+    "inputImageId": null,
+    "parameters": null,
+    "computedAt": null,
+    "methodDescription": null
+  }
+]

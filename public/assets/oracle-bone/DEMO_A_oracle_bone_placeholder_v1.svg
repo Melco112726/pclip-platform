@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title">
+  <title id="title">甲骨文占位图 · DEMO_A</title>
+  <rect width="480" height="360" fill="#fbfaf6"/>
+  <rect x="18" y="18" width="444" height="324" rx="12" fill="none" stroke="#8b9aab" stroke-dasharray="6 7"/>
+  <path d="M188 152h104m-52-29v58" stroke="#70869d" stroke-width="1.5" fill="none"/>
+  <text x="240" y="225" text-anchor="middle" fill="#253454" font-family="system-ui, sans-serif" font-size="26">甲骨文 · 占位图</text>
+  <text x="240" y="257" text-anchor="middle" fill="#4b596b" font-family="monospace" font-size="16">DEMO_A</text>
+</svg>
