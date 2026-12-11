@@ -161,7 +161,7 @@ export function LearningReportClient() {
   const hasChartPoints = chartData.some((d) => d.completedTasks !== null);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <WorkflowStepper currentStep={3} conceptId={activeConceptId} />
 
       {/* 1. 无作答记录时的友好引导（支持一键载入预置演示报告，绝不白屏） */}

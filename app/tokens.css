@@ -1,36 +1,31 @@
 @theme {
-  /* 五角色多字族体系：Apple 现代圆润 + 东方雕版宋体/华文楷体 + Didot 序号 + 等宽数值 */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  --font-kai: "Kaiti SC", "STKaiti", "BiauKai", "LXGW WenKai", "Songti SC", serif;
-  --font-didot: "Didot", "Bodoni 72", "Baskerville", Georgia, serif;
-  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-kai: "Kaiti SC", "STKaiti", "BiauKai", serif;
+  --font-brand: Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* 暖瓷白画布与纯白浮卡 */
-  --color-paper: #f6f4ef;
+  /* 极简学术浅色体系：纯白底 + 单强调色（深靛蓝）+ 中性灰 */
+  --color-paper: #ffffff;
   --color-panel: #ffffff;
-  --color-ink: #1d1d1f;
-  --color-indigo-ink: #1d1815;
-  --color-indigo-tint: #efeae0;
-  --color-secondary: #6e6e73;
-  --color-rule: #e4ded3;
+  --color-surface: #f8fafc;
+  --color-ink: #202735;
+  --color-indigo-ink: #202735;
+  --color-indigo-tint: #f4f4fa;
+  --color-secondary: #5d6678;
+  --color-rule: #dce0e8;
 
-  /* 漆墨乌木 × 故宫朱砂 × 泥金 × 石青矿绿 */
-  --color-lacquer: #1a1512;
-  --color-lacquer-mid: #27201b;
-  --color-cinnabar: #9e241b;
-  --color-cinnabar-bright: #c23024;
-  --color-gold: #c5a059;
-  --color-accent: #186458;
-  --color-accent-tint: #e6f3f0;
-  --color-warning: #9e241b;
-  --color-warning-tint: #fcebe8;
-  --color-neutral-tint: #eeece6;
+  /* 单一强调色与克制语义色 */
+  --color-accent: #34458a;
+  --color-accent-hover: #223170;
+  --color-accent-tint: #f4f4fa;
+  --color-warning: #92400e;
+  --color-warning-tint: #fef3c7;
+  --color-neutral-tint: #f1f5f9;
 
-  /* Apple / iOS 圆润光滑曲率 */
-  --radius-control: 0.875rem;
-  --radius-panel: 1.375rem;
-  --radius-learning: 1.5rem;
+  /* 简洁克制圆角 */
+  --radius-control: 0.5rem;
+  --radius-panel: 1.5rem;
+  --radius-learning: 1.25rem;
   --radius-pill: 999px;
-  --container-site: 72rem;
+  --container-site: 1024px;
 }

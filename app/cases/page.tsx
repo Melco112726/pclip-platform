@@ -36,7 +36,7 @@ export default function CasesPage() {
     <PageShell
       title="应用案例"
       description="记录经授权核实的学校、家庭与社会教育应用实践。第一版尚未收录已获公开授权的真实机构案例，以下展示标准登记框架与示范演示入口。"
-      parent={navigation[5]}
+      parent={navigation[1]}
       status="planned"
     >
       {/* 顶部二级切换 */}

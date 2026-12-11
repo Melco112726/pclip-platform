@@ -1,14 +1,13 @@
 export const siteName = "象形文字文化教育智能平台";
+export const siteEnglishName = "Pictographic Culture & Learning Intelligence Platform";
 export const labName = "儿童文化与脑智实验室";
 
 export const navigation = [
-  { href: "/", label: "首页" },
-  { href: "/resources/", label: "资源库" },
-  { href: "/metrics/", label: "指标体系" },
+  { href: "/", label: "主页" },
+  { href: "/resources/", label: "测试集" },
+  { href: "/model/", label: "模型" },
   { href: "/application/", label: "应用体验" },
-  { href: "/model/", label: "模型技术" },
-  { href: "/evaluation/", label: "测试案例" },
-  { href: "/about/", label: "关于" },
+  { href: "/team/", label: "团队" },
 ] as const;
 
 export const metricsPages = [

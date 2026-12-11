@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SafeAssetImage } from "@/components/resource/safe-asset-image";
 import { MissingValue, ReviewBadge, StatusBadge } from "@/components/status/status";
@@ -66,7 +66,6 @@ export function FourPanelComparison({
   );
 
   const activeEntry = activeIndex >= 0 ? flatImages[activeIndex] : null;
-
   const closeModal = useCallback(() => setActiveImageId(null), []);
 
   const showPrev = useCallback(() => {
@@ -94,22 +93,21 @@ export function FourPanelComparison({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {panels.map((panel, panelIdx) => {
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {panels.map((panel) => {
           const isMissing = panel.entries.length === 0;
-          const idxBadge = String(panelIdx + 1).padStart(2, "0");
-
           return (
             <section
               key={panel.system}
               aria-label={`${conceptName} ${panel.label}`}
-              className={
-                isMissing
-                  ? "flex flex-col justify-between gap-3 rounded-[22px] border-[1.5px] border-dashed border-[#6e6e73]/35 bg-white/60 p-3 pb-4"
-                  : "ios-specimen-card flex flex-col justify-between gap-3 p-3 pb-4"
-              }
+              className="flex flex-col justify-between gap-3 rounded-lg border border-rule bg-white p-4"
             >
               <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-ink">{panel.label}</h3>
+                  {isMissing && <span className="text-xs text-secondary">暂无图像</span>}
+                </div>
+
                 {isMissing ? (
                   <div className="space-y-3">
                     <SafeAssetImage
@@ -118,15 +116,7 @@ export function FourPanelComparison({
                       secondaryId={panel.missingGlyphId}
                       slotLabel={panel.label}
                     />
-                    <div className="flex items-center justify-between gap-2 px-1">
-                      <h3 className="text-[15px] font-semibold tracking-tight text-ink">
-                        {panel.label}
-                      </h3>
-                      <span className="rounded-full bg-[#f2f2f5] px-2 py-0.5 font-mono text-[11px] font-semibold text-secondary">
-                        null
-                      </span>
-                    </div>
-                    <dl className="space-y-1.5 border-t border-rule/70 px-1 pt-2.5 text-xs">
+                    <dl className="space-y-1.5 border-t border-rule pt-3 text-xs">
                       <div className="flex justify-between gap-2">
                         <dt className="text-secondary">记录编号</dt>
                         <dd className="font-mono text-ink">
@@ -134,8 +124,8 @@ export function FourPanelComparison({
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt className="text-secondary">图像字段</dt>
-                        <dd className="text-secondary">null（待补充）</dd>
+                        <dt className="text-secondary">图像状态</dt>
+                        <dd className="text-secondary">暂无（待补充）</dd>
                       </div>
                       <div className="flex justify-between gap-2">
                         <dt className="text-secondary">审核状态</dt>
@@ -159,38 +149,25 @@ export function FourPanelComparison({
 
                       return (
                         <figure key={image.imageId} className="space-y-3">
-                          <div className="group relative">
-                            <button
-                              type="button"
-                              onClick={() => setActiveImageId(image.imageId)}
-                              aria-label={`放大查看 ${panel.label}`}
-                              className="block w-full cursor-pointer text-left"
-                            >
-                              <SafeAssetImage
-                                image={image}
-                                resourceId={conceptId}
-                                secondaryId={entry.glyphId}
-                                slotLabel={panel.label}
-                              />
-                              <span
-                                aria-hidden
-                                className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1d1d1f]/70 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#1d1d1f]"
-                              >
-                                <Plus size={15} />
-                              </span>
-                            </button>
-                          </div>
-
-                          <div className="flex items-center justify-between gap-2 px-1">
-                            <h3 className="text-[15px] font-semibold tracking-tight text-ink">
-                              {panel.label}
-                            </h3>
-                            <span className="rounded-full bg-[#f2f2f5] px-2 py-0.5 font-mono text-[11px] font-semibold text-secondary">
-                              {idxBadge}
+                          <button
+                            type="button"
+                            onClick={() => setActiveImageId(image.imageId)}
+                            aria-label={`放大查看 ${panel.label}`}
+                            className="group block w-full cursor-pointer text-left"
+                          >
+                            <SafeAssetImage
+                              image={image}
+                              resourceId={conceptId}
+                              secondaryId={entry.glyphId}
+                              slotLabel={panel.label}
+                            />
+                            <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent group-hover:underline">
+                              <ZoomIn size={13} aria-hidden />
+                              放大查看来源与版本
                             </span>
-                          </div>
+                          </button>
 
-                          <figcaption className="space-y-1.5 border-t border-rule/70 px-1 pt-2.5 text-xs">
+                          <figcaption className="space-y-1.5 border-t border-rule pt-2.5 text-xs">
                             {image.dataStatus !== conceptStatus && (
                               <div className="pb-1">
                                 <StatusBadge status={image.dataStatus} />
@@ -203,38 +180,24 @@ export function FourPanelComparison({
                                   {image.imageId}
                                 </dd>
                               </div>
-                              <div className="flex flex-wrap justify-between gap-1">
-                                <dt className="text-secondary">版本 / 变体</dt>
-                                <dd className="font-mono text-[11px] text-ink">
-                                  {image.version} / {image.variant}
-                                </dd>
-                              </div>
                               {panel.system !== "object" && (
-                                <>
-                                  <div className="flex flex-wrap justify-between gap-1">
-                                    <dt className="text-secondary">符号名称</dt>
-                                    <dd className="text-ink">
-                                      {entry.glyphDisplayName ?? <MissingValue />}
-                                    </dd>
-                                  </div>
-                                  <div className="flex flex-wrap justify-between gap-1">
-                                    <dt className="text-secondary">释义 / 时期</dt>
-                                    <dd className="text-ink">
-                                      {entry.meaning || entry.period ? (
-                                        `${entry.meaning ?? MISSING_VALUE} / ${entry.period ?? UNPROVIDED_VALUE}`
-                                      ) : (
-                                        <MissingValue />
-                                      )}
-                                    </dd>
-                                  </div>
-                                </>
+                                <div className="flex flex-wrap justify-between gap-1">
+                                  <dt className="text-secondary">释义 / 时期</dt>
+                                  <dd className="text-ink">
+                                    {entry.meaning || entry.period ? (
+                                      `${entry.meaning ?? MISSING_VALUE} / ${entry.period ?? UNPROVIDED_VALUE}`
+                                    ) : (
+                                      <MissingValue />
+                                    )}
+                                  </dd>
+                                </div>
                               )}
                               <div className="flex flex-wrap justify-between gap-1">
                                 <dt className="text-secondary">来源</dt>
                                 <dd className="text-right text-ink">{entry.sourceTitle}</dd>
                               </div>
                               <div className="flex flex-wrap justify-between gap-1">
-                                <dt className="text-secondary">版权许可</dt>
+                                <dt className="text-secondary">许可状态</dt>
                                 <dd className="text-right text-ink">{licenseLabel}</dd>
                               </div>
                               {entry.reviewStatus && (
@@ -255,23 +218,23 @@ export function FourPanelComparison({
         })}
       </div>
 
-      {/* Apple 毛玻璃圆润放大查验模态窗（Lightbox） */}
+      {/* 简洁放大查验模态窗 */}
       {activeEntry && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1512]/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
           onClick={closeModal}
         >
           <div
-            className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[24px] border border-white/80 bg-[#fbfaf7]/95 p-5 shadow-2xl backdrop-blur-xl md:p-7"
+            className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-rule bg-white p-5 shadow-lg md:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-3.5">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 id="lightbox-title" className="font-song text-lg font-bold text-ink">
+                  <h3 id="lightbox-title" className="text-lg font-semibold text-ink">
                     {conceptName}（{scriptLabels[activeEntry.image.scriptSystem]}）
                   </h3>
                   <StatusBadge status={activeEntry.image.dataStatus} />
@@ -284,14 +247,14 @@ export function FourPanelComparison({
                 type="button"
                 onClick={closeModal}
                 aria-label="关闭放大窗口"
-                className="btn-secondary px-3.5 py-1.5 text-xs"
+                className="btn-secondary px-3 py-1.5 text-xs"
               >
                 <X size={14} aria-hidden />
                 关闭（Esc）
               </button>
             </div>
 
-            <div className="flex items-center justify-center rounded-[18px] bg-white p-5 shadow-[inset_0_0_0_1px_rgba(29,29,31,0.06)]">
+            <div className="flex items-center justify-center rounded-lg border border-rule bg-white p-5">
               <img
                 src={assetPath(activeEntry.image.src)}
                 alt={activeEntry.image.alt}
@@ -299,7 +262,7 @@ export function FourPanelComparison({
               />
             </div>
 
-            <dl className="mt-4 grid gap-3 rounded-[16px] bg-white p-4 text-xs shadow-[inset_0_0_0_1px_rgba(29,29,31,0.06)] sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="mt-4 grid gap-3 rounded-lg border border-rule bg-slate-50 p-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <dt className="font-semibold text-secondary">类型与资源编号</dt>
                 <dd className="mt-0.5 font-mono text-ink">
@@ -327,13 +290,13 @@ export function FourPanelComparison({
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-secondary">裁切 / 预处理说明</dt>
+                <dt className="font-semibold text-secondary">预处理说明</dt>
                 <dd className="mt-0.5 text-ink">
                   {activeEntry.image.preprocessing ?? UNPROVIDED_VALUE}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-secondary">替代文本（Alt）</dt>
+                <dt className="font-semibold text-secondary">替代文本</dt>
                 <dd className="mt-0.5 text-ink">{activeEntry.image.alt}</dd>
               </div>
             </dl>

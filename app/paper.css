@@ -1,0 +1,49 @@
+@layer components {
+  .paper-page { padding-block: 1.7rem 2rem; }
+  .paper-title {
+    margin-block: 0.65rem 1rem;
+    font-size: clamp(2.1rem, 4.5vw, 3.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .paper-kicker { color: var(--color-accent); font-size: 0.8125rem; font-weight: 650; }
+  .paper-lead {
+    max-width: 44rem;
+    color: var(--color-secondary);
+    font-size: 0.975rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  .paper-note { color: var(--color-secondary); font-size: 0.8125rem; }
+  .paper-status {
+    margin-top: 1.25rem;
+    border-inline-start: 2px solid var(--color-accent);
+    padding-inline-start: 0.75rem;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+  }
+  .paper-heading { margin-bottom: 1rem; font-size: 1.4rem; font-weight: 650; }
+  .paper-section { margin-top: 1.65rem; border-top: 1px solid var(--color-rule); padding-top: 1.5rem; }
+  .paper-hero, .paper-split { display: grid; gap: 1.5rem; }
+  .paper-ruled {
+    border-top: 2px solid var(--color-accent);
+    padding-top: 0.625rem;
+  }
+  .paper-page .btn-primary, .paper-page .btn-secondary {
+    min-height: 44px;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .specimen-image { aspect-ratio: auto; height: 6.5rem; padding: 0; }
+  .specimen-image img { max-width: 8rem; }
+
+  @media (min-width: 768px) {
+    .paper-page { padding-block: 2.5rem 2.25rem; }
+    .paper-hero { grid-template-columns: 1fr 1fr; align-items: center; gap: 3.875rem; padding-bottom: 1.875rem; }
+    .paper-split { grid-template-columns: 1fr 1.5fr; gap: 4.375rem; }
+    .specimen-wide .specimen-image { height: 9.0625rem; }
+    .specimen-wide .specimen-image img { max-width: 10rem; }
+  }
+}

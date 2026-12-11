@@ -43,13 +43,13 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 
 ```text
 .
-├── app/                         # 16 个静态页面路由（含动态路由 generateStaticParams）
+├── app/                         # 18 个静态页面路由（含动态路由 generateStaticParams）
 ├── components/
 │   ├── application/             # 资源分析、活动设计、匿名任务演示、学习报告交互组件
 │   ├── charts/                  # Recharts 中性学术柱状图与同步可读数据表
 │   ├── layout/                  # 全站导航、面包屑、PageShell 与指标页框架
 │   ├── metrics/                 # 口径与方法说明卡、指标筛选器、三类独立数据表
-│   ├── resource/                # 资源筛选列表、四图对照与 Lightbox 放大、缺图安全占位
+│   ├── resource/                # 样例翻页、四图对照与放大查验、缺图安全占位
 │   └── status/                  # 5 类真实性标签、审核标签、null 缺失值与空态组件
 ├── data/                        # 7 张校验后静态 JSON 表（全站唯一数据真相源）
 ├── public/assets/               # 图像资产目录（objects / oracle-bone / dongba / simplified-chinese）
@@ -65,26 +65,28 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 
 ---
 
-## 三、全站 16 个页面路由清单
+## 三、页面路由
 
 | 一级栏目 | 路由路径 | 页面说明 |
 | :--- | :--- | :--- |
-| 首页 | `/` | 项目定位、四步逻辑图、核实统计概览、核心模块与应用场景入口、数据与隐私声明 |
-| 资源库 | `/resources/` | 专业资源库列表，支持关键词搜索、按文字系统/指标/状态/审核筛选，按编号/名称/完整度排序 |
-| 资源库 | `/resources/[resourceId]/` | 资源详情页（一期导出 `DEMO_A`、`DEMO_B`、`DEMO_C`），四图对照与放大查验、概念对应说明、三类独立指标与来源 |
+| 主页 | `/` | 项目定位、马的四图对照、四步流程与使用情境 |
+| 测试集 | `/resources/` | 三类独立指标入口与 A/B/C 概念翻页 |
+| 测试集 | `/resources/[resourceId]/` | 资源详情页（一期导出 `DEMO_A`、`DEMO_B`、`DEMO_C`），四图对照与放大查验、概念对应说明、三类独立指标与来源 |
 | 指标体系 | `/metrics/` | 三类指标口径与覆盖总览、概念覆盖矩阵、儿童测评框架说明 |
 | 指标体系 | `/metrics/subjective-similarity/` | 幼儿主观象似性专题页（独立分组出图 + 同步表 + 口径卡） |
 | 指标体系 | `/metrics/objective-similarity/` | 客观象似性（CV / 拓扑）专题页 |
 | 指标体系 | `/metrics/visual-complexity/` | 视觉复杂度专题页 |
-| 应用体验 | `/application/` | 端到端应用体验总览、示范概念快捷入口、真实数据与模拟演示边界对照表 |
+| 应用体验 | `/application/` | 马的四图对照与四步模拟演示入口 |
 | 应用体验 | `/application/resource-analysis/` | 资源特征分析体验（读取静态指标 + 预置摘要 + 置灰二期视觉算法占位） |
 | 应用体验 | `/application/activity-design/` | 情境化活动设计（3–7 岁四段 × 学校/家庭/社会三场景 × 时长与目标匹配预置模板） |
 | 应用体验 | `/application/learning-demo/` | 匿名儿童学习任务演示（自动生成 `DEMO-SESSION-*`，大字号圆角交互，零 PII） |
 | 应用体验 | `/application/learning-report/` | 学习表现报告（支持读取本次匿名会话或一键载入预置演示报告，含一键回跳闭环） |
-| 模型技术 | `/model/` | 四层总体技术架构、5 个标准 AI 适配接口说明与二期不可点击占位区 |
+| 模型 | `/model/` | 三步方法说明、三层支持结构与评测边界 |
 | 测试案例 | `/evaluation/` | 领域基准测试与对照测试框架（未执行项均标注「待开展」）、三类指标口径说明卡 |
 | 测试案例 | `/cases/` | 学校/家庭/社会三类场景应用案例标准登记框架（未授权不公开真实机构信息） |
-| 关于 | `/about/` | 平台定位、团队与合作单位占位、五类真实性标签与六条红线完整声明（含 `#data-and-privacy` 锚点） |
+| 团队 | `/team/` | 实验室简介、研究分工与加入我们 |
+| 隐私政策 | `/privacy/` | 九节数据与使用说明，保留儿童隐私审核提示 |
+| 关于 | `/about/` | 旧地址兼容页，链接至团队与隐私政策 |
 
 ---
 
@@ -93,9 +95,9 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 完整字段字典与校验规则请见 **[docs/data-dictionary.md](docs/data-dictionary.md)**。
 
 ### 4.1 一期内置 3 个示范概念模板
-- **`DEMO_A`（示范概念 A）**：四类图像占位齐全、三类指标模板结构完备；图表布局预览使用物理隔离的 `lib/data/chart-demo.ts` 并醒目标注「示意占位值，非真实研究结论」，研究表字段本身保持 `null`。
+- **`DEMO_A`（示范概念 A）**：马的四类对照图像齐全，三类指标模板结构完备；图表布局预览使用物理隔离的 `lib/data/chart-demo.ts` 并醒目标注「示意占位值，非真实研究结论」，研究表字段本身保持 `null`。
 - **`DEMO_B`（示范概念 B）**：东巴文 `images` 为 `null`，且 `objective-metrics.json` 无记录，用于演示缺图占位与 `null` 空态绝不画为 `0`。
-- **`DEMO_C`（示范概念 C）**：`expertReviewStatus` 为 `"pending"`（待专家审核），用于演示专家审核状态标识与筛选。
+- **`DEMO_C`（示范概念 C）**：`expertReviewStatus` 为 `"pending"`（待专家审核），用于演示专家审核状态。
 
 ### 4.2 图像资产命名与目录规范
 所有图片路径均从 `data/*.json` 读取，经 `assetPath()` 兼容子路径部署，存放于 `public/assets/`：
@@ -113,9 +115,9 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 ## 五、功能状态边界与已知限制
 
 ### 5.1 已实现功能
-- 全站 16 个路由的静态生成、响应式桌面/平板/手机适配、完整面包屑与无死链导航。
+- 全站 18 个路由的静态生成、响应式桌面/平板/手机适配、完整面包屑与无死链导航。
 - 7 张静态 JSON 数据表的严格 TypeScript 类型约束与构建期红线体检脚本（拦截 `0` 代 `null`、敏感 PII 字段、禁写表述、断链图片与伪造真实出处）。
-- 专业资源库多维检索/筛选/排序、四图对照及键盘可访问 Lightbox 放大查验、缺图安全占位框。
+- 概念翻页、四图对照、键盘可访问的放大查验及缺图占位。
 - 三类原始指标独立 Recharts 可视化、同步可读数据表、口径与方法说明卡（未定项标「待实验室专业口径确认」）。
 - 端到端智能应用体验闭环及 `lib/adapters/ai-adapter.ts` 5 个标准异步接口隔离层。
 

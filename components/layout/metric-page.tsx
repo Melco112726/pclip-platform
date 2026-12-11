@@ -23,7 +23,7 @@ export function MetricPage({ kind }: { kind: IndicatorKind }) {
       <PageShell
         title={indicatorLabels.subjective}
         description={pageDescriptions.subjective}
-        parent={navigation[2]}
+        parent={{ href: "/metrics/", label: "指标体系" }}
         status={rows.every((r) => r.dataStatus === "demo") ? "demo" : undefined}
       >
         <MetricExplorer
@@ -42,7 +42,7 @@ export function MetricPage({ kind }: { kind: IndicatorKind }) {
       <PageShell
         title={indicatorLabels.objective}
         description={pageDescriptions.objective}
-        parent={navigation[2]}
+        parent={{ href: "/metrics/", label: "指标体系" }}
         status={rows.every((r) => r.dataStatus === "demo") ? "demo" : undefined}
       >
         <MetricExplorer
@@ -60,7 +60,7 @@ export function MetricPage({ kind }: { kind: IndicatorKind }) {
     <PageShell
       title={indicatorLabels.complexity}
       description={pageDescriptions.complexity}
-      parent={navigation[2]}
+      parent={{ href: "/metrics/", label: "指标体系" }}
       status={rows.every((r) => r.dataStatus === "demo") ? "demo" : undefined}
     >
       <MetricExplorer

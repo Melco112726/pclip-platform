@@ -7,16 +7,25 @@ import { navigation } from "@/lib/routes";
 function NavigationLinks({ pathname }: { pathname: string }) {
   const path = pathname.endsWith("/") ? pathname : pathname + "/";
   return (
-    <ul className="grid gap-1 lg:flex lg:items-center lg:gap-1" aria-label="站点栏目">
+    <ul className="grid gap-1 md:flex md:items-center md:gap-6" aria-label="站点栏目">
       {navigation.map(({ href, label }) => {
-        const section =
-          href !== "/" && (path.startsWith(href) || (href === "/evaluation/" && path === "/cases/"));
+        const isDatasetAlias =
+          href === "/resources/" &&
+          (path.startsWith("/resources/") ||
+            path.startsWith("/metrics/") ||
+            path.startsWith("/evaluation/") ||
+            path.startsWith("/cases/"));
+        const isTeamAlias =
+          href === "/team/" && (path.startsWith("/team/") || path.startsWith("/about/"));
+        const isSection =
+          href !== "/" && (path.startsWith(href) || isDatasetAlias || isTeamAlias);
+
         return (
           <li key={href}>
             <Link
               href={href}
               className="nav-link"
-              aria-current={path === href ? "page" : section ? "location" : undefined}
+              aria-current={path === href ? "page" : isSection ? "location" : undefined}
             >
               {label}
             </Link>
@@ -31,15 +40,15 @@ export function Navigation() {
   const pathname = usePathname();
   return (
     <>
-      <nav className="hidden lg:block" aria-label="主导航">
+      <nav className="hidden md:block" aria-label="主导航">
         <NavigationLinks pathname={pathname} />
       </nav>
-      <details key={pathname} className="relative lg:hidden">
-        <summary className="nav-link cursor-pointer list-none rounded-full border border-[#fff4e0]/15 bg-[#fff8ec]/8 px-3.5 py-1.5 text-xs font-semibold text-[#faf3e3]">
-          导航
+      <details key={pathname} className="relative md:hidden">
+        <summary className="flex min-h-11 shrink-0 cursor-pointer list-none items-center px-2 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+          菜单
         </summary>
         <nav
-          className="absolute right-0 z-20 mt-2 w-44 rounded-2xl border border-[#fff4e0]/15 bg-[#1d1714]/95 p-2 shadow-2xl backdrop-blur-xl"
+          className="absolute right-0 z-20 mt-1 w-40 rounded-md border border-rule bg-white p-2 shadow-sm"
           aria-label="主导航"
         >
           <NavigationLinks pathname={pathname} />

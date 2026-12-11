@@ -43,16 +43,16 @@ export function MethodologyCard({ spec, compact = false }: MethodologyCardProps)
   return (
     <section
       aria-label={`${spec.title}口径与方法说明卡`}
-      className="rounded-[18px] border border-rule/80 bg-[#faf8f4] p-4 md:p-5"
+      className="rounded-lg border border-rule bg-slate-50/70 p-4 md:p-5"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule/70 pb-2.5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2.5">
         <div className="flex items-center gap-2">
-          <Info size={16} className="shrink-0 text-[#9e241b]" aria-hidden />
+          <Info size={15} className="shrink-0 text-accent" aria-hidden />
           <h3 className="text-sm font-semibold text-ink">
-            口径与方法说明卡（{spec.title}）
+            口径与方法说明（{spec.title}）
           </h3>
         </div>
-        <span className="chip text-xs text-secondary">独立口径，禁止合并总分</span>
+        <span className="text-xs text-secondary">独立口径，不合并总分</span>
       </div>
 
       {!compact && <p className="mb-4 text-sm text-secondary">{spec.subtitle}</p>}
@@ -68,8 +68,8 @@ export function MethodologyCard({ spec, compact = false }: MethodologyCardProps)
         ))}
       </dl>
 
-      <p className="mt-4 rounded-xl bg-[#efeae0] px-3.5 py-2.5 text-xs leading-relaxed text-ink">
-        <strong>口径边界：</strong>
+      <p className="mt-4 rounded-md bg-white px-3.5 py-2.5 text-xs leading-relaxed text-secondary border border-rule">
+        <strong className="text-ink">口径边界：</strong>
         {spec.boundaryNote}
       </p>
     </section>

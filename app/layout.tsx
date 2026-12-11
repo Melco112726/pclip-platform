@@ -13,53 +13,50 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
-      <body className="flex flex-col">
+      <body className="flex flex-col bg-white text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-full focus:bg-panel focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent focus:shadow"
         >
           跳到主要内容
         </a>
-        <header className="sticky top-0 z-30 border-b border-[#fff4e0]/10 bg-[#171210]/92 backdrop-blur-xl">
-          <div className="site-container flex min-h-16 items-center justify-between gap-4 py-2.5">
-            <Link href="/" className="group flex items-center gap-2.5">
-              <span
-                aria-hidden
-                className="font-kai inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-br from-[#c43125] to-[#8e1e16] text-base text-[#fbf4e6] shadow-[inset_0_1px_0_rgba(255,240,215,0.4),0_3px_10px_rgba(158,36,27,0.42)] transition-transform duration-300 group-hover:scale-105"
-              >
-                象
-              </span>
-              <span className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-didot text-lg font-bold tracking-[0.12em] text-[#f5ece0]">
-                  PCLIP
-                </span>
-                <span className="hidden text-xs text-[#f5ece0]/65 sm:inline">{siteName}</span>
-              </span>
+
+        <header className="sticky top-0 z-30 border-b border-rule bg-white">
+          <div className="site-container flex min-h-[65px] items-center justify-between gap-3 md:min-h-[70px]">
+            <Link href="/" className="flex items-center gap-2.5 leading-tight md:gap-4">
+              <span className="font-brand text-[26px] font-bold tracking-[-1px] text-accent md:text-3xl">PCLIP</span>
+              <span className="border-l border-rule pl-2.5 text-[11px] font-semibold md:pl-4 md:text-[13px]">{siteName}</span>
             </Link>
             <Navigation />
           </div>
         </header>
-        <main id="main-content" className="flex-1">
+
+        <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-20">
           {children}
         </main>
-        <footer className="palace-dark-band border-t border-[#c5a059]/20 text-sm text-[#f2e9d8]/70">
-          <div className="site-container flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8">
-            <div className="space-y-0.5">
-              <p className="font-kai text-base text-[#faf3e3]">{labName}</p>
-              <p className="text-xs text-[#f2e9d8]/60">{siteName}（PCLIP）</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-              <Link
-                href="/about/#data-and-privacy"
-                className="text-[#e2bf78] underline decoration-[#e2bf78]/50 underline-offset-4 transition-opacity hover:opacity-80"
-              >
-                数据与隐私声明
+
+        <footer className="border-t border-rule bg-white">
+          <div className="site-container flex flex-col justify-between gap-1 py-3 text-xs text-secondary sm:flex-row sm:items-center sm:gap-4">
+            <p>
+              © 2026 {labName} · {siteName}（PCLIP）
+            </p>
+            <nav aria-label="页脚链接" className="flex items-center gap-2 whitespace-nowrap">
+              <Link href="/privacy/" className="inline-flex min-h-10 items-center hover:text-ink hover:underline">
+                隐私政策
               </Link>
-              <span className="rounded-full border border-[#fff4e0]/15 bg-[#fff8ec]/5 px-3 py-1 text-[#f2e9d8]/80">
-                V1.0 演示原型
+              <span aria-hidden className="text-slate-300">
+                |
               </span>
-              <span className="text-[#f2e9d8]/55">联系方式待提供</span>
-            </div>
+              <Link href="/team/" className="inline-flex min-h-10 items-center hover:text-ink hover:underline">
+                了解团队
+              </Link>
+              <span aria-hidden className="text-slate-300">
+                |
+              </span>
+              <Link href="/team/#join" className="inline-flex min-h-10 items-center hover:text-ink hover:underline">
+                加入我们
+              </Link>
+            </nav>
           </div>
         </footer>
       </body>

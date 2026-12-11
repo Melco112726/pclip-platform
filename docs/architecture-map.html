@@ -415,7 +415,7 @@
 <div class="map-root">
   <!-- 一句话目标与图例 -->
   <div class="goal-box">
-    <div class="goal-kicker">PCLIP · 一期架构总图 · 已冻结（2026-12-09）</div>
+    <div class="goal-kicker">PCLIP · 一期架构总图 · 纸白靛蓝六页方案（2026-12-11）</div>
     <div class="goal-text">一句话目标：评审专家或老师打开网址，无需配置环境，即可选一个示范概念走通「四图对照 → 三类原始指标 → 活动设计 → 匿名任务演示 → 学习报告」，且每处数据真假与接入状态一目了然。</div>
     <div class="goal-sub">三列结构：左列是所有数据仓库与规则来源 → 中列按 4 层从上往下加工展示 → 右列是产出与回写闭环。点击或悬停任意卡片可高亮关联链路。</div>
     <div class="legend-bar">
@@ -437,6 +437,33 @@
       </div>
     </div>
   </div>
+
+  <section class="cross-grid" aria-label="06 站落地路径">
+    <div class="cross-card">
+      <div class="cross-title">输入 <span class="badge actor-human">用户已选定</span></div>
+      <ul class="cross-list">
+        <li>纸白靛蓝六页的桌面和手机效果图</li>
+        <li>原 Next.js 页面、组件、素材和校验后的数据</li>
+        <li><a href="设计.md">逐页映射、共用组件与验收条件见设计文档</a></li>
+      </ul>
+    </div>
+    <div class="cross-card">
+      <div class="cross-title">落地 <span class="badge actor-code">06 站</span></div>
+      <ul class="cross-list">
+        <li>先统一页头页脚、字体、版心和四图组件</li>
+        <li>接通新版应用入口到报告，再完成首页、测试集、模型、团队与隐私</li>
+        <li>沿用原路由、独立指标、资源状态和匿名流程</li>
+      </ul>
+    </div>
+    <div class="cross-card">
+      <div class="cross-title">产出 <span class="badge actor-code">本地验收</span></div>
+      <ul class="cross-list">
+        <li>原项目六页源码、静态构建和真实页面截图</li>
+        <li>核对手机菜单、样例翻页、三类指标、应用全程及子路径</li>
+        <li>遇到交互或构建问题，修正后复验</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- 三列主图区 -->
   <div class="canvas-wrap" id="canvas">
@@ -569,14 +596,14 @@
               <span class="inp"><span class="tag-data">数据</span>核实统计 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-rule">规则</span>学术风格与声明 ← 红线词典</span>
             </div>
-            <div class="step-body">桌面端一行导航：首页 / 资源库 / 指标体系 / 应用体验 / 模型技术 / 测试案例 / 关于。测试案例保留测试与案例两页。</div>
-            <div class="step-body">象形文字文化教育智能平台（PCLIP）署名儿童文化与脑智实验室，页脚提供数据与隐私声明链接、「V1.0 演示原型」及联系方式占位。</div>
+            <div class="step-body">共用纸白靛蓝页头，桌面导航为主页、测试集、模型、应用体验、团队。手机菜单提供同样入口，测试与案例旧路径继续可访问。</div>
+            <div class="step-body">象形文字文化教育智能平台（PCLIP）署名儿童文化与脑智实验室。页脚提供隐私政策、了解团队与加入我们入口。</div>
             <div class="step-body">模型与技术页为图片上传及真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
             <div class="step-fail">失败处理：无真实成果时展示规范「规划中/待开展」卡片。</div>
           </div>
           <div class="out-card" data-for="s3">
             <div class="out-title">产出</div>
-            <div class="out-text">首页 / 模型 / 测试 / 案例 / 关于（5 页）</div>
+            <div class="out-text">首页、模型、团队、隐私政策，以及原测试、案例、关于页</div>
           </div>
         </div>
 
@@ -590,7 +617,7 @@
               <span class="inp"><span class="tag-data">数据</span>概念/符号/映射 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-img">图像</span>实物/甲骨/东巴/简体 ← 资产包</span>
             </div>
-            <div class="step-body">搜索、按文字系统/指标/状态筛选；详情页四图放大对照并标注「概念对应说明（非演变谱系）」。</div>
+            <div class="step-body">测试集先列三类独立指标，再逐个翻阅示范概念。详情页保留四图放大、来源和概念对应说明。</div>
             <div class="step-fail">失败处理：缺图或裂图显示带资源编号的规范占位框。</div>
           </div>
           <div class="out-card" data-for="s4">

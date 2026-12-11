@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./paper.css";
 
 @layer base {
   body {
@@ -7,19 +8,19 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cinnabar-bright);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
   h1, h2, h3 {
     color: var(--color-indigo-ink);
-    line-height: 1.28;
-    letter-spacing: -0.015em;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
 
   summary {
@@ -27,380 +28,126 @@
   }
 }
 
-@keyframes sealPulse {
-  0% { box-shadow: 0 0 0 0 rgba(244, 131, 116, 0.6); }
-  70% { box-shadow: 0 0 0 7px rgba(244, 131, 116, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(244, 131, 116, 0); }
-}
-
 @layer components {
   .site-container {
-    width: min(100% - 2rem, var(--container-site));
+    width: min(100%, var(--container-site));
+    padding-inline: clamp(12px, 5.64vw, 22px);
     margin-inline: auto;
   }
 
-  .font-song { font-family: var(--font-serif); }
-  .font-kai { font-family: var(--font-kai); }
-  .font-didot { font-family: var(--font-didot); }
+  @media (min-width: 1024px) { .site-container { padding-inline: 12px; } }
 
-  /* Apple / iOS 官网级圆润光滑纯白浮卡 */
+  .font-kai {
+    font-family: var(--font-kai);
+  }
+
+  /* 简洁白底细框容器，无浮夸阴影 */
   .panel {
     background: var(--color-panel);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--color-rule);
     border-radius: var(--radius-panel);
-    padding: clamp(1.15rem, 2.75vw, 2rem);
-    box-shadow:
-      0 8px 26px rgba(29, 29, 31, 0.05),
-      0 1px 3px rgba(29, 29, 31, 0.03);
-  }
-
-  /* 漆墨乌木特展暗面 */
-  .palace-hero-bg {
-    background:
-      radial-gradient(ellipse 65% 75% at 82% 24%, rgba(197, 160, 89, 0.18), transparent 62%),
-      radial-gradient(ellipse 52% 60% at 14% 88%, rgba(158, 36, 27, 0.22), transparent 60%),
-      radial-gradient(ellipse 40% 50% at 55% 60%, rgba(24, 100, 88, 0.16), transparent 65%),
-      linear-gradient(155deg, #1b1613 0%, #261e19 52%, #1c1613 100%);
-  }
-
-  .palace-grid-lines {
-    background-image: linear-gradient(to right, rgba(197, 160, 89, 0.065) 1px, transparent 1px);
-    background-size: 48px 100%;
-  }
-
-  .palace-dark-band {
-    background:
-      radial-gradient(ellipse 60% 85% at 88% 100%, rgba(24, 100, 88, 0.22), transparent 65%),
-      linear-gradient(180deg, #211b17 0%, #171310 100%);
-  }
-
-  /* Apple Pro 暗金毛玻璃圆润卡片 */
-  .bento-dark-card {
-    background: rgba(255, 248, 236, 0.055);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 244, 224, 0.1);
-    border-radius: 1.125rem;
-    transition:
-      transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.25s ease,
-      background-color 0.25s ease;
-  }
-
-  .bento-dark-card:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 248, 236, 0.09);
-    border-color: rgba(197, 160, 89, 0.45);
-  }
-
-  /* Apple 官网级四图展示浮卡 */
-  .ios-specimen-card {
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    border-radius: 1.375rem;
-    box-shadow:
-      0 8px 24px rgba(29, 29, 31, 0.06),
-      0 1px 3px rgba(29, 29, 31, 0.04);
-    transition:
-      transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .ios-specimen-card:hover {
-    transform: translateY(-5px) scale(1.01);
-    box-shadow:
-      0 20px 42px rgba(29, 29, 31, 0.12),
-      0 2px 6px rgba(29, 29, 31, 0.05);
-  }
-
-  /* iOS 分段控制器 */
-  .ios-segment {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px;
-    background: rgba(29, 29, 31, 0.07);
-    border-radius: 999px;
-  }
-
-  .ios-segment-btn {
-    border: none;
-    background: transparent;
-    color: #515154;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .ios-segment-btn:hover {
-    color: #1d1d1f;
-  }
-
-  .ios-segment-btn[aria-selected="true"] {
-    background: #ffffff;
-    color: #1d1d1f;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0.5px 1px rgba(0, 0, 0, 0.05);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
   }
 
   .text-link {
     color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.24em;
-    text-decoration-thickness: 1.5px;
-    transition: color 0.18s ease, opacity 0.18s ease;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
   }
 
   .text-link:hover {
-    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
-  /* 漆墨顶栏 iOS 胶囊导航 */
+  /* 极简纯白顶栏导航 */
   .nav-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     white-space: nowrap;
-    border-radius: var(--radius-pill);
-    padding: 0.38rem 0.78rem;
-    font-size: 0.875rem;
-    color: rgba(245, 236, 224, 0.76);
-    transition: color 0.2s ease, background-color 0.22s ease;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--color-secondary);
+    transition: color 0.15s ease;
   }
 
   .nav-link:hover {
-    color: #ffffff;
-    background: rgba(255, 248, 236, 0.09);
+    color: var(--color-ink);
   }
 
   .nav-link[aria-current] {
-    color: #faf3e3;
+    color: var(--color-accent);
     font-weight: 600;
-    background: rgba(194, 48, 36, 0.3);
-    box-shadow: inset 0 0 0 1px rgba(244, 166, 150, 0.3);
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+    text-decoration-thickness: 2px;
   }
 
-  /* 5 类真实性状态胶囊 */
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    width: fit-content;
-    border-radius: var(--radius-pill);
-    padding: 0.24rem 0.78rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
+  @media (min-width: 768px) { .nav-link { padding-inline: 0; } }
 
-  .status-real, .status-expert { color: var(--color-accent); background: var(--color-accent-tint); }
-  .status-demo { color: var(--color-cinnabar); background: var(--color-warning-tint); }
-  .status-simulated { color: #5b4320; background: #f6ecd9; }
-  .status-planned { color: var(--color-secondary); background: var(--color-neutral-tint); }
-
-  .status-demo-dark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.28rem 0.82rem;
-    border-radius: 999px;
-    background: rgba(189, 50, 39, 0.24);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #f9c4bb;
-    border: 1px solid rgba(249, 196, 187, 0.28);
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .pulse-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: #f48374;
-    animation: sealPulse 2.4s ease-out infinite;
-  }
-
-  /* 主按钮：iOS 超光滑胶囊 + 深朱砂鎏金扫光动效 */
+  .status { color: var(--color-secondary); font-size: .8125rem; }
+  .detail-note { color: var(--color-secondary); font-size: .875rem; }
+  .btn-secondary:disabled { color: #79818e; background: #f6f7f9; cursor: default; }
+  /* 简单主按钮 */
   .btn-primary {
-    position: relative;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(244, 212, 152, 0.42);
-    background: linear-gradient(135deg, #c23024 0%, #921e15 100%);
-    color: #fcf6ea;
-    padding: 0.62rem 1.35rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 240, 210, 0.3),
-      0 6px 18px rgba(158, 36, 27, 0.34);
-    transition:
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.28s ease,
-      border-color 0.25s ease;
+    gap: 0.4rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: #ffffff;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
     cursor: pointer;
-  }
-
-  .btn-primary::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -115%;
-    width: 75%;
-    height: 100%;
-    background: linear-gradient(110deg, transparent 0%, rgba(255, 232, 180, 0.42) 50%, transparent 100%);
-    transition: left 0.58s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: background-color 0.15s ease;
   }
 
   .btn-primary:hover {
-    transform: translateY(-2px) scale(1.015);
-    border-color: #ebd08f;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 240, 210, 0.45),
-      0 11px 26px rgba(194, 48, 36, 0.45);
+    background: var(--color-accent-hover);
   }
 
-  .btn-primary:hover::before {
-    left: 130%;
-  }
-
-  .btn-primary:active {
-    transform: scale(0.98);
-  }
-
-  /* 亮底次按钮：iOS 磨砂圆润白胶囊 */
+  /* 简单次按钮 */
   .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(29, 29, 31, 0.14);
-    background: rgba(255, 255, 255, 0.88);
+    gap: 0.4rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-rule);
+    background: #ffffff;
     color: var(--color-ink);
     padding: 0.6rem 1.25rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    backdrop-filter: blur(10px);
-    transition:
-      transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.26s ease;
+    font-size: 0.9375rem;
+    font-weight: 500;
     cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .btn-secondary:hover {
-    background: #ffffff;
-    border-color: rgba(29, 29, 31, 0.28);
-    transform: translateY(-1.5px);
-    box-shadow: 0 6px 16px rgba(29, 29, 31, 0.08);
-  }
-
-  .btn-secondary:active {
-    transform: scale(0.98);
-  }
-
-  /* 暗底次按钮：iOS 暗金毛玻璃胶囊 + 鎏金波纹填满 */
-  .btn-gold-sweep {
-    position: relative;
-    overflow: hidden;
-    z-index: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid rgba(215, 181, 114, 0.45);
-    background: rgba(255, 248, 236, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #f5e7cc;
-    padding: 0.62rem 1.3rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      color 0.3s ease,
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.25s ease;
-  }
-
-  .btn-gold-sweep::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(125deg, #d2ae67 0%, #b38d44 100%);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .btn-gold-sweep:hover {
-    color: #1a1512;
-    border-color: #e7ca88;
-    transform: translateY(-2px);
-  }
-
-  .btn-gold-sweep:hover::before {
-    transform: scaleX(1);
-  }
-
-  .btn-gold-sweep:active {
-    transform: scale(0.98);
-  }
-
-  /* 宣纸圆润玻璃竖排立签 */
-  .vertical-plaque {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    border: 1px solid rgba(255, 248, 235, 0.68);
-    border-radius: 1.125rem;
-    background: linear-gradient(180deg, rgba(250, 245, 234, 0.96) 0%, rgba(238, 229, 212, 0.92) 100%);
-    backdrop-filter: blur(14px);
-    padding: 1rem 0.65rem;
-    font-family: var(--font-kai);
-    font-size: 0.95rem;
-    letter-spacing: 0.22em;
-    color: #1b1613;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 14px 32px rgba(0, 0, 0, 0.42);
-    transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.36s ease;
-  }
-
-  .vertical-plaque:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 1),
-      0 20px 38px rgba(0, 0, 0, 0.5);
+    border-color: #cbd5e1;
+    background: var(--color-surface);
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.3rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(29, 29, 31, 0.08);
-    background: #f2f1ed;
-    color: #515154;
-    padding: 0.22rem 0.7rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-surface);
+    color: var(--color-secondary);
+    padding: 0.2rem 0.65rem;
     font-size: 0.8125rem;
     line-height: 1.4;
-    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   .chip-active {
-    border-color: rgba(24, 100, 88, 0.25);
+    border-color: var(--color-accent);
     background: var(--color-accent-tint);
     color: var(--color-accent);
     font-weight: 600;
@@ -415,8 +162,8 @@
     width: 100%;
     overflow-x: auto;
     border: 1px solid var(--color-rule);
-    border-radius: 1rem;
-    background: var(--color-panel);
+    border-radius: var(--radius-panel);
+    background: #ffffff;
   }
 
   .data-table {
@@ -427,17 +174,17 @@
   }
 
   .data-table th {
-    background: #f6f4ef;
+    background: var(--color-surface);
     color: var(--color-secondary);
     font-weight: 600;
-    padding: 0.7rem 0.9rem;
+    padding: 0.65rem 0.9rem;
     border-bottom: 1px solid var(--color-rule);
     white-space: nowrap;
   }
 
   .data-table td {
-    padding: 0.7rem 0.9rem;
-    border-bottom: 1px solid #efebe3;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
     color: var(--color-ink);
     vertical-align: top;
     font-variant-numeric: tabular-nums;
@@ -453,12 +200,5 @@
 
   .learning-demo .panel {
     border-radius: var(--radius-learning);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }
