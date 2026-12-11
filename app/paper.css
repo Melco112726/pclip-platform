@@ -1,8 +1,8 @@
 @layer components {
-  .paper-page { padding-block: 1.7rem 2rem; }
+  .paper-page { padding-block: 2rem 3rem; }
   .paper-title {
     margin-block: 0.65rem 1rem;
-    font-size: clamp(2.1rem, 4.5vw, 3.125rem);
+    font-size: clamp(2rem, 4.8vw, 3rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.025em;
@@ -12,8 +12,8 @@
   .paper-lead {
     max-width: 44rem;
     color: var(--color-secondary);
-    font-size: 0.975rem;
-    line-height: 1.8;
+    font-size: clamp(1rem, 1.65vw, 1.25rem);
+    line-height: 1.65;
     text-wrap: pretty;
   }
   .paper-note { color: var(--color-secondary); font-size: 0.8125rem; }
@@ -24,12 +24,108 @@
     color: var(--color-accent);
     font-size: 0.875rem;
   }
-  .paper-heading { margin-bottom: 1rem; font-size: 1.4rem; font-weight: 650; }
-  .paper-section { margin-top: 1.65rem; border-top: 1px solid var(--color-rule); padding-top: 1.5rem; }
+  .paper-heading { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 700; }
+  .paper-section { margin-top: clamp(2rem, 5vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--color-rule); }
   .paper-hero, .paper-split { display: grid; gap: 1.5rem; }
+  .hero-byline { display: flex; align-items: center; gap: .7rem; color: #40615b; font-size: .875rem; font-weight: 600; }
+  .hero-byline::before { content: ""; width: 2.25rem; height: 2px; background: #74968b; }
+  .hero-intro .paper-title {
+    margin-block: .95rem 1rem;
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: 0;
+  }
+  .hero-intro .paper-lead { max-width: 27em; font-size: clamp(1rem, 1.6vw, 1.1875rem); }
+  .hero-entries { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: 1.5rem; }
+  .hero-story {
+    flex: 1 1 20rem;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 7rem;
+    overflow: hidden;
+    border-radius: .85rem;
+    background: #f1f3e9;
+    box-shadow: inset 0 0 0 1px rgb(61 89 71 / 12%);
+  }
+  .hero-story img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 46%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    mask-image: linear-gradient(to right, transparent, black 32%);
+  }
+  .hero-story-copy { display: grid; gap: .4rem; width: 62%; padding: 1rem 0 1rem clamp(.85rem, 2vw, 1.35rem); }
+  .hero-story-quote { color: #475747; font-size: .82rem; }
+  .hero-story-title { display: flex; align-items: center; gap: .35rem; color: #253d36; font-weight: 650; line-height: 1.45; }
+  .hero-story-title svg { flex-shrink: 0; }
+  .hero-dataset { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+  .hero-story:is(:hover, :focus-visible) .hero-story-title { text-decoration: underline; text-underline-offset: .25em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-story-title svg { transition: transform .2s ease-out; }
+    .hero-story:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+  }
+  .hero-specimen { display: block; position: relative; isolation: isolate; border-radius: 1.15rem; }
+  .hero-specimen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(130deg, #c8defd, #afbdf4);
+    box-shadow: 0 12px 30px rgb(33 57 94 / 12%);
+  }
+  .hero-specimen figure { background: #f0f5ff; border: 1px solid #dbe4f2; border-radius: inherit; }
+  .workflow-panel {
+    margin-top: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border: 1px solid #e6eaf0;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 25px rgb(31 49 79 / 6%);
+  }
+  .workflow-panel .paper-heading { font-size: clamp(1.375rem, 2.5vw, 1.75rem); }
+  .feature-section { margin-block: clamp(3rem, 7vw, 5.5rem); }
+  .feature-section > h2 { text-align: center; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .feature-cards { display: grid; gap: clamp(1rem, 2.2vw, 2rem); }
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    height: 100%;
+    border: 1px solid rgb(39 59 91 / 8%);
+    border-radius: 1rem;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    background: linear-gradient(135deg, #f1f6ff, #e3eafa);
+  }
+  .feature-cards li:nth-child(2) .feature-card { background: linear-gradient(135deg, #faf4fd, #f6eaf5); }
+  .feature-cards li:nth-child(3) .feature-card { background: linear-gradient(135deg, #effaf5, #dff6ec); }
+  .feature-card h3 { font-size: clamp(1.125rem, 2vw, 1.25rem); font-weight: 700; }
+  .feature-card p { font-size: clamp(1rem, 1.6vw, 1.125rem); line-height: 1.7; margin-bottom: 1rem; }
+  .feature-action { margin-top: auto; padding: .6rem 1.1rem; border-radius: .6rem; color: white; background: #233047; font-weight: 550; }
+  .feature-card:focus-visible { outline-offset: 4px; box-shadow: 0 12px 24px rgb(35 48 71 / 14%); }
+  .feature-card:active .feature-action { background: var(--color-accent); }
+  @media (hover: hover) and (pointer: fine) {
+    .feature-card:hover { border-color: #c4cddd; box-shadow: 0 12px 24px rgb(35 48 71 / 14%); }
+    .hero-specimen:hover figure { border-color: #a6bbde; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature-card, .hero-specimen::before { transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .25s; }
+    .feature-card:focus-visible { transform: translateY(-4px); }
+    @media (hover: hover) and (pointer: fine) {
+      .feature-card:hover { transform: translateY(-4px) scale(1.035); }
+      .hero-specimen:hover::before, .hero-specimen:focus-visible::before { transform: rotate(3deg); }
+    }
+  }
   .paper-ruled {
-    border-top: 2px solid var(--color-accent);
-    padding-top: 0.625rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-panel);
+    padding: 1.125rem;
   }
   .paper-page .btn-primary, .paper-page .btn-secondary {
     min-height: 44px;
@@ -40,8 +136,11 @@
   .specimen-image img { max-width: 8rem; }
 
   @media (min-width: 768px) {
-    .paper-page { padding-block: 2.5rem 2.25rem; }
-    .paper-hero { grid-template-columns: 1fr 1fr; align-items: center; gap: 3.875rem; padding-bottom: 1.875rem; }
+    .paper-page { padding-block: 3.5rem 4rem; }
+    .paper-hero { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+    .hero-specimen::before { transform: rotate(1.5deg); }
+    .feature-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feature-action { align-self: center; }
     .paper-split { grid-template-columns: 1fr 1.5fr; gap: 4.375rem; }
     .specimen-wide .specimen-image { height: 9.0625rem; }
     .specimen-wide .specimen-image img { max-width: 10rem; }

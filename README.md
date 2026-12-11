@@ -76,7 +76,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 | 指标体系 | `/metrics/subjective-similarity/` | 幼儿主观象似性专题页（独立分组出图 + 同步表 + 口径卡） |
 | 指标体系 | `/metrics/objective-similarity/` | 客观象似性（CV / 拓扑）专题页 |
 | 指标体系 | `/metrics/visual-complexity/` | 视觉复杂度专题页 |
-| 应用体验 | `/application/` | 马的四图对照与四步模拟演示入口 |
+| 应用体验 | `/application/` | 「水」的三页应用体验，含字符分析、活动与游戏、学习效果评测。各屏支持 #analysis、#activity、#assessment 直达 |
 | 应用体验 | `/application/resource-analysis/` | 资源特征分析体验（读取静态指标 + 预置摘要 + 置灰二期视觉算法占位） |
 | 应用体验 | `/application/activity-design/` | 情境化活动设计（3–7 岁四段 × 学校/家庭/社会三场景 × 时长与目标匹配预置模板） |
 | 应用体验 | `/application/learning-demo/` | 匿名儿童学习任务演示（自动生成 `DEMO-SESSION-*`，大字号圆角交互，零 PII） |

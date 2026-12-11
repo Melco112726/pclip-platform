@@ -24,16 +24,16 @@ const steps = [
 
 export function PaperWorkflow({ heading, showLinks = false }: { heading: string; showLinks?: boolean }) {
   return (
-    <section className="paper-section">
+    <section className="workflow-panel">
       <h2 className="paper-heading">{heading}</h2>
-      <ol className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
+      <ol className="grid gap-6 sm:grid-cols-2 sm:gap-x-10">
         {steps.map(({ title, description, href }, index) => (
-          <li key={title} className="paper-ruled">
-            <h3 className="mb-1.5 text-[17px] font-semibold">
+          <li key={title}>
+            <h3 className="mb-1.5 text-lg font-semibold">
               <span className="mr-2 text-accent" aria-hidden>{index + 1}</span>
               {showLinks && href ? <Link href={href} className="text-link font-semibold">{title}</Link> : title}
             </h3>
-            <p className="text-sm text-secondary">{description}</p>
+            <p className="leading-relaxed text-secondary">{description}</p>
           </li>
         ))}
       </ol>
