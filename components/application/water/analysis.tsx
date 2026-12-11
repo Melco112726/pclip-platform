@@ -22,20 +22,28 @@ const objectiveByMaterial: Partial<Record<string, number | null>> = {
 
 function Materials() {
   const [group, setGroup] = useState<Group>("grade2");
+  const scores = water.records.flatMap(record => {
+    const score = record.rating[group];
+    return score == null ? [] : [record.label + " " + score.toFixed(2)];
+  });
   return (
     <>
       <div className="water-caption">
         <div><h2>实物、字形与指标</h2><small>{dataStatusLabels.real}</small></div>
-        <label>评分组别 <select aria-label="评分组别" value={group} onChange={e => setGroup(e.target.value as Group)}>
+        <label>主观象似性评分组别 <select value={group} onChange={e => setGroup(e.target.value as Group)}>
           {Object.entries(groups).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select></label>
       </div>
-      <p className="water-note water-radar-note">评分组别决定主观象似性的取值。视觉复杂度显示黑像素比例，概念熟悉度取教师对「水」的评价。</p>
+      <p className="water-group-scores" aria-live="polite" aria-atomic="true">
+        <strong>{groups[group]}均值（满分 5 分）</strong>　{scores.join("　·　") || MISSING_VALUE}
+      </p>
+      <p className="water-note water-radar-note">客观象似性和黑像素比例取自材料记录，概念熟悉度取教师对「水」的评价。缺一项时，虚线连接缺项两侧的实测点。</p>
       <div className="water-symbols">
         {water.records.map(record => (
           <article key={record.code} className={record.code === "object" ? "water-reference" : undefined}>
-            <figure><img src={assetPath("/assets/water/" + record.code + ".webp")} alt={record.code === "object" ? "水面和飞溅的水滴" : record.label + "「水」施测用图"} />
+            <figure><img src={assetPath("/assets/water/" + (record.displayImage ?? record.code + ".webp"))} alt={record.displayAlt ?? record.label + "「水」施测用图"} />
               <figcaption>{record.label}</figcaption></figure>
+            {record.code === "object" && <p className="water-note text-center">实物图暂无幼儿主观评分。此处展示字库参照图，复杂度对应原施测图 shui6.png。</p>}
             <MaterialRadar material={record.label} group={groups[group]} subjective={record.rating[group]}
               objective={objectiveByMaterial[record.code] ?? null}
               blackPixelRatio={record.complexity.black_pixel_ratio} familiarity={water.teacherMean} />
