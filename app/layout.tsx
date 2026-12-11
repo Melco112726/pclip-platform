@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Navigation } from "@/components/layout/navigation";
-import { labName, siteName } from "@/lib/routes";
+import { labName, siteEnglishName, siteName } from "@/lib/routes";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,11 +21,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           跳到主要内容
         </a>
 
-        <header className="sticky top-0 z-30 border-b border-rule bg-white">
-          <div className="site-container flex min-h-[65px] items-center justify-between gap-3 md:min-h-[70px]">
+        <header className="sticky top-0 z-30 border-b border-rule bg-white shadow-xs">
+          <div className="site-container flex min-h-16 items-center justify-between gap-3 md:min-h-[76px]">
             <Link href="/" className="flex items-center gap-2.5 leading-tight md:gap-4">
               <span className="font-brand text-[26px] font-bold tracking-[-1px] text-accent md:text-3xl">PCLIP</span>
-              <span className="border-l border-rule pl-2.5 text-[11px] font-semibold md:pl-4 md:text-[13px]">{siteName}</span>
+              <span className="border-l border-rule pl-2.5 md:pl-4">
+                <span className="block text-[13px] font-semibold sm:text-base">{siteName}</span>
+                <span lang="en" className="mt-1 hidden text-[13px] text-secondary md:block lg:text-sm">{siteEnglishName}</span>
+              </span>
             </Link>
             <Navigation />
           </div>
@@ -35,8 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        <footer className="border-t border-rule bg-white">
-          <div className="site-container flex flex-col justify-between gap-1 py-3 text-xs text-secondary sm:flex-row sm:items-center sm:gap-4">
+        <footer className="border-t border-rule bg-surface">
+          <div className="site-container flex flex-col justify-between gap-1 py-5 text-xs text-secondary sm:flex-row sm:items-center sm:gap-4 md:py-7">
             <p>
               © 2026 {labName} · {siteName}（PCLIP）
             </p>

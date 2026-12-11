@@ -40,11 +40,10 @@ export function PageShell({ title, description, note, parent, status, children }
         </nav>
       )}
 
-      <header className="mx-auto mb-10 space-y-3 text-center md:mb-14">
-        <h1 className="text-4xl font-bold tracking-tight text-accent md:text-5xl">{title}</h1>
-        <p aria-hidden className="mx-auto my-5 h-1 w-12 rounded-full bg-accent" />
-        {description && <p className="text-base text-ink md:text-lg">{description}</p>}
-        {(status || note) && <p className="detail-note">{[status && dataStatusLabels[status], note].filter(Boolean).join("。")}</p>}
+      <header className="mb-10 border-b border-rule pb-6 md:mb-12">
+        <h1 className="paper-title">{title}</h1>
+        {description && <p className="paper-lead">{description}</p>}
+        {(status || note) && <p className="detail-note mt-3">{[status && dataStatusLabels[status], note].filter(Boolean).join("。")}</p>}
       </header>
 
       <div className="space-y-12 md:space-y-16">{children}</div>

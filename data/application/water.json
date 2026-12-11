@@ -1,0 +1,96 @@
+{
+  "dataStatus": "real",
+  "concept": "水",
+  "source": "《材料第二轮对齐_81项_含待商榷名单》对齐主表第 58 行",
+  "teacherCount": 8,
+  "teacherMean": 4.375,
+  "photoSemanticMean": 0.87,
+  "drawingSemanticMean": 0.855,
+  "records": [
+    {
+      "label": "实物图",
+      "code": "object",
+      "original": "image/shui/shui6.png",
+      "rating": {
+        "grade2": null,
+        "grade3": null,
+        "all": null
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.48877,
+        "perimeter_px": 4078,
+        "perimeter_area_ratio": 0.031828,
+        "connected_components": 28,
+        "holes_count": 244
+      }
+    },
+    {
+      "label": "简笔画",
+      "code": "drawing",
+      "original": "image/shui/shui2.jpg",
+      "rating": {
+        "grade2": 4.033333,
+        "grade3": 4.071429,
+        "all": 4.051724
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.0798,
+        "perimeter_px": 2491,
+        "perimeter_area_ratio": 0.119078,
+        "connected_components": 8,
+        "holes_count": 1
+      }
+    },
+    {
+      "label": "东巴文",
+      "code": "dongba",
+      "original": "image/shui/shui3.png",
+      "rating": {
+        "grade2": 2.633333,
+        "grade3": 2.642857,
+        "all": 2.637931
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.121136,
+        "perimeter_px": 3048,
+        "perimeter_area_ratio": 0.095985,
+        "connected_components": 3,
+        "holes_count": 3
+      }
+    },
+    {
+      "label": "甲骨文",
+      "code": "oracle",
+      "original": "image/shui/shui4.png",
+      "rating": {
+        "grade2": 2.5,
+        "grade3": 2.035714,
+        "all": 2.275862
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.061192,
+        "perimeter_px": 1611,
+        "perimeter_area_ratio": 0.10043,
+        "connected_components": 5,
+        "holes_count": 0
+      }
+    },
+    {
+      "label": "简体汉字",
+      "code": "modern",
+      "original": "image/shui/shui5.jpg",
+      "rating": {
+        "grade2": 2.5,
+        "grade3": 3.392857,
+        "all": 2.931034
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.09552,
+        "perimeter_px": 1969,
+        "perimeter_area_ratio": 0.078634,
+        "connected_components": 2,
+        "holes_count": 0
+      }
+    }
+  ]
+}

@@ -7,24 +7,24 @@
   /* 极简学术浅色体系：纯白底 + 单强调色（深靛蓝）+ 中性灰 */
   --color-paper: #ffffff;
   --color-panel: #ffffff;
-  --color-surface: #f8fafc;
-  --color-ink: #202735;
-  --color-indigo-ink: #202735;
-  --color-indigo-tint: #f4f4fa;
+  --color-surface: #f6f8fb;
+  --color-ink: #222c39;
+  --color-indigo-ink: #192d50;
+  --color-indigo-tint: #eff3f9;
   --color-secondary: #5d6678;
   --color-rule: #dce0e8;
 
   /* 单一强调色与克制语义色 */
-  --color-accent: #34458a;
-  --color-accent-hover: #223170;
-  --color-accent-tint: #f4f4fa;
+  --color-accent: #2d477a;
+  --color-accent-hover: #193359;
+  --color-accent-tint: #eff3f9;
   --color-warning: #92400e;
   --color-warning-tint: #fef3c7;
   --color-neutral-tint: #f1f5f9;
 
   /* 简洁克制圆角 */
   --radius-control: 0.5rem;
-  --radius-panel: 1.5rem;
+  --radius-panel: 0.75rem;
   --radius-learning: 1.25rem;
   --radius-pill: 999px;
   --container-site: 1024px;

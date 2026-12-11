@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FeatureCards } from "@/components/layout/feature-cards";
 import { ResourceBrowser } from "@/components/resource/resource-browser";
 import { getAllResourceSummaries, getPlatformStats } from "@/lib/data";
 import { PENDING_METHOD_SPEC } from "@/lib/data/vocabulary";
@@ -23,20 +23,7 @@ export default function ResourcesPage() {
         <h1 className="paper-title">先看字形，再读指标</h1>
         <p className="paper-lead">从同一个对象出发，比较不同符号如何呈现它。三类指标各自解释，不合并为综合分数。</p>
       </header>
-      <section className="paper-section">
-        <h2 className="paper-heading">三个独立的观察角度</h2>
-        <div className="grid gap-4 md:grid-cols-3 md:gap-7">
-          {metrics.map(({ href, title, description }) => (
-            <article key={href} className="paper-ruled">
-              <h3 className="mb-2 text-[17px] font-semibold">{title}</h3>
-              <p className="text-sm text-secondary">{description}</p>
-              <Link href={href} className="text-link inline-flex min-h-11 items-center text-sm" aria-label={`查看${title}的口径与方法`}>
-                查看口径与方法
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <FeatureCards heading="三个独立的观察角度" entries={metrics.map(metric => ({ ...metric, action: "查看口径与方法" }))} />
       <ResourceBrowser items={items} />
       {!hasVerifiedValues && (
         <section className="paper-section paper-split">

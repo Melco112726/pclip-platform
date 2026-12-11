@@ -68,13 +68,15 @@
     min-height: 44px;
     white-space: nowrap;
     padding: 0.35rem 0.6rem;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     color: var(--color-secondary);
     transition: color 0.15s ease;
   }
 
-  .nav-link:hover {
-    color: var(--color-ink);
+  .nav-link:hover, .nav-link:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: .4em;
   }
 
   .nav-link[aria-current] {
@@ -85,7 +87,8 @@
     text-decoration-thickness: 2px;
   }
 
-  @media (min-width: 768px) { .nav-link { padding-inline: 0; } }
+  @media (min-width: 768px) { .nav-link { padding-inline: 0; font-size: 1rem; } }
+  @media (min-width: 1024px) { .nav-link { font-size: 1.125rem; } }
 
   .status { color: var(--color-secondary); font-size: .8125rem; }
   .detail-note { color: var(--color-secondary); font-size: .875rem; }
