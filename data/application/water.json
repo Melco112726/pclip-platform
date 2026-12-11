@@ -10,6 +10,8 @@
     {
       "label": "实物图",
       "code": "object",
+      "displayImage": "shui_photo_ref_01.webp",
+      "displayAlt": "清澈的溪水在草地和卵石之间蜿蜒流过",
       "original": "image/shui/shui6.png",
       "rating": {
         "grade2": null,

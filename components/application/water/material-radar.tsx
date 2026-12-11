@@ -40,6 +40,7 @@ export function MaterialRadar({ material, group, subjective, objective, blackPix
     const [min, max] = axis.range;
     return value == null ? null : point(axis, (value - min) / (max - min));
   });
+  const knownPoints = points.filter(p => p !== null);
   const description = axes.map((axis, index) => axis.label + " " + labels[index]).join("，");
   return (
     <svg className="water-radar" viewBox="0 0 320 188" role="img"
@@ -54,12 +55,16 @@ export function MaterialRadar({ material, group, subjective, objective, blackPix
         const end = point(axis, 1);
         return <line key={axis.label} className="water-radar-grid" x1={160} y1={92} x2={end.x} y2={end.y} />;
       })}
+      {knownPoints.length >= 3 && (
+        <polygon className="water-radar-area" points={knownPoints.map(p => p.x + "," + p.y).join(" ")} />
+      )}
       {points.map((p, index) => {
         if (!p) return null;
-        const next = points[(index + 1) % points.length];
+        const adjacent = points[(index + 1) % points.length];
+        const next = adjacent ?? (knownPoints.length === 3 ? points[(index + 2) % points.length] : null);
         return <g key={axes[index].label} className="water-radar-series">
-          {next && <line x1={p.x} y1={p.y} x2={next.x} y2={next.y} />}
-          <circle cx={p.x} cy={p.y} r={3.5} />
+          {next && <line x1={p.x} y1={p.y} x2={next.x} y2={next.y} strokeDasharray={adjacent ? undefined : "3 3"} />}
+          <circle cx={p.x} cy={p.y} r={2} stroke="none" />
         </g>;
       })}
       {axes.map((axis, index) => (

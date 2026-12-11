@@ -40,8 +40,10 @@
 .water-disclosure summary { padding: .65rem 0; font-weight: 600; }
 .water-disclosure p { margin: .25rem 0; }
 .water-radar-note { margin-bottom: .7rem; }
+.water-group-scores { margin: .5rem 0; font-size: .9rem; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 .water-radar { display: block; width: 100%; max-width: 340px; margin: .65rem auto .25rem; }
 .water-radar-grid { fill: none; stroke: var(--color-rule); }
+.water-radar-area { fill: var(--color-accent); fill-opacity: .1; }
 .water-radar-series { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 2; }
 .water-radar text { fill: var(--color-ink); font-size: 15px; }
 .water-radar .water-radar-value { fill: var(--color-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
