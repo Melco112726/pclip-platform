@@ -71,7 +71,7 @@ export function SubjectiveRatingsTable({
   }
 
   return (
-    <div className="data-table-wrap">
+    <div className="data-table-wrap" tabIndex={0} role="region" aria-label="主观象似性记录，可横向滚动">
       <table className="data-table">
         <thead>
           <tr>
@@ -97,7 +97,7 @@ export function SubjectiveRatingsTable({
 
             return (
               <tr key={row.recordId}>
-                <td className="font-mono text-xs text-indigo-ink">{row.recordId}</td>
+                <td className="font-mono text-xs text-accent-hover">{row.recordId}</td>
                 {showConcept && (
                   <td>
                     <ConceptCell conceptId={row.conceptId} />
@@ -164,7 +164,7 @@ export function ObjectiveMetricsTable({
   }
 
   return (
-    <div className="data-table-wrap">
+    <div className="data-table-wrap" tabIndex={0} role="region" aria-label="客观象似性记录，可横向滚动">
       <table className="data-table">
         <thead>
           <tr>
@@ -185,7 +185,7 @@ export function ObjectiveMetricsTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row.metricId}>
-              <td className="font-mono text-xs text-indigo-ink">{row.metricId}</td>
+              <td className="font-mono text-xs text-accent-hover">{row.metricId}</td>
               {showConcept && (
                 <td>
                   <ConceptCell conceptId={row.conceptId} />
@@ -250,7 +250,7 @@ export function ComplexityMetricsTable({
   }
 
   return (
-    <div className="data-table-wrap">
+    <div className="data-table-wrap" tabIndex={0} role="region" aria-label="视觉复杂度记录，可横向滚动">
       <table className="data-table">
         <thead>
           <tr>
@@ -271,7 +271,7 @@ export function ComplexityMetricsTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row.metricId}>
-              <td className="font-mono text-xs text-indigo-ink">{row.metricId}</td>
+              <td className="font-mono text-xs text-accent-hover">{row.metricId}</td>
               {showConcept && (
                 <td>
                   <ConceptCell conceptId={row.conceptId} />

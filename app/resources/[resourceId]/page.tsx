@@ -62,19 +62,19 @@ function buildDemoFixtureData(kind: IndicatorKind): MetricChartDatum[] {
       unitLabel,
       scopeLabel: "通用布局示意（独立于研究表）",
       sampleOrVersion: "未接入真实样本/版本",
-      sourceLabel: "chart-demo.ts（一期占位预览）",
+      sourceLabel: "图表示例",
       status: "demo" as const,
     })),
     {
       id: `${kind}-null-slot`,
-      label: "缺失对照项（null）",
+      label: "缺失对照项",
       value: null,
       unitLabel,
-      scopeLabel: "验证缺失值不画为 0",
+      scopeLabel: "示例中的空缺项",
       sampleOrVersion: UNPROVIDED_VALUE,
-      sourceLabel: "红线规则示例",
+      sourceLabel: "图表示例",
       status: "demo" as const,
-      note: "此处保持 null，图表中空位显示，绝不替代为 0",
+      note: "缺失项在图表中留空",
     },
   ];
 }
@@ -150,17 +150,40 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
       title={concept.conceptName}
       description={
         concept.description ??
-        "当前概念说明字段为 null（待专业人员补充）；以下按统一数据层展示四图对照、概念对应关系、三类独立指标与来源信息。"
+        "四图按同一对象并列展示。点击图像可查看大图、来源与版本。"
       }
       parent={navigation[1]}
       status={concept.dataStatus}
     >
+      <nav className="detail-index" aria-label="概念详情目录"><a href="#comparison-title">四图对照</a><a href="#object-meta-heading">基本信息</a><a href="#mapping-title">概念对应</a><a href="#metrics-section-title">三类指标</a><a href="#sources-heading">来源与审核</a></nav>
+{/* 2. 四图并列对照区 */}
+      <section aria-labelledby="comparison-title" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="comparison-title" className="text-xl font-bold text-accent-hover">
+              四图对照
+            </h2>
+            <p className="mt-1 text-sm text-secondary">
+              各图按原比例展示，排列顺序不表示文字的历史演变。
+            </p>
+          </div>
+          <span className="font-mono text-xs text-secondary">概念编号：{concept.conceptId}</span>
+        </div>
+
+        <FourPanelComparison
+          conceptId={concept.conceptId}
+          conceptName={concept.conceptName}
+          conceptStatus={concept.dataStatus}
+          panels={panels}
+        />
+      </section>
+
       {/* 1. 对象基本信息与快捷流转 */}
       <section aria-labelledby="object-meta-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 id="object-meta-heading" className="text-lg font-semibold text-indigo-ink">
-              对象 / 概念信息
+            <h2 id="object-meta-heading" className="text-lg font-semibold text-accent-hover">
+              基本信息
             </h2>
             <ReviewBadge status={concept.expertReviewStatus} />
           </div>
@@ -181,7 +204,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-control border border-rule bg-paper px-3.5 py-2.5">
             <dt className="text-xs font-semibold text-secondary">资源编号</dt>
-            <dd className="mt-1 font-mono font-semibold text-indigo-ink">{concept.conceptId}</dd>
+            <dd className="mt-1 font-mono font-semibold text-accent-hover">{concept.conceptId}</dd>
           </div>
           <div className="rounded-control border border-rule bg-paper px-3.5 py-2.5">
             <dt className="text-xs font-semibold text-secondary">概念说明</dt>
@@ -204,38 +227,16 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         </dl>
       </section>
 
-      {/* 2. 四图并列对照区 */}
-      <section aria-labelledby="comparison-title" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 id="comparison-title" className="text-xl font-bold text-indigo-ink">
-              四图对照：同一概念下的跨符号展示
-            </h2>
-            <p className="mt-1 text-sm text-secondary">
-              并列展示实物图、甲骨文、东巴文与简体汉字；保持原始比例不拉伸，支持点击任意已有图像放大查看来源与版本。
-            </p>
-          </div>
-          <span className="font-mono text-xs text-secondary">概念编号：{concept.conceptId}</span>
-        </div>
-
-        <FourPanelComparison
-          conceptId={concept.conceptId}
-          conceptName={concept.conceptName}
-          conceptStatus={concept.dataStatus}
-          panels={panels}
-        />
-      </section>
-
       {/* 3. 概念对应关系说明（严守非历史演变红线） */}
       <section aria-labelledby="mapping-title" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="mapping-title" className="text-xl font-bold text-indigo-ink">
+          <h2 id="mapping-title" className="text-xl font-bold text-accent-hover">
             概念对应关系说明（非历史演变谱系）
           </h2>
-          <span className="chip text-xs text-indigo-ink">跨符号对照 · 不推导历史演变</span>
+          <span className="chip text-xs text-accent-hover">跨符号对照 · 不推导历史演变</span>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-control border border-indigo-ink/20 bg-indigo-tint/60 p-3.5 text-sm text-indigo-ink">
+        <div className="flex items-start gap-2.5 rounded-control border border-accent-hover/20 bg-accent-tint/60 p-3.5 text-sm text-accent-hover">
           <ShieldAlert size={18} className="mt-0.5 shrink-0" aria-hidden />
           <p>
             <strong>口径声明：</strong>
@@ -245,7 +246,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         </div>
 
         {mappings.length ? (
-          <div className="data-table-wrap">
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label="概念对应关系，可横向滚动">
             <table className="data-table">
               <thead>
                 <tr>
@@ -264,7 +265,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
                   const source = getSourceById(row.sourceId);
                   return (
                     <tr key={row.mappingId}>
-                      <td className="font-mono text-xs text-indigo-ink">{row.mappingId}</td>
+                      <td className="font-mono text-xs text-accent-hover">{row.mappingId}</td>
                       <td>{glyph ? scriptLabels[glyph.scriptSystem] : UNPROVIDED_VALUE}</td>
                       <td className="font-mono text-xs">{row.glyphId}</td>
                       <td>
@@ -312,11 +313,11 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
       <section aria-labelledby="metrics-section-title" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <h2 id="metrics-section-title" className="text-xl font-bold text-indigo-ink">
-              三类原始指标（严格独立展示）
+            <h2 id="metrics-section-title" className="text-xl font-bold text-accent-hover">
+              三类原始指标
             </h2>
             <p className="text-sm text-secondary">
-              主观象似性、客观象似性（计算机视觉 / 拓扑）与视觉复杂度分别保留原始口径、单位、算法版本与样本量，严禁合并为综合总分；缺失值显示「暂无数据」，绝不替代为 0。
+              各项指标保留原有量尺、单位、算法版本与样本量。各自解读，不合成总分。
             </p>
           </div>
           <Link href="/metrics/" className="text-link text-sm font-semibold">
@@ -328,7 +329,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         <article className="panel space-y-5" aria-labelledby="sub-metrics-heading">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
             <div>
-              <h3 id="sub-metrics-heading" className="text-lg font-semibold text-indigo-ink">
+              <h3 id="sub-metrics-heading" className="text-lg font-semibold text-accent-hover">
                 1. {indicatorLabels.subjective}
               </h3>
               <p className="text-xs text-secondary">
@@ -348,8 +349,8 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
           {isChartDemoConcept && !hasRealSubjective && (
             <MetricBarChart
               kind="subjective"
-              title="示范概念 A · 主观象似性图表与同步表布局预览"
-              subtitle="研究表当前数值字段均为 null；下方采用独立占位数据预览 Recharts 图表、同步表格及 null 空位渲染方式。"
+              title="示范概念 A · 主观象似性示例图表"
+              subtitle="暂无实测数值。下图和配套表格使用独立演示样例，缺失项留空。"
               yAxisLabel="示意数值"
               domain={[0, 5]}
               data={buildDemoFixtureData("subjective")}
@@ -365,7 +366,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         <article className="panel space-y-5" aria-labelledby="obj-metrics-heading">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
             <div>
-              <h3 id="obj-metrics-heading" className="text-lg font-semibold text-indigo-ink">
+              <h3 id="obj-metrics-heading" className="text-lg font-semibold text-accent-hover">
                 2. {indicatorLabels.objective}（计算机视觉 / 拓扑）
               </h3>
               <p className="text-xs text-secondary">
@@ -385,8 +386,8 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
           {isChartDemoConcept && !hasRealObjective && (
             <MetricBarChart
               kind="objective"
-              title="示范概念 A · 客观象似性图表与同步表布局预览"
-              subtitle="研究表当前数值字段均为 null；下方采用独立占位数据预览客观指标图表与同步表结构。"
+              title="示范概念 A · 客观象似性示例图表"
+              subtitle="暂无实测数值。下图和配套表格使用独立演示样例，缺失项留空。"
               yAxisLabel="示意数值"
               domain={[0, 5]}
               data={buildDemoFixtureData("objective")}
@@ -402,7 +403,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         <article className="panel space-y-5" aria-labelledby="cmp-metrics-heading">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
             <div>
-              <h3 id="cmp-metrics-heading" className="text-lg font-semibold text-indigo-ink">
+              <h3 id="cmp-metrics-heading" className="text-lg font-semibold text-accent-hover">
                 3. {indicatorLabels.complexity}
               </h3>
               <p className="text-xs text-secondary">
@@ -422,8 +423,8 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
           {isChartDemoConcept && !hasRealComplexity && (
             <MetricBarChart
               kind="complexity"
-              title="示范概念 A · 视觉复杂度图表与同步表布局预览"
-              subtitle="研究表当前数值字段均为 null；下方采用独立占位数据预览复杂度图表与同步表结构。"
+              title="示范概念 A · 视觉复杂度示例图表"
+              subtitle="暂无实测数值。下图和配套表格使用独立演示样例，缺失项留空。"
               yAxisLabel="示意数值"
               domain={[0, 5]}
               data={buildDemoFixtureData("complexity")}
@@ -440,8 +441,8 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
       <section aria-labelledby="sources-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Info size={18} className="text-indigo-ink" aria-hidden />
-            <h2 id="sources-heading" className="text-xl font-bold text-indigo-ink">
+            <Info size={18} className="text-accent-hover" aria-hidden />
+            <h2 id="sources-heading" className="text-xl font-bold text-accent-hover">
               来源、版权与审核记录
             </h2>
           </div>
@@ -451,7 +452,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         </div>
 
         {allSources.length ? (
-          <div className="data-table-wrap">
+          <div className="data-table-wrap" tabIndex={0} role="region" aria-label="材料来源与审核，可横向滚动">
             <table className="data-table">
               <thead>
                 <tr>
@@ -467,10 +468,10 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
               <tbody>
                 {allSources.map((src) => (
                   <tr key={src.sourceId}>
-                    <td className="font-mono text-xs text-indigo-ink">{src.sourceId}</td>
+                    <td className="font-mono text-xs text-accent-hover">{src.sourceId}</td>
                     <td>{sourceTypeLabels[src.sourceType]}</td>
                     <td>
-                      <div className="font-medium text-indigo-ink">{src.title}</div>
+                      <div className="font-medium text-accent-hover">{src.title}</div>
                       {src.description && (
                         <p className="mt-0.5 text-xs text-secondary">{src.description}</p>
                       )}

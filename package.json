@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "validate:data": "tsx lib/validation/validate-data.ts",
+    "validate:data": "tsx lib/validation/validate-data.ts && tsx --test lib/validation/water.test.ts",
     "prebuild": "npm run validate:data",
     "build": "next build"
   },

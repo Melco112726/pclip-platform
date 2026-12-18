@@ -1,65 +1,158 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PaperWorkflow } from "@/components/application/paper-workflow";
-import { SpecimenGallery } from "@/components/home/hero-specimen-gallery";
-import { FeatureCards } from "@/components/layout/feature-cards";
-import { getResourceSummary } from "@/lib/data";
+import { ChevronRight } from "lucide-react";
+import { Featured } from "@/components/home/featured";
+import { Indices } from "@/components/home/indices";
+import { StoryPlayer } from "@/components/application/water/story-player";
+import { Field, River } from "@/components/layout/motifs";
 import { assetPath } from "@/lib/paths";
-import { labName, resourceHref } from "@/lib/routes";
+import { gameCards, materialImage } from "@/lib/data/water";
+import { dataStatusLabels } from "@/lib/data/vocabulary";
+import "./home.css";
 
-const entries = [
-  { title: "测试集", description: "并排查看同一对象的实物图、甲骨文、东巴文和简体汉字，了解每类研究指标的含义。", href: "/resources/", action: "浏览材料" },
-  { title: "模型", description: "了解平台怎样整理字形资料、解释研究指标，并将材料用于教学活动。", href: "/model/", action: "了解模型" },
-  { title: "应用体验", description: "以「水」为例看字形、读造字故事，再试一试幼儿看图选字的任务。", href: "/application/", action: "体验活动" },
+const activities = [
+  [
+    "主题墙",
+    "在丰收的田野里找甲骨文",
+    "从稻田找到池塘。哪一张字卡，最像穿过田野的小河？",
+    "/application/#game",
+  ],
+  [
+    "同伴游戏",
+    "谁和谁是一对？",
+    "两人一组，一人选字卡，另一人找出相配的图片。",
+    "/application/#assessment",
+  ],
+  [
+    "白板绘画",
+    "画在小白板上的字",
+    "画一条弯弯的线，再在两旁添上几滴水珠。你想到了哪个字？",
+    "/application/#activity",
+  ],
 ];
 
-const scenes = [
-  ["学校教育", "阅读、识字、主题活动与游戏化学习"],
-  ["家庭教育", "亲子共读、生活观察与文化探索"],
-  ["社会教育", "博物馆、文化馆与研学互动体验"],
-];
+function Classroom() {
+  const illustrations = [
+    <img
+      key="field"
+      loading="lazy"
+      src={assetPath("/assets/illustrations/field.webp")}
+      alt="秋日主题墙示意图，小河穿过稻田流向池塘"
+      width={1536}
+      height={1024}
+    />,
+    <div className="card-table" key="match" aria-hidden>
+      {gameCards.map((card) => (
+        <img key={card.label} src={card.src} loading="lazy" alt="" />
+      ))}
+    </div>,
+    <div className="drawing-board" key="draw" aria-hidden>
+      <span>
+        <img src={materialImage("drawing.webp")} alt="" loading="lazy" />
+        <img src={materialImage("oracle.webp")} alt="" loading="lazy" />
+      </span>
+    </div>,
+  ];
+  return (
+    <section className="site-container home-class tape">
+      <h2 className="paper-heading">幼儿园里的甲骨文</h2>
+      <p className="paper-note">课堂情境示意</p>
+      <div className="classroom-activities">
+        {activities.map(([kind, title, body, href], i) => (
+          <article key={kind}>
+            <div className="activity-art">{illustrations[i]}</div>
+            <div>
+              <small>{kind}</small>
+              <h3>
+                <Link className="go" href={href}>
+                  {title}
+                  <ChevronRight aria-hidden />
+                </Link>
+              </h3>
+              <p>{body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="field-art">
+        <Field />
+      </div>
+      <Link className="btn-primary" href="/application/">
+        走进应用体验
+      </Link>
+    </section>
+  );
+}
 
 export default function HomePage() {
-  const horse = getResourceSummary("DEMO_A");
-
   return (
-    <div className="site-container paper-page">
-      <header className="paper-hero">
-        <div className="hero-intro">
-          <p className="hero-byline">{labName}</p>
-          <h1 className="paper-title">从一个字形，<br />走进儿童的文化学习</h1>
-          <p className="paper-lead">看看不同的字形怎样描绘同一个事物，为孩子挑选适合观察、讲故事和游戏的材料。</p>
-          <div className="hero-entries">
-            <Link className="hero-story" href="/application/">
-              <img src={assetPath("/assets/water/story-entry.webp")} width={480} height={416} alt="" />
-              <span className="hero-story-copy">
-                <span className="hero-story-quote">仓颉来到哗哗流水的小河……</span>
-                <span className="hero-story-title">体验「水」的教学活动 <ArrowRight size={18} aria-hidden /></span>
-              </span>
-            </Link>
-            <Link className="hero-dataset text-link" href="/resources/">浏览测试集</Link>
+    <div className="home-page">
+      <header className="home-hero">
+        <img
+          className="hero-scene"
+          src={assetPath("/assets/illustrations/classroom.webp")}
+          alt="教学情境插画，两个孩子在白板前观察弯曲的水流和水滴"
+          fetchPriority="high"
+          width={2079}
+          height={756}
+        />
+        <div className="site-wide">
+          <Featured />
+        </div>
+      </header>
+      <div className="home-join" aria-hidden>
+        <River />
+        <div>
+          <img src={gameCards[0].src} alt="" />
+          <img src={materialImage("oracle.webp")} alt="" />
+        </div>
+      </div>
+      <section className="site-container home-welcome">
+        <h1 className="paper-heading">在孩子眼中，文字与实物有多像？</h1>
+        <p>
+          我们把文字象似性研究带进幼儿园，<span>和孩子一起读绘本、认字卡、玩配对游戏。</span>
+        </p>
+        <div className="home-actions">
+          <Link className="btn-primary" href="/resources/">
+            浏览测试集
+          </Link>
+          <Link className="btn-primary" href="/model/">
+            了解模型
+          </Link>
+          <Link className="btn-primary" href="/application/">
+            体验「水」的教学活动
+          </Link>
+        </div>
+      </section>
+      <section className="site-container home-indices" id="indices">
+        <Indices />
+        <div className="home-practice">
+          <div className="folio-row">
+            <h3>怎样和孩子一起探索「水」？</h3>
+            <span>{dataStatusLabels.simulated}</span>
+          </div>
+          <div className="home-actions">
+            <Link href="/application/#activity">听造字故事</Link>
+            <Link href="/application/#game">玩图字配对</Link>
+            <Link href="/application/#assessment">进入学习评测</Link>
           </div>
         </div>
-        {horse && <Link className="hero-specimen" href={resourceHref(horse.concept.conceptId)} aria-label="查看「马」的四图对照与资源详情">
-          <SpecimenGallery item={horse} desktopColumns={2} />
-        </Link>}
-      </header>
-      <PaperWorkflow heading="从资源到学习，连起完整过程" showLinks />
-      <FeatureCards heading="探索平台" entries={entries} />
-      <section className="paper-section paper-split">
-        <div>
-          <h2 className="paper-heading">在不同情境中使用</h2>
-          <p className="paper-lead">以幼儿园活动为起点，探索家庭与公共文化空间中的使用方式。</p>
-        </div>
-        <dl className="divide-y divide-rule">
-          {scenes.map(([title, description]) => (
-            <div key={title} className="grid gap-1 pb-3 pt-3 first:pt-0 md:grid-cols-[6rem_1fr]">
-              <dt className="text-sm font-semibold">{title}</dt>
-              <dd className="text-sm text-secondary">{description}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
+      <section className="site-container home-book">
+        <StoryPlayer cover />
+        <div className="book-copy">
+          <span className="bookmark">绘本共读</span>
+          <h2 className="paper-heading">水的造字故事</h2>
+          <p>
+            仓颉来到哗哗流水的小河，河水溅起亮晶晶的小水珠。他认真看着流水的模样，把弯弯的河水和小水珠画下来。
+          </p>
+          <p>请孩子对照甲骨文「水」找一找，哪一笔像河水，哪几笔像水珠？</p>
+          <Link className="go" href="/application/#activity">
+            查看这节课的活动设计
+            <ChevronRight aria-hidden />
+          </Link>
+        </div>
+      </section>
+      <Classroom />
     </div>
   );
 }

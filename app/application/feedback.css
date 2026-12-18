@@ -1,0 +1,510 @@
+.water-page .task {
+  --pic: clamp(86px, 15.4vw, 152px);
+  --pad: clamp(14px, 4.6vw, 38px);
+  --icon: clamp(70px, 14vw, 121px);
+}
+.water-page .task h2 {
+  font-size: clamp(20px, 3.25vw, 31px);
+  line-height: 1.5;
+}
+.water-page .task .target {
+  width: clamp(105px, 18vw, 155px);
+  margin: clamp(10px, 1.65vw, 22px) auto clamp(17px, 2.8vw, 33px);
+}
+.water-page .task .options {
+  align-items: center;
+  gap: clamp(12px, 3.9vw, 38px);
+  margin-bottom: 0;
+}
+.water-page .task .options button {
+  position: relative;
+  border: 2px solid #ded5d3;
+  border-radius: 13px;
+  background: white;
+  padding: calc(0.76 * var(--pad)) var(--pad);
+  touch-action: manipulation;
+  overflow: visible;
+}
+.water-page .task .options img {
+  display: block;
+  width: var(--pic);
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.water-page .task .options button:focus-visible {
+  outline-offset: 5px;
+}
+.water-page .task .options button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+  background: #fff8f9;
+}
+.water-page .options .spot {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: clamp(11px, 1.8vw, 17px);
+  height: clamp(11px, 1.8vw, 17px);
+  border-radius: 100%;
+  background: #fff;
+  border: 1.5px solid #c6b9b7;
+}
+.water-page .options [aria-pressed="true"] .spot {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 2px white;
+}
+.water-page .options :is(.correct, .retry) .spot {
+  display: none;
+}
+.water-page .task .options button.correct {
+  border-color: #147b64;
+  background: #effbf6;
+  box-shadow: 0 0 0 1px #147b64;
+}
+.water-page .task .options button.retry {
+  border-color: #c47817;
+  background: #fffaef;
+  box-shadow: 0 0 0 1px #c47817;
+}
+.water-page .buddy {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: var(--icon);
+  line-height: 0;
+  z-index: 2;
+}
+.water-page .buddy svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: auto;
+}
+.water-page .options :is(.correct, .retry) .buddy {
+  display: block;
+}
+.water-page .joy {
+  right: 0;
+  transform: translate(28%, -66%) rotate(8deg);
+}
+.water-page .wonder {
+  left: 0;
+  transform: translate(-25%, -66%);
+}
+.water-page .wonder .head {
+  transform-origin: 73px 75px;
+  transform: rotate(-10deg);
+}
+.water-page .task .reaction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(63px, 8vw, 83px);
+  padding: 10px 0 8px;
+}
+.water-page #hint {
+  color: #6b6061;
+  font-size: clamp(14px, 2.15vw, 19px);
+}
+.water-page #ans {
+  font-size: clamp(18px, 2.95vw, 26px);
+  font-weight: 650;
+  color: #99520d;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.water-page #ans.good {
+  color: #09634f;
+}
+.water-page .task #verify {
+  font-size: clamp(18px, 2.6vw, 22px);
+  min-height: 52px;
+  min-width: clamp(170px, 28vw, 250px);
+  padding: 0.51em 1.7em;
+  border-radius: 6px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+.water-page #verify:focus-visible {
+  outline-offset: 4px;
+}
+.water-page #verify:disabled {
+  opacity: 1;
+  background: #966472;
+  border-color: transparent;
+  color: white;
+}
+@media (max-width: 490px) {
+  .water-page .task {
+    --pic: 23vw;
+    --pad: clamp(16px, 5.3vw, 24px);
+    --icon: clamp(68px, 20vw, 87px);
+  }
+  .water-page .task .options {
+    gap: 5vw;
+  }
+  .water-page .task .target {
+    margin-bottom: 28px;
+  }
+  .water-page .joy {
+    right: 3px;
+  }
+  .water-page .wonder {
+    left: 3px;
+  }
+  .water-page .options .spot {
+    right: 5px;
+    bottom: 5px;
+  }
+}
+@media (max-width: 349px) {
+  .water-page .task {
+    --pad: 4.2vw;
+  }
+  .water-page #ans {
+    font-size: 16px;
+  }
+}
+
+.water-page .task {
+  --icon: clamp(98px, 15.8vw, 135px);
+}
+.water-page .reactor {
+  pointer-events: none;
+  position: absolute;
+  inset: -4px;
+  border: 3px solid #51b59a;
+  border-radius: 15px;
+  opacity: 0;
+}
+.water-page .party {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.water-page .party i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: none;
+  background: var(--tone);
+  border-radius: 2px;
+  width: 7px;
+  height: 12px;
+  opacity: 0;
+}
+.water-page .party i:nth-child(odd) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.water-page .party i:nth-child(3n) {
+  width: 11px;
+  height: 11px;
+  clip-path: polygon(50% 0, 63% 34%, 100% 50%, 63% 64%, 50% 100%, 36% 64%, 0 50%, 36% 34%);
+}
+@media (max-width: 490px) {
+  .water-page .task {
+    --icon: clamp(76px, 24vw, 99px);
+  }
+  .water-page .task .joy {
+    transform: translate(16%, -72%) rotate(8deg);
+  }
+  .water-page .task .wonder {
+    transform: translate(-18%, -72%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .water-page .options button:active img {
+    transform: scale(0.96);
+  }
+  .water-page .options button[aria-pressed="true"]:not(.correct):not(.retry) img {
+    animation: tapUp 0.32s ease-out;
+  }
+  .water-page .options button.correct .reactor {
+    animation: echo 0.9s ease-out;
+  }
+  .water-page .options button.correct .joy svg {
+    transform-origin: 50% 90%;
+    animation: jumpUp 0.97s cubic-bezier(0.25, 0.74, 0.42, 1) both;
+  }
+  .water-page .options button.correct .lift {
+    transform-origin: 72px 82px;
+    animation: liftHands 0.7s 0.22s ease-in-out both;
+  }
+  .water-page .options button.correct .shine {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 1.05s 0.22s ease-out both;
+  }
+  .water-page .options button.correct .delay {
+    animation-delay: 0.38s;
+  }
+  .water-page .correct .party i {
+    display: block;
+    animation: fleck 0.95s var(--at) cubic-bezier(0.1, 0.62, 0.38, 1) both;
+  }
+  .water-page .options button.retry .wonder svg {
+    transform-origin: 50% 80%;
+    animation: thinkIn 0.44s cubic-bezier(0.14, 0.86, 0.33, 1.32) both;
+  }
+  .water-page .options button.retry .head {
+    animation: ponder 1.25s 0.12s ease-in-out both;
+  }
+  .water-page .options button.retry .blink {
+    transform-origin: 72px 71px;
+    animation: blink 0.92s 0.23s linear both;
+  }
+  .water-page .options button.retry .query {
+    transform-origin: 25px 30px;
+    animation: ask 0.72s 0.31s ease-out both;
+  }
+  .water-page #ans:not([hidden]) {
+    animation: growWords 0.32s ease-out;
+  }
+  @keyframes tapUp {
+    0% {
+      transform: scale(0.96);
+    }
+    53% {
+      transform: scale(1.055);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes echo {
+    0% {
+      opacity: 0.86;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.21);
+    }
+  }
+  @keyframes jumpUp {
+    0% {
+      opacity: 0;
+      transform: translateY(14%) scale(0.36, 0.21) rotate(-22deg);
+    }
+    19% {
+      opacity: 1;
+      transform: translateY(-12%) scale(1.04, 1.15) rotate(-9deg);
+    }
+    34% {
+      transform: translateY(-21%) scale(1.08, 1.06) rotate(1deg);
+    }
+    54% {
+      transform: translateY(2%) scale(1.12, 0.87) rotate(5deg);
+    }
+    72% {
+      transform: translateY(-6%) scale(0.98, 1.04) rotate(-3deg);
+    }
+    87% {
+      transform: translateY(0) scale(1.03, 0.97);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes liftHands {
+    0%,
+    53% {
+      transform: scaleY(0.63);
+    }
+    25%,
+    80% {
+      transform: scaleY(1.14);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes twinkle {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    31% {
+      opacity: 1;
+      transform: scale(1.13);
+    }
+    62% {
+      opacity: 0.48;
+      transform: scale(0.91);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes fleck {
+    0% {
+      transform: translate(-50%, 0) scale(0.2);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    54% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--spin)) scale(0.8);
+    }
+  }
+  @keyframes thinkIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10%) scale(0.4);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes ponder {
+    0% {
+      transform: rotate(3deg);
+    }
+    39% {
+      transform: rotate(-17deg);
+    }
+    64% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(-10deg);
+    }
+  }
+  @keyframes blink {
+    0%,
+    46%,
+    61%,
+    100% {
+      transform: scaleY(1);
+    }
+    54% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes ask {
+    0% {
+      opacity: 0;
+      transform: translateY(12px) scale(0.45) rotate(4deg);
+    }
+    47% {
+      opacity: 1;
+      transform: translateY(-7px) scale(1.15) rotate(-19deg);
+    }
+    77% {
+      transform: translateY(2px) scale(0.92) rotate(-10deg);
+    }
+    100% {
+      transform: rotate(-14deg);
+    }
+  }
+  @keyframes growWords {
+    from {
+      opacity: 0.15;
+      transform: translateY(6px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.water-page .party i:nth-child(1) {
+  --dx: calc(var(--icon) * -0.62);
+  --dy: calc(var(--icon) * -0.73);
+  --spin: -45deg;
+  --tone: #eb9658;
+  --at: 120ms;
+}
+.water-page .party i:nth-child(2) {
+  --dx: calc(var(--icon) * -0.35);
+  --dy: calc(var(--icon) * -0.9);
+  --spin: 78deg;
+  --tone: #fac643;
+  --at: 165ms;
+}
+.water-page .party i:nth-child(3) {
+  --dx: calc(var(--icon) * -0.42);
+  --dy: calc(var(--icon) * -0.48);
+  --spin: -111deg;
+  --tone: #4db2ad;
+  --at: 210ms;
+}
+.water-page .party i:nth-child(4) {
+  --dx: calc(var(--icon) * 0.09);
+  --dy: calc(var(--icon) * -0.65);
+  --spin: 144deg;
+  --tone: #bc6375;
+  --at: 255ms;
+}
+.water-page .party i:nth-child(5) {
+  --dx: calc(var(--icon) * 0.35);
+  --dy: calc(var(--icon) * -0.7);
+  --spin: -177deg;
+  --tone: #eb9658;
+  --at: 300ms;
+}
+.water-page .party i:nth-child(6) {
+  --dx: calc(var(--icon) * 0.57);
+  --dy: calc(var(--icon) * -0.48);
+  --spin: 210deg;
+  --tone: #fac643;
+  --at: 120ms;
+}
+.water-page .party i:nth-child(7) {
+  --dx: calc(var(--icon) * 0.52);
+  --dy: calc(var(--icon) * -0.17);
+  --spin: -243deg;
+  --tone: #4db2ad;
+  --at: 165ms;
+}
+.water-page .party i:nth-child(8) {
+  --dx: calc(var(--icon) * 0.3);
+  --dy: calc(var(--icon) * 0.13);
+  --spin: 276deg;
+  --tone: #bc6375;
+  --at: 210ms;
+}
+.water-page .party i:nth-child(9) {
+  --dx: calc(var(--icon) * -0.37);
+  --dy: calc(var(--icon) * 0.15);
+  --spin: -309deg;
+  --tone: #eb9658;
+  --at: 255ms;
+}
+.water-page .party i:nth-child(10) {
+  --dx: calc(var(--icon) * -0.2);
+  --dy: calc(var(--icon) * -0.93);
+  --spin: 342deg;
+  --tone: #fac643;
+  --at: 300ms;
+}
+.water-page .party i:nth-child(11) {
+  --dx: calc(var(--icon) * 0.21);
+  --dy: calc(var(--icon) * -0.96);
+  --spin: -375deg;
+  --tone: #4db2ad;
+  --at: 120ms;
+}
+.water-page .party i:nth-child(12) {
+  --dx: calc(var(--icon) * -0.53);
+  --dy: calc(var(--icon) * -0.04);
+  --spin: 408deg;
+  --tone: #bc6375;
+  --at: 165ms;
+}

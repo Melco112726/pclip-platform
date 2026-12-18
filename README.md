@@ -1,4 +1,4 @@
-# 象形文字文化教育智能平台（PCLIP）
+# 象形文字适幼大模型智能平台（PCLIP）
 
 > **项目单位**：儿童文化与脑智实验室  
 > **英文全称**：Pictographic Culture & Learning Intelligence Platform（PCLIP）  
@@ -20,7 +20,7 @@ npm ci
 # 2. 启动本地开发服务器（默认 http://localhost:3000）
 npm run dev
 
-# 3. 单独运行 7 表结构与学术红线校验（精确定位文件/行/列）
+# 3. 单独运行 7 表校验与「水」的材料、分组和刻度测试（精确定位文件/行/列）
 npm run validate:data
 
 # 4. TypeScript 静态类型检查
@@ -43,7 +43,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 
 ```text
 .
-├── app/                         # 18 个静态页面路由（含动态路由 generateStaticParams）
+├── app/                         # 18 个页面路由，共导出 20 个内容页（含 3 个示范概念详情）
 ├── components/
 │   ├── application/             # 资源分析、活动设计、匿名任务演示、学习报告交互组件
 │   ├── charts/                  # Recharts 中性学术柱状图与同步可读数据表
@@ -51,7 +51,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 │   ├── metrics/                 # 口径与方法说明卡、指标筛选器、三类独立数据表
 │   ├── resource/                # 样例翻页、四图对照与放大查验、缺图安全占位
 │   └── status/                  # 5 类真实性标签、审核标签、null 缺失值与空态组件
-├── data/                        # 7 张校验后静态 JSON 表（全站唯一数据真相源）
+├── data/                        # 7 张示范资源表及独立的 application/water.json 研究汇总
 ├── public/assets/               # 图像资产目录（objects / oracle-bone / dongba / simplified-chinese）
 ├── lib/
 │   ├── adapters/                # AI 适配器接口层（ai-adapter.ts）与匿名临时会话（demo-session.ts）
@@ -69,19 +69,19 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 
 | 一级栏目 | 路由路径 | 页面说明 |
 | :--- | :--- | :--- |
-| 主页 | `/` | 项目定位、马的四图对照、四步流程与使用情境 |
-| 测试集 | `/resources/` | 三类独立指标入口与 A/B/C 概念翻页 |
+| 主页 | `/` | 精选资源、研究指标切换、造字故事与教学情境 |
+| 测试集 | `/resources/` | 示范概念 A/B/C 翻页与「水」研究材料分签展示，支持放大与三个指标专题 |
 | 测试集 | `/resources/[resourceId]/` | 资源详情页（一期导出 `DEMO_A`、`DEMO_B`、`DEMO_C`），四图对照与放大查验、概念对应说明、三类独立指标与来源 |
 | 指标体系 | `/metrics/` | 三类指标口径与覆盖总览、概念覆盖矩阵、儿童测评框架说明 |
 | 指标体系 | `/metrics/subjective-similarity/` | 幼儿主观象似性专题页（独立分组出图 + 同步表 + 口径卡） |
 | 指标体系 | `/metrics/objective-similarity/` | 客观象似性（CV / 拓扑）专题页 |
 | 指标体系 | `/metrics/visual-complexity/` | 视觉复杂度专题页 |
-| 应用体验 | `/application/` | 「水」的三页应用体验，含字符分析、活动与游戏、学习效果评测。各屏支持 #analysis、#activity、#assessment 直达 |
+| 应用体验 | `/application/` | 「水」的三页应用体验，含字符分析、活动与游戏、学习效果评测。各屏支持 #analysis、#activity、#assessment 直达，#game 直达摆卡任务 |
 | 应用体验 | `/application/resource-analysis/` | 资源特征分析体验（读取静态指标 + 预置摘要 + 置灰二期视觉算法占位） |
 | 应用体验 | `/application/activity-design/` | 情境化活动设计（3–7 岁四段 × 学校/家庭/社会三场景 × 时长与目标匹配预置模板） |
 | 应用体验 | `/application/learning-demo/` | 匿名儿童学习任务演示（自动生成 `DEMO-SESSION-*`，大字号圆角交互，零 PII） |
 | 应用体验 | `/application/learning-report/` | 学习表现报告（支持读取本次匿名会话或一键载入预置演示报告，含一键回跳闭环） |
-| 模型 | `/model/` | 三步方法说明、三层支持结构与评测边界 |
+| 模型 | `/model/` | 三层结构图，三步输入输出示例与对应体验入口 |
 | 测试案例 | `/evaluation/` | 领域基准测试与对照测试框架（未执行项均标注「待开展」）、三类指标口径说明卡 |
 | 测试案例 | `/cases/` | 学校/家庭/社会三类场景应用案例标准登记框架（未授权不公开真实机构信息） |
 | 团队 | `/team/` | 实验室简介、研究分工与加入我们 |
@@ -100,7 +100,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 - **`DEMO_C`（示范概念 C）**：`expertReviewStatus` 为 `"pending"`（待专家审核），用于演示专家审核状态。
 
 ### 4.2 图像资产命名与目录规范
-所有图片路径均从 `data/*.json` 读取，经 `assetPath()` 兼容子路径部署，存放于 `public/assets/`：
+示范概念图片路径从 `data/*.json` 读取，经 `assetPath()` 兼容子路径部署，存放于 `public/assets/`。
 - 路径格式：`/assets/<scriptFolder>/{conceptId}_{scriptSystem}_{variant}_{version}.{ext}`
 - 子目录映射：`objects/`（实物图）、`oracle-bone/`（甲骨文）、`dongba/`（东巴文）、`simplified-chinese/`（简体汉字）、`other/`（其他文字）。
 
@@ -115,6 +115,8 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 ## 五、功能状态边界与已知限制
 
 ### 5.1 已实现功能
+- 第六版首页与测试集、模型、应用体验、团队共用酒红页头、黑体和折角页签。公开教学情境插画存于 `public/assets/illustrations/`，不用于测量。
+- 「水」的授权汇总、参照图和施测材料与示范概念分开。默认全体、八轴、甲骨文单图，可切换研究分组、五至八轴和五图对比。媒体在 `public/assets/water/`，包括共读绘本、原声片段与三张实拍字卡。
 - 全站 18 个路由的静态生成、响应式桌面/平板/手机适配、完整面包屑与无死链导航。
 - 7 张静态 JSON 数据表的严格 TypeScript 类型约束与构建期红线体检脚本（拦截 `0` 代 `null`、敏感 PII 字段、禁写表述、断链图片与伪造真实出处）。
 - 概念翻页、四图对照、键盘可访问的放大查验及缺图占位。
@@ -126,7 +128,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 - 资源特征分析摘要、情境化活动方案、匿名儿童学习任务交互反馈及学习表现报告由本地预置规则模板生成，顶部显式标注「模拟演示（预置结果）」，不冒充实时大模型输出。
 
 ### 5.3 待接入功能（二期规划）
-- 实验室正式审核的古文字图像、释义与三类实测研究指标导入。
+- 除「水」的现有汇总外，其他正式审核的古文字图像、释义与研究指标仍待导入。
 - 真实多模态大模型、计算机视觉/拓扑客观指标计算服务及授权图像上传（二期须经服务端代理调用，前端零密钥）。
 - 经实验室审定效度的正式儿童学习测评题库、常模计分规则、领域基准对照测试结果及获授权公开的真实应用案例。
 

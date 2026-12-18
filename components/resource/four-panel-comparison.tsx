@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SafeAssetImage } from "@/components/resource/safe-asset-image";
 import { MissingValue, ReviewBadge, StatusBadge } from "@/components/status/status";
 import { assetPath } from "@/lib/paths";
@@ -80,16 +80,14 @@ export function FourPanelComparison({
     setActiveImageId(flatImages[nextIdx].image.imageId);
   }, [activeIndex, flatImages]);
 
-  useEffect(() => {
-    if (!activeEntry) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeModal();
-      if (event.key === "ArrowLeft") showPrev();
-      if (event.key === "ArrowRight") showNext();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeEntry, closeModal, showNext, showPrev]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const isOpen = Boolean(activeEntry);
+  useLayoutEffect(() => {
+    const modal = dialog.current;
+    if (!isOpen || !modal) return;
+    modal.showModal();
+    return () => modal.close();
+  }, [isOpen]);
 
   return (
     <>
@@ -152,7 +150,7 @@ export function FourPanelComparison({
                           <button
                             type="button"
                             onClick={() => setActiveImageId(image.imageId)}
-                            aria-label={`放大查看 ${panel.label}`}
+                            aria-label={`放大查看来源与版本，${panel.label}`}
                             className="group block w-full cursor-pointer text-left"
                           >
                             <SafeAssetImage
@@ -202,7 +200,8 @@ export function FourPanelComparison({
                               </div>
                               {entry.reviewStatus && (
                                 <div className="pt-1">
-                                  <ReviewBadge status={entry.reviewStatus} />
+                                  <dt className="sr-only">审核状态</dt>
+                                  <dd><ReviewBadge status={entry.reviewStatus} /></dd>
                                 </div>
                               )}
                             </dl>
@@ -220,11 +219,16 @@ export function FourPanelComparison({
 
       {/* 简洁放大查验模态窗 */}
       {activeEntry && (
-        <div
+        <dialog
+          ref={dialog}
           role="dialog"
-          aria-modal="true"
           aria-labelledby="lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
+          className="w-[94vw] max-w-4xl bg-transparent"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") showPrev();
+            if (event.key === "ArrowRight") showNext();
+          }}
+          onCancel={closeModal}
           onClick={closeModal}
         >
           <div
@@ -307,7 +311,7 @@ export function FourPanelComparison({
                   <ChevronLeft size={15} aria-hidden />
                   上一张
                 </button>
-                <span className="text-xs text-secondary">支持键盘 ← / → 切换，Esc 关闭</span>
+                <span className="hidden text-xs text-secondary sm:block">支持键盘 ← / → 切换，Esc 关闭</span>
                 <button type="button" onClick={showNext} className="btn-secondary text-xs">
                   下一张
                   <ChevronRight size={15} aria-hidden />
@@ -315,7 +319,7 @@ export function FourPanelComparison({
               </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

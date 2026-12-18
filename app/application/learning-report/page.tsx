@@ -14,7 +14,7 @@ export default function LearningReportPage() {
   return (
     <PageShell
       title={title}
-      description="基于本次匿名演示会话或一键载入的预置演示轨迹，呈现前/中/后测示意对比与教育支持建议；绝不输出任何临床诊断或个体发展定性结论。"
+      description="查看本次匿名作答或载入示例报告，了解前测、过程与后测记录，以及可参考的教学建议。"
       parent={navigation[3]}
       status="simulated"
     >

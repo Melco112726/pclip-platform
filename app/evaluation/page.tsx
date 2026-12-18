@@ -1,14 +1,14 @@
 import { ArrowRight, ClipboardCheck, FlaskConical, ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageShell } from "@/components/layout/page-shell";
+import { EvaluationTabs, PageShell } from "@/components/layout/page-shell";
 import { MethodologyCard } from "@/components/metrics/methodology-card";
 import { MissingValue, StatusBadge } from "@/components/status/status";
 import { getIndicatorMethodology } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "测试与验证",
-  description: "展示象形文字领域基准测试任务类别、测试流程、对照测试框架与三类指标口径说明卡；尚未真实测试时一律标注待开展，不编造准确率。",
+  description: "查看象形文字领域测试任务、对照测试方案与三类指标的统计方法。",
 };
 
 const benchmarkTasks = [
@@ -37,7 +37,7 @@ const benchmarkTasks = [
     id: "BENCH_04",
     category: "匿名学习任务与报告口径合规核查",
     input: "学习任务交互流程、前后测对比结构与教育支持建议输出",
-    method: "核查零 PII 采集、区分原始分与标准化分、零临床诊断表述",
+    method: "核查儿童隐私保护、原始分与标准化分的区分，以及报告的教育用途",
     status: "待开展",
   },
 ] as const;
@@ -65,31 +65,24 @@ export default function EvaluationPage() {
   return (
     <PageShell
       title="测试与验证"
-      description="展示领域基准测试任务类别、测试流程、对照测试框架与三类指标专业口径说明。尚未开展真实测试的项目一律如实标注「待开展」，绝不展示虚构准确率。"
+      description="从字形与概念的对应关系、指标准确性、教学适切性和儿童隐私四方面检查平台。"
+      parent={{href:"/resources/",label:"测试集"}}
       status="planned"
     >
       {/* 顶部二级切换：「测试案例」统一承载 /evaluation 与 /cases */}
-      <nav aria-label="测试案例栏目切换" className="flex flex-wrap items-center gap-2">
-        <Link href="/evaluation/" aria-current="page" className="chip chip-active">
-          领域测试与验证
-        </Link>
-        <Link href="/cases/" className="chip hover:border-accent">
-          应用案例（学校 / 家庭 / 社会）
-        </Link>
-      </nav>
+      <EvaluationTabs current="evaluation"/>
 
       {/* 1. 测试状态红线声明 */}
       <section className="panel border-warning/35 bg-warning-tint/35 space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <ShieldAlert size={18} className="text-warning" aria-hidden />
-          <h2 className="text-base font-semibold text-indigo-ink">
-            当前测试状态：待开展（暂无实测准确率数据）
+          <h2 className="text-base font-semibold text-accent-hover">
+            测试进度
           </h2>
           <StatusBadge status="planned" label="待开展" />
         </div>
         <p className="text-sm leading-relaxed text-ink">
-          按说明书第 6.11 节与第 13 章要求，对照测试与基准测试结果只有在实验室真实执行并经专业核验后才显示数值。当前原型版本完整呈现测试方案、流程与数据结构占位，所有实测结果字段保留{" "}
-          <code className="font-mono">null</code> 并显示「暂无数据（待开展）」。
+          实验室尚未开展正式测试，当前展示任务和对照方案。测试结果经专业核验后发布。
         </p>
       </section>
 
@@ -97,15 +90,15 @@ export default function EvaluationPage() {
       <section aria-labelledby="benchmark-table-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ClipboardCheck size={18} className="text-indigo-ink" aria-hidden />
-            <h2 id="benchmark-table-heading" className="text-lg font-semibold text-indigo-ink">
+            <ClipboardCheck size={18} className="text-accent-hover" aria-hidden />
+            <h2 id="benchmark-table-heading" className="text-lg font-semibold text-accent-hover">
               领域测试任务类别与核验方案
             </h2>
           </div>
           <span className="font-mono text-xs text-secondary">4 类测试方案 · 均标注待开展</span>
         </div>
 
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label="领域测试任务，可横向滚动">
           <table className="data-table">
             <thead>
               <tr>
@@ -120,8 +113,8 @@ export default function EvaluationPage() {
             <tbody>
               {benchmarkTasks.map((task) => (
                 <tr key={task.id}>
-                  <td className="font-mono text-xs text-indigo-ink">{task.id}</td>
-                  <td className="font-semibold text-indigo-ink">{task.category}</td>
+                  <td className="font-mono text-xs text-accent-hover">{task.id}</td>
+                  <td className="font-semibold text-accent-hover">{task.category}</td>
                   <td>{task.input}</td>
                   <td>{task.method}</td>
                   <td>
@@ -141,7 +134,7 @@ export default function EvaluationPage() {
       <section aria-labelledby="comparison-protocol-heading" className="panel space-y-4">
         <div className="flex items-center gap-2">
           <FlaskConical size={18} className="text-accent" aria-hidden />
-          <h2 id="comparison-protocol-heading" className="text-lg font-semibold text-indigo-ink">
+          <h2 id="comparison-protocol-heading" className="text-lg font-semibold text-accent-hover">
             对照测试设计框架（规划中）
           </h2>
         </div>
@@ -153,7 +146,7 @@ export default function EvaluationPage() {
               className="rounded-control border border-rule bg-paper p-4 space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-semibold text-indigo-ink">{item.name}</h3>
+                <h3 className="text-base font-semibold text-accent-hover">{item.name}</h3>
                 <StatusBadge status="planned" label="待开展" />
               </div>
               <p className="text-sm leading-relaxed text-ink">{item.target}</p>
@@ -173,7 +166,7 @@ export default function EvaluationPage() {
       <section aria-labelledby="eval-methodology-heading" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="eval-methodology-heading" className="text-xl font-bold text-indigo-ink">
+            <h2 id="eval-methodology-heading" className="text-xl font-bold text-accent-hover">
               三类核心指标口径与方法说明卡
             </h2>
             <p className="mt-1 text-sm text-secondary">
@@ -196,7 +189,7 @@ export default function EvaluationPage() {
       {/* 5. 跳转应用案例页 */}
       <section className="panel flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-indigo-ink">查看学校、家庭与社会应用场景案例框架</h2>
+          <h2 className="text-base font-semibold text-accent-hover">查看学校、家庭与社会应用场景案例框架</h2>
           <p className="mt-0.5 text-sm text-secondary">
             了解未来真实应用案例的授权登记规范，或直接体验示范概念 A 的端到端应用演示。
           </p>

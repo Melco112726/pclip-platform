@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>象形文字文化教育智能平台（PCLIP）· 一期架构总图（已冻结）</title>
+<title>象形文字适幼大模型智能平台（PCLIP）· 一期架构总图（已冻结）</title>
 <style>
   :root {
     --background: #ffffff;
@@ -415,7 +415,7 @@
 <div class="map-root">
   <!-- 一句话目标与图例 -->
   <div class="goal-box">
-    <div class="goal-kicker">PCLIP · 一期架构总图 · 纸白靛蓝六页方案（2026-12-11）</div>
+    <div class="goal-kicker">PCLIP · 一期架构总图 · 酒红暖纸版（2026-12-19）</div>
     <div class="goal-text">一句话目标：评审专家或老师打开网址，无需配置环境，即可选一个示范概念走通「四图对照 → 三类原始指标 → 活动设计 → 匿名任务演示 → 学习报告」，且每处数据真假与接入状态一目了然。</div>
     <div class="goal-sub">三列结构：左列是所有数据仓库与规则来源 → 中列按 4 层从上往下加工展示 → 右列是产出与回写闭环。点击或悬停任意卡片可高亮关联链路。</div>
     <div class="legend-bar">
@@ -442,7 +442,7 @@
     <div class="cross-card">
       <div class="cross-title">输入 <span class="badge actor-human">用户已选定</span></div>
       <ul class="cross-list">
-        <li>纸白靛蓝六页的桌面和手机效果图</li>
+        <li>第六版首页、三步「水」互动稿、测试集、模型与团队页设计</li>
         <li>原 Next.js 页面、组件、素材和校验后的数据</li>
         <li><a href="设计.md">逐页映射、共用组件与验收条件见设计文档</a></li>
       </ul>
@@ -451,7 +451,7 @@
       <div class="cross-title">落地 <span class="badge actor-code">06 站</span></div>
       <ul class="cross-list">
         <li>先统一页头页脚、字体、版心和四图组件</li>
-        <li>接通新版应用入口到报告，再完成首页、测试集、模型、团队与隐私</li>
+        <li>「水」体验与示范概念四步流程分开核对，检查首页、测试集、模型、团队与隐私页</li>
         <li>沿用原路由、独立指标、资源状态和匿名流程</li>
       </ul>
     </div>
@@ -596,9 +596,9 @@
               <span class="inp"><span class="tag-data">数据</span>核实统计 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-rule">规则</span>学术风格与声明 ← 红线词典</span>
             </div>
-            <div class="step-body">共用纸白靛蓝页头，桌面导航为主页、测试集、模型、应用体验、团队。手机菜单提供同样入口，测试与案例旧路径继续可访问。</div>
-            <div class="step-body">象形文字文化教育智能平台（PCLIP）署名儿童文化与脑智实验室。页脚提供隐私政策、了解团队与加入我们入口。</div>
-            <div class="step-body">模型与技术页为图片上传及真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
+            <div class="step-body">共用书本水纹标志、酒红导航与黑体页头，桌面导航为主页、测试集、模型、应用体验、团队。手机菜单提供同样入口，测试与案例旧路径继续可访问。</div>
+            <div class="step-body">象形文字适幼大模型智能平台（PCLIP）署名儿童文化与脑智实验室。页脚提供隐私政策、了解团队与加入我们入口。</div>
+            <div class="step-body">模型页用三层结构图和三步示例说明原理，图片上传及真实 AI 服务标注「功能规划中（待接入）」。</div>
             <div class="step-fail">失败处理：无真实成果时展示规范「规划中/待开展」卡片。</div>
           </div>
           <div class="out-card" data-for="s3">
@@ -617,7 +617,7 @@
               <span class="inp"><span class="tag-data">数据</span>概念/符号/映射 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-img">图像</span>实物/甲骨/东巴/简体 ← 资产包</span>
             </div>
-            <div class="step-body">测试集先列三类独立指标，再逐个翻阅示范概念。详情页保留四图放大、来源和概念对应说明。</div>
+            <div class="step-body">测试集可分别翻阅 A、B、C 四图示范和「水」五图研究材料，再按需进入三类独立指标。详情页保留四图放大、来源和概念对应说明。</div>
             <div class="step-fail">失败处理：缺图或裂图显示带资源编号的规范占位框。</div>
           </div>
           <div class="out-card" data-for="s4">
@@ -664,7 +664,7 @@
               <span class="inp"><span class="tag-data">数据</span>所选概念指标 ← 静态 JSON 库</span>
               <span class="inp"><span class="tag-rule">规则</span>analyzeResource 适配器 ← AI 接口层</span>
             </div>
-            <div class="step-body">展示所选概念的已有指标和缺失提示。图片上传与真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
+            <div class="step-body">「水」默认全体、甲骨文单图与八轴。五至八轴及五图对比可切换。示范概念单独展示已有指标与缺项。图片上传与真实 AI 服务显示不可点击的置灰提示「功能规划中（待接入）」。</div>
             <div class="step-fail">失败处理：未来 API 调用失败时提示并回到已有数据摘要。</div>
           </div>
           <div class="out-card" data-for="s6">
@@ -684,7 +684,7 @@
               <span class="inp"><span class="tag-rule">规则</span>活动方案 ← 模板库</span>
               <span class="inp"><span class="tag-rule">规则</span>designActivity 适配器 ← AI 接口层</span>
             </div>
-            <div class="step-body">年龄段为 3–4 岁（小班）、4–5 岁（中班）、5–6 岁（大班）、6–7 岁（幼小衔接）。场景为学校（幼儿园）、家庭、社会（博物馆）。按条件匹配活动模板，标「模拟演示（预置结果）」。</div>
+            <div class="step-body">「水」的共读画面可切换绘本和视频，下接自主游戏字卡。示范概念的年龄段为 3–4 岁（小班）、4–5 岁（中班）、5–6 岁（大班）、6–7 岁（幼小衔接）。场景为学校（幼儿园）、家庭、社会（博物馆）。按条件匹配活动模板，标「模拟演示（预置结果）」。</div>
             <div class="step-fail">失败处理：无完全匹配时展示通用模板并说明适用范围。</div>
           </div>
           <div class="out-card" data-for="s7">
@@ -703,7 +703,7 @@
               <span class="inp"><span class="tag-img">图像</span>刺激图 ← 图像资产包</span>
               <span class="inp"><span class="tag-rule">规则</span>匹配/观察/迁移题 ← 模板库</span>
             </div>
-            <div class="step-body">生成匿名演示编号，前端交互演示符号匹配与情境迁移，不采集姓名、学校或任何可识别信息。</div>
+            <div class="step-body">「水」先选图再验证，配以水滴反馈，另有前中后测固定示例。示范概念另行生成匿名演示编号，演示符号匹配与情境迁移，不采集姓名、学校或任何可识别信息。</div>
             <div class="step-fail">失败处理：未答完支持按缺项展示或返回补做。</div>
           </div>
           <div class="out-card" data-for="s8">
@@ -755,7 +755,7 @@
           </div>
           <div class="out-card" data-for="s10">
             <div class="out-title">产出</div>
-            <div class="out-text">计划网址 https://melco112726.github.io/pclip-platform/，以及验收清单与 README</div>
+            <div class="out-text">正式网址 https://melco112726.github.io/pclip-platform/，以及验收清单与 README</div>
             <div class="write-pill">写入：静态发布产物</div>
           </div>
         </div>
@@ -790,7 +790,7 @@
       <ul class="cross-list">
         <li>Next.js App Router + TS + Tailwind + Recharts</li>
         <li>静态导出 <code>output: "export"</code>，兼容 <code>basePath</code></li>
-        <li>纸白底与留白，深靛蓝导航和标题，青绿资源标签，暖橙状态提示</li>
+        <li>统一黑体与酒红色，暖纸背景、折角页签、溪水字卡和田野插画</li>
         <li>儿童学习任务演示页使用更大字号、圆角卡片和温和的交互反馈</li>
         <li>静态产物兼容 Cloudflare Pages</li>
       </ul>

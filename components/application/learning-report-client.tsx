@@ -76,7 +76,7 @@ function StageChartTooltip({
   const item = payload[0].payload;
   return (
     <div className="max-w-xs rounded-control border border-rule bg-panel p-3 text-xs shadow-sm">
-      <p className="font-semibold text-indigo-ink">{item.stageLabel}</p>
+      <p className="font-semibold text-accent-hover">{item.stageLabel}</p>
       <p className="mt-1 text-ink">原始演示记录：{item.rawSummary}</p>
       <p className="mt-0.5 text-secondary">
         标准化分数：{MISSING_VALUE}（null，待实验室审定）
@@ -89,6 +89,7 @@ function StageChartTooltip({
 export function LearningReportClient() {
   const searchParams = useSearchParams();
   const queryConcept = searchParams.get("concept");
+  const openPreset = searchParams.get("preset") === "1";
   const queryAge = parseAge(searchParams.get("age"));
   const queryContext = parseContext(searchParams.get("context"));
 
@@ -136,17 +137,21 @@ export function LearningReportClient() {
   );
 
   useEffect(() => {
-    const existing = loadAnonymousSession();
+    const stored = loadAnonymousSession();
+    const existing = queryConcept && stored?.conceptId !== queryConcept ? null : stored;
+    setReport(null);
     setSession(existing);
     const hasRecords = Boolean(existing && existing.responses.length > 0);
     setHasSessionResponses(hasRecords);
 
-    if (hasRecords && existing) {
+    if (openPreset) {
+      void buildReportFromSession(null, true);
+    } else if (hasRecords && existing) {
       void buildReportFromSession(existing, false);
     } else {
       setLoading(false);
     }
-  }, [buildReportFromSession]);
+  }, [buildReportFromSession, openPreset, queryConcept]);
 
   const activeConceptId = report?.conceptId ?? queryConcept ?? session?.conceptId ?? "DEMO_A";
 
@@ -173,14 +178,14 @@ export function LearningReportClient() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <FileBarChart2 size={20} className="text-indigo-ink" aria-hidden />
-                <h2 id="empty-report-heading" className="text-xl font-bold text-indigo-ink">
+                <FileBarChart2 size={20} className="text-accent-hover" aria-hidden />
+                <h2 id="empty-report-heading" className="text-xl font-bold text-accent-hover">
                   当前浏览器会话暂无演示作答记录
                 </h2>
                 <StatusBadge status="simulated" />
               </div>
               <p className="max-w-3xl text-sm leading-relaxed text-secondary">
-                您可直接点击下方按钮<strong>「载入预置演示报告」</strong>立即查看前测 / 过程 / 后测示意对比、示例维度表与下一轮教育支持建议；也可以先前往匿名儿童学习任务演示页完成交互答题后再回来生成本次会话报告。
+                可以载入预置报告查看示例，也可以先完成匿名任务，再查看自己的体验记录。
               </p>
             </div>
           </div>
@@ -204,9 +209,7 @@ export function LearningReportClient() {
           </div>
 
           <div className="rounded-control border border-rule bg-paper p-4 text-xs leading-relaxed text-secondary">
-            <strong>报告结构说明：</strong>
-            本页严格区分原始演示任务记录、标准化分数（当前实验室正式常模与计分未接入，一律保留{" "}
-            <code className="font-mono">null</code> 显示「暂无数据」）与解释性教学建议，且绝不输出临床诊断或发展障碍结论。
+            报告分别展示作答记录和教学建议。实验室尚未提供常模与计分规则，标准化分数显示「暂无数据」。
           </div>
         </section>
       )}
@@ -229,7 +232,7 @@ export function LearningReportClient() {
                     报告编号：{report.reportId}
                   </span>
                 </div>
-                <h2 id="report-header-heading" className="text-2xl font-bold text-indigo-ink">
+                <h2 id="report-header-heading" className="text-2xl font-bold text-accent-hover">
                   {report.conceptName} · 匿名学习表现演示报告
                 </h2>
                 <div className="flex flex-wrap gap-2 text-xs">
@@ -268,10 +271,10 @@ export function LearningReportClient() {
             </div>
 
             {/* 严禁临床诊断与伦理边界声明 */}
-            <div className="flex items-start gap-2.5 rounded-control border border-indigo-ink/25 bg-indigo-tint/65 p-4 text-sm text-indigo-ink">
+            <div className="flex items-start gap-2.5 rounded-control border border-accent-hover/25 bg-accent-tint/65 p-4 text-sm text-accent-hover">
               <ShieldAlert size={19} className="mt-0.5 shrink-0" aria-hidden />
               <div className="space-y-1">
-                <p className="font-semibold">非诊断性教育支持声明（学术与隐私红线）</p>
+                <p className="font-semibold">怎样使用这份报告</p>
                 <p className="text-xs leading-relaxed">{report.ethicsDisclaimer}</p>
               </div>
             </div>
@@ -282,7 +285,7 @@ export function LearningReportClient() {
             <div className="flex flex-wrap items-start justify-between gap-2 border-b border-rule pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 id="stage-compare-heading" className="text-lg font-semibold text-indigo-ink">
+                  <h3 id="stage-compare-heading" className="text-lg font-semibold text-accent-hover">
                     前测 / 过程 / 后测示意对比结构
                   </h3>
                   <span className="status status-demo">演示记录 · 非真实研究统计</span>
@@ -298,7 +301,7 @@ export function LearningReportClient() {
 
             {hasChartPoints ? (
               <div className="space-y-2">
-                <div className="overflow-x-auto rounded-control border border-rule bg-paper p-3">
+                <div role="region" tabIndex={0} aria-label="柱状图，可横向滚动" className="overflow-x-auto rounded-control border border-rule bg-paper p-3">
                   <div className="min-w-[340px]" style={{ height: 260 }}>
                     {mounted ? (
                       <ResponsiveContainer width="100%" height={260}>
@@ -306,37 +309,37 @@ export function LearningReportClient() {
                           data={chartData}
                           margin={{ top: 20, right: 24, left: 8, bottom: 12 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" stroke="#dce0e5" vertical={false} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#ded8d4" vertical={false} />
                           <XAxis
                             dataKey="stageLabel"
-                            tick={{ fill: "#26344a", fontSize: 12 }}
-                            axisLine={{ stroke: "#dce0e5" }}
+                            tick={{ fill: "#2b252a", fontSize: 12 }}
+                            axisLine={{ stroke: "#ded8d4" }}
                             tickLine={false}
                           />
                           <YAxis
                             allowDecimals={false}
                             domain={[0, 3]}
-                            tick={{ fill: "#526177", fontSize: 12 }}
-                            axisLine={{ stroke: "#dce0e5" }}
+                            tick={{ fill: "#605559", fontSize: 12 }}
+                            axisLine={{ stroke: "#ded8d4" }}
                             tickLine={false}
                             label={{
                               value: "示范题项数",
                               angle: -90,
                               position: "insideLeft",
-                              fill: "#526177",
+                              fill: "#605559",
                               fontSize: 12,
                               offset: 10,
                             }}
                           />
                           <Tooltip
-                            cursor={{ fill: "#edf0f7", opacity: 0.5 }}
+                            cursor={{ fill: "#f8ecef", opacity: 0.5 }}
                             content={<StageChartTooltip />}
                           />
                           <Legend wrapperStyle={{ fontSize: 12 }} />
                           <Bar
                             dataKey="completedTasks"
                             name="已完成示范题数"
-                            fill="#253454"
+                            fill="#810f30"
                             radius={[4, 4, 0, 0]}
                             maxBarSize={44}
                             isAnimationActive={false}
@@ -344,7 +347,7 @@ export function LearningReportClient() {
                             <LabelList
                               dataKey="completedTasks"
                               position="top"
-                              fill="#253454"
+                              fill="#810f30"
                               fontSize={12}
                               formatter={(val: unknown) =>
                                 val === null || val === undefined ? "" : String(val)
@@ -379,7 +382,7 @@ export function LearningReportClient() {
                   </div>
                 </div>
                 <p className="text-xs text-secondary">
-                  注：采用中性学术双色柱形，未作答阶段按空位（null）留空不画为 0，绝不使用红绿灯或发展优劣评级。
+                  没有作答记录的阶段留空。图中数值只用于说明本次任务的完成情况。
                 </p>
               </div>
             ) : (
@@ -389,7 +392,7 @@ export function LearningReportClient() {
             )}
 
             {/* 同步数据表：严格区分 原始记录 / 标准化分数 / 解释性文字 */}
-            <div className="data-table-wrap">
+            <div className="data-table-wrap" tabIndex={0} role="region" aria-label="各阶段作答记录，可横向滚动">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -402,7 +405,7 @@ export function LearningReportClient() {
                 <tbody>
                   {report.stageComparison.map((row) => (
                     <tr key={row.stage}>
-                      <td className="font-semibold text-indigo-ink">{row.stageLabel}</td>
+                      <td className="font-semibold text-accent-hover">{row.stageLabel}</td>
                       <td>{row.rawSummary}</td>
                       <td className="font-mono text-xs">
                         <MissingValue label={`${MISSING_VALUE}（null · 待实验室审定）`} />
@@ -419,17 +422,17 @@ export function LearningReportClient() {
           <section aria-labelledby="dimensions-heading" className="panel space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 id="dimensions-heading" className="text-lg font-semibold text-indigo-ink">
+                <h3 id="dimensions-heading" className="text-lg font-semibold text-accent-hover">
                   学习任务维度结构（示例维度，待实验室审定）
                 </h3>
                 <p className="mt-0.5 text-xs text-secondary">
-                  按说明书第 6.9 节要求，识别、形态关联、意义理解、情境迁移等维度仅在实验室提供正式任务与计分规则后启用；一期展示维度结构与本次匿名演示状态。
+                  这里展示识别、形态关联、意义理解和情境迁移等示例维度。正式任务和计分规则尚待实验室确认。
                 </p>
               </div>
               <span className="chip text-xs text-warning">示例维度 · 待实验室确认效度</span>
             </div>
 
-            <div className="data-table-wrap">
+            <div className="data-table-wrap" tabIndex={0} role="region" aria-label="学习任务维度，可横向滚动">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -443,7 +446,7 @@ export function LearningReportClient() {
                 <tbody>
                   {report.dimensions.map((dim) => (
                     <tr key={dim.dimensionId}>
-                      <td className="font-semibold text-indigo-ink">{dim.dimensionLabel}</td>
+                      <td className="font-semibold text-accent-hover">{dim.dimensionLabel}</td>
                       <td>
                         <span className="chip text-xs">{dim.verificationTag}</span>
                       </td>
@@ -463,7 +466,7 @@ export function LearningReportClient() {
           <section aria-labelledby="suggestions-heading" className="panel space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 id="suggestions-heading" className="text-lg font-semibold text-indigo-ink">
+                <h3 id="suggestions-heading" className="text-lg font-semibold text-accent-hover">
                   下一轮教育活动支持建议（模拟演示）
                 </h3>
                 <p className="mt-0.5 text-xs text-secondary">
@@ -481,7 +484,7 @@ export function LearningReportClient() {
                 >
                   <div className="space-y-1.5">
                     <span className="chip text-xs text-accent">{item.category}</span>
-                    <h4 className="text-base font-semibold text-indigo-ink">{item.title}</h4>
+                    <h4 className="text-base font-semibold text-accent-hover">{item.title}</h4>
                     <p className="text-sm leading-relaxed text-ink">{item.detail}</p>
                   </div>
                   <Link
@@ -502,11 +505,11 @@ export function LearningReportClient() {
             className="panel border-accent/30 bg-accent-tint/25 space-y-4"
           >
             <div className="space-y-1">
-              <h3 id="loop-back-heading" className="text-lg font-semibold text-indigo-ink">
-                应用闭环回跳：将评价结果用于下一轮资源与活动设计
+              <h3 id="loop-back-heading" className="text-lg font-semibold text-accent-hover">
+                下一次活动可以怎么安排？
               </h3>
               <p className="text-sm text-secondary">
-                可一键回到资源库四图对照、资源特征分析或情境化活动设计页面，继续迭代下一轮文化学习活动。
+                重新对照字形、查看材料特征，或调整活动方案。
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

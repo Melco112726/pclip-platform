@@ -78,11 +78,11 @@ export function ResourceAnalysisClient() {
       <section aria-labelledby="concept-picker-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="concept-picker-heading" className="text-lg font-semibold text-indigo-ink">
+            <h2 id="concept-picker-heading" className="text-lg font-semibold text-accent-hover">
               第一步：选择已有示范概念进行分析
             </h2>
             <p className="mt-0.5 text-sm text-secondary">
-              第一版基于已通过校验的静态数据层读取选定概念的图像资产与三类独立指标，暂不开放任意图片上传。
+              选择示范概念后，可查看对应的图像与三类指标。
             </p>
           </div>
           <span className="font-mono text-xs text-secondary">接口：analyzeResource() · mode = demo</span>
@@ -99,7 +99,7 @@ export function ResourceAnalysisClient() {
                 aria-pressed={active}
                 className={`rounded-control border px-4 py-2 text-left text-sm transition-colors ${
                   active
-                    ? "border-indigo-ink bg-indigo-tint font-semibold text-indigo-ink"
+                    ? "border-accent-hover bg-accent-tint font-semibold text-accent-hover"
                     : "border-rule bg-paper text-ink hover:border-accent"
                 }`}
               >
@@ -126,7 +126,7 @@ export function ResourceAnalysisClient() {
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 id="resource-preview-heading" className="text-lg font-semibold text-indigo-ink">
+                <h2 id="resource-preview-heading" className="text-lg font-semibold text-accent-hover">
                   {currentResource.concept.conceptName} · 静态数据层特征读取
                 </h2>
                 <StatusBadge status={currentResource.concept.dataStatus} />
@@ -153,7 +153,7 @@ export function ResourceAnalysisClient() {
                   className="flex flex-col gap-2 rounded-control border border-rule bg-paper p-3"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-indigo-ink">{scriptLabels[system]}</span>
+                    <span className="font-semibold text-accent-hover">{scriptLabels[system]}</span>
                     <span className="font-mono text-secondary">
                       {image ? image.version : "空态"}
                     </span>
@@ -179,8 +179,8 @@ export function ResourceAnalysisClient() {
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-3">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Sparkles size={18} className="text-indigo-ink" aria-hidden />
-                  <h2 id="analysis-summary-heading" className="text-lg font-semibold text-indigo-ink">
+                  <Sparkles size={18} className="text-accent-hover" aria-hidden />
+                  <h2 id="analysis-summary-heading" className="text-lg font-semibold text-accent-hover">
                     资源特征结构化分析摘要
                   </h2>
                   <StatusBadge status={analysis.outputStatus} />
@@ -195,9 +195,9 @@ export function ResourceAnalysisClient() {
             {/* 三类独立指标状态卡片（严格分栏、不合并总分） */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-1.5 text-base font-semibold text-indigo-ink">
+                <h3 className="flex items-center gap-1.5 text-base font-semibold text-accent-hover">
                   <Layers size={16} className="text-accent" aria-hidden />
-                  三类原始指标独立读取状态（严禁合并总分）
+                  三类指标的记录情况
                 </h3>
                 <Link href="/metrics/" className="text-link text-xs font-medium">
                   前往指标体系页查看图表与同步表 →
@@ -219,7 +219,7 @@ export function ResourceAnalysisClient() {
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <h4 className="text-sm font-semibold text-indigo-ink">{block.title}</h4>
+                          <h4 className="text-sm font-semibold text-accent-hover">{block.title}</h4>
                           <span className="font-mono text-xs text-secondary">
                             {block.recordCount} 条记录
                           </span>
@@ -247,8 +247,8 @@ export function ResourceAnalysisClient() {
             {/* 预置结构化观察与教学提示 */}
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-ink">
-                  <Info size={15} className="text-indigo-ink" aria-hidden />
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent-hover">
+                  <Info size={15} className="text-accent-hover" aria-hidden />
                   结构化资源特征说明（模拟演示）
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink">
@@ -259,7 +259,7 @@ export function ResourceAnalysisClient() {
               </div>
 
               <div className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-ink">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent-hover">
                   <Cpu size={15} className="text-accent" aria-hidden />
                   面向教育活动设计的衔接建议（模拟演示）
                 </h3>
@@ -303,15 +303,15 @@ export function ResourceAnalysisClient() {
         </div>
 
         <p className="text-sm leading-relaxed">
-          为确保结果真实可靠、不以模拟数据冒充实时计算机视觉或拓扑算法计算，第一版仅支持读取已校验的静态资源库数据。二期接入经团队确认的服务端视觉算法与多模态模型 API 后，将在此处开放授权图像上传与实时特征计算。
+          目前使用已整理的材料。后续计划支持经授权的图像上传与实时特征计算。
         </p>
 
-        <div className="flex flex-col items-center justify-center gap-3 rounded-control border border-dashed border-rule bg-paper/70 px-6 py-8 text-center opacity-75">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-control border border-dashed border-rule bg-paper/70 px-6 py-8 text-center">
           <ImagePlus size={28} aria-hidden />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-ink">上传实物图或古文字符号图像（二期规划）</p>
             <p className="text-xs text-secondary">
-              算法服务待接入 · 当前静态原型版本禁止前端直连第三方视觉 API 或暴露密钥
+              目前仅支持浏览已整理的图片，暂不支持上传或在线识图。
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 pt-1">

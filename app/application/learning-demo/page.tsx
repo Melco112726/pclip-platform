@@ -15,7 +15,7 @@ export default function LearningDemoPage() {
     <div className="learning-demo">
       <PageShell
         title={title}
-        description="采用放大字号、圆角卡片与温和交互反馈，面向演示体验匿名儿童学习任务流程；不采集姓名、学校、班级、照片或录音。"
+        description="通过四道示范题体验图片配对和字形观察。本次活动不收集儿童身份信息。"
         parent={navigation[3]}
         status="simulated"
       >

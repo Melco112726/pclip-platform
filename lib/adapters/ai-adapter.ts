@@ -557,11 +557,11 @@ export async function analyzeResource(
           ? "当前概念尚未录入幼儿主观象似性评分记录。"
           : subHasNumeric
             ? `已收录 ${subjectiveRatings.length} 条记录，含可展示数值，按原研究量表与年龄组独立呈现。`
-            : `已建立 ${subjectiveRatings.length} 条结构化模板记录，研究均值、离散度与样本量当前均为 null（${MISSING_VALUE}）。`,
+            : `已建立 ${subjectiveRatings.length} 条结构化模板记录，研究均值、离散度与样本量均为「${MISSING_VALUE}」。`,
       methodologyNote: subSpec.definition ?? PENDING_METHOD_SPEC,
       missingNotice:
         subjectiveRatings.length === 0
-          ? "记录缺失（空态），严禁以 0 或其他概念数据填充。"
+          ? "该概念暂无对应记录。"
           : subHasNumeric
             ? null
             : "当前为演示模板占位，缺失值保持 null，显示「暂无数据」。",
@@ -576,7 +576,7 @@ export async function analyzeResource(
           ? "当前概念暂无客观象似性指标记录（该缺失项在演示数据中用于验证空态处理）。"
           : objHasNumeric
             ? `已收录 ${objectiveMetrics.length} 条客观算法记录，保留原始算法版本、单位与输入图像引用。`
-            : `已建立 ${objectiveMetrics.length} 条客观指标模板记录，原始算法数值与版本当前为 null（${MISSING_VALUE}）。`,
+            : `已建立 ${objectiveMetrics.length} 条客观指标模板记录，算法数值与版本均为「${MISSING_VALUE}」。`,
       methodologyNote: objSpec.definition ?? PENDING_METHOD_SPEC,
       missingNotice:
         objectiveMetrics.length === 0
@@ -595,7 +595,7 @@ export async function analyzeResource(
           ? "当前概念暂无视觉复杂度指标记录。"
           : cmpHasNumeric
             ? `已收录 ${complexityMetrics.length} 条独立复杂度子指标记录，按单项独立展示。`
-            : `已建立 ${complexityMetrics.length} 条复杂度子指标模板记录，计算数值当前为 null（${MISSING_VALUE}）。`,
+            : `已建立 ${complexityMetrics.length} 条复杂度子指标模板记录，计算数值为「${MISSING_VALUE}」。`,
       methodologyNote: cmpSpec.definition ?? PENDING_METHOD_SPEC,
       missingNotice:
         complexityMetrics.length === 0
@@ -613,7 +613,7 @@ export async function analyzeResource(
       : "四类对照齐备：实物图、甲骨文、东巴文与简体汉字占位结构齐全，适合串联完整四图对照演示流程。",
     concept.expertReviewStatus === "pending"
       ? "审核状态提示：该概念当前标注为「待专家审核」，仅用于展示平台审核状态标识，不作为正式定稿学术释义。"
-      : "口径提醒：三类指标目前处于演示模板阶段，分析摘要仅说明数据结构与教学观察方向，不冒充自动算法结论。",
+      : "三类指标使用演示模板。以下摘要仅供教学观察参考。",
   ];
 
   const teachingUseHints: string[] = [
@@ -639,7 +639,7 @@ export async function analyzeResource(
     outputStatus: "simulated",
     fallbackUsed: request.resourceId !== concept.conceptId,
     notice:
-      "本分析摘要由一期静态数据读取与预置说明模板生成（mode = demo），未调用实时视觉识别或大模型接口；所有缺失研究数值严格保持 null 并显示「暂无数据」。",
+      "摘要由预置模板生成，未调用实时视觉识别或大模型。缺失的研究数值显示「暂无数据」。",
     plannedVisualService: {
       status: "planned",
       label: "功能规划中（待接入）",
@@ -988,7 +988,7 @@ export async function evaluateLearning(
     dimensionRows,
     changeSummary,
     scoringDisclaimer:
-      "原始演示记录与标准化分数严格区分；当前未接入实验室常模与已验证计分规则，所有标准化分数字段保留 null 并显示「暂无数据」。",
+      "原始作答记录和标准化分数分别呈现。实验室常模与计分规则尚未接入，标准化分数显示「暂无数据」。",
     serviceMode: CURRENT_SERVICE_MODE,
     resultSource: "template",
     outputStatus: "simulated",

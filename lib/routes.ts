@@ -1,4 +1,4 @@
-export const siteName = "象形文字文化教育智能平台";
+export const siteName = "象形文字适幼大模型智能平台";
 export const siteEnglishName = "Pictographic Culture & Learning Intelligence Platform";
 export const labName = "儿童文化与脑智实验室";
 

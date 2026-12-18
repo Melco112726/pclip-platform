@@ -184,7 +184,7 @@ export function LearningDemoClient() {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <ShieldCheck size={20} className="text-accent" aria-hidden />
-              <h2 id="anonymous-session-heading" className="text-lg font-bold text-indigo-ink">
+              <h2 id="anonymous-session-heading" className="text-lg font-bold text-accent-hover">
                 匿名演示会话已就绪（零个人信息采集）
               </h2>
               <StatusBadge status="simulated" />
@@ -196,7 +196,7 @@ export function LearningDemoClient() {
 
           <div className="flex flex-col items-start gap-2 rounded-control border border-rule bg-panel px-4 py-3 text-sm sm:items-end">
             <span className="text-xs font-semibold text-secondary">当前匿名演示编号</span>
-            <code className="font-mono text-base font-bold text-indigo-ink">{sessionId}</code>
+            <code className="font-mono text-base font-bold text-accent-hover">{sessionId}</code>
             <button
               type="button"
               onClick={handleResetSession}
@@ -229,11 +229,11 @@ export function LearningDemoClient() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-indigo-ink">
+            <span className="text-xs font-semibold text-accent-hover">
               已完成：{completedCount} / {tasks.length} 题（{progressPercent}%）
             </span>
             <div
-              className="h-2.5 w-32 overflow-hidden rounded-full bg-indigo-tint"
+              className="h-2.5 w-32 overflow-hidden rounded-full bg-accent-tint"
               role="progressbar"
               aria-valuenow={progressPercent}
               aria-valuemin={0}
@@ -260,7 +260,7 @@ export function LearningDemoClient() {
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-rule pb-3">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-indigo-tint font-mono text-sm font-bold text-indigo-ink">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent-tint font-mono text-sm font-bold text-accent-hover">
                       {task.order}
                     </span>
                     <span className="chip text-xs">{task.stageLabel}</span>
@@ -269,7 +269,7 @@ export function LearningDemoClient() {
                       示例维度：{task.dimensionLabel}（待实验室审定）
                     </span>
                   </div>
-                  <h3 className="pt-1 text-xl font-bold text-indigo-ink">{task.prompt}</h3>
+                  <h3 className="pt-1 text-xl font-bold text-accent-hover">{task.prompt}</h3>
                 </div>
                 {currentChoice && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-accent-tint px-3 py-1 text-xs font-semibold text-accent">
@@ -305,7 +305,7 @@ export function LearningDemoClient() {
                         className={`flex w-full items-center gap-4 rounded-panel border-2 p-4 text-left transition-all ${
                           selected
                             ? "border-accent bg-accent-tint/45 shadow-sm"
-                            : "border-rule bg-paper hover:border-indigo-ink/50 hover:bg-indigo-tint/30"
+                            : "border-rule bg-paper hover:border-accent-hover/50 hover:bg-accent-tint/30"
                         }`}
                       >
                         {opt.image && (
@@ -318,7 +318,7 @@ export function LearningDemoClient() {
                           </div>
                         )}
                         <div className="min-w-0 flex-1 space-y-1">
-                          <div className="text-base font-semibold text-indigo-ink">{opt.label}</div>
+                          <div className="text-base font-semibold text-accent-hover">{opt.label}</div>
                           <div className="text-sm text-secondary">{opt.caption}</div>
                         </div>
                         <span
@@ -361,7 +361,7 @@ export function LearningDemoClient() {
       <section className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-indigo-ink">
+            <h2 className="text-lg font-bold text-accent-hover">
               {allCompleted
                 ? "全部 4 道示范题已作答，可以生成学习表现报告"
                 : `当前已完成 ${completedCount} / ${tasks.length} 题`}

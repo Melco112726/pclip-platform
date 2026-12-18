@@ -53,26 +53,22 @@ export default function MetricsPage() {
 
   return (
     <PageShell
-      title="指标体系与口径总览"
-      description="独立呈现幼儿主观象似性、客观象似性（计算机视觉 / 拓扑）与视觉复杂度三类研究指标的覆盖情况、原始口径和专题图表入口。"
+      title="指标体系"
+      parent={{href:"/resources/",label:"测试集"}}
+      description="分别查看示范概念的幼儿评分、图像相似特征与视觉复杂度，了解各项指标的含义与适用范围。"
       status={stats.hasVerifiedResearchData ? "real" : "demo"}
     >
       <MetricsTabs current="overview" />
 
       {/* 红线与口径治理声明 */}
       <section
-        aria-label="指标呈现红线规范"
-        className="flex items-start gap-3 rounded-panel border border-indigo-ink/20 bg-indigo-tint/60 p-4 text-sm text-indigo-ink"
+        aria-label="指标阅读提示"
+        className="flex items-start gap-3 rounded-panel border border-accent-hover/20 bg-accent-tint/60 p-4 text-sm text-accent-hover"
       >
         <ShieldAlert size={18} className="mt-0.5 shrink-0" aria-hidden />
         <div className="space-y-1">
-          <p className="font-semibold">三类指标独立展示与学术红线</p>
-          <p className="text-ink">
-            主观象似性、客观象似性与视觉复杂度各自独立建表与出图，
-            <strong>严禁合成为单一“教育价值总分”</strong>；缺失字段统一存为{" "}
-            <code className="font-mono">null</code> 并显示「暂无数据」，
-            <strong>绝不画为 0</strong>；指标方向未经实验室确认前，不作高低优劣评判，不使用红绿灯配色。
-          </p>
+          <p className="font-semibold">如何读这些指标？</p>
+          <p className="text-ink">三类指标各自独立，不合成总分。缺失项留空并标明「暂无数据」。查看「水」的实际研究记录，请前往<Link className="text-link" href="/application/#analysis">字符分析</Link>。</p>
         </div>
       </section>
 
@@ -91,12 +87,12 @@ export default function MetricsPage() {
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-4">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-control bg-indigo-tint font-mono text-xs font-bold text-indigo-ink">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-control bg-accent-tint font-mono text-xs font-bold text-accent-hover">
                       0{idx + 1}
                     </span>
                     <h2
                       id={`metric-overview-${kind}`}
-                      className="text-xl font-bold text-indigo-ink"
+                      className="text-xl font-bold text-accent-hover"
                     >
                       {indicatorLabels[kind]}
                     </h2>
@@ -115,14 +111,14 @@ export default function MetricsPage() {
               <dl className="grid gap-3 text-sm sm:grid-cols-3">
                 <div className="rounded-control border border-rule bg-paper px-3.5 py-2.5">
                   <dt className="text-xs font-semibold text-secondary">已核实实测记录</dt>
-                  <dd className="mt-1 font-semibold text-indigo-ink">
+                  <dd className="mt-1 font-semibold text-accent-hover">
                     {counts.verified > 0 ? `${counts.verified} 条` : "暂无数据（待实验室导入）"}
                   </dd>
                 </div>
                 <div className="rounded-control border border-rule bg-paper px-3.5 py-2.5">
                   <dt className="text-xs font-semibold text-secondary">当前模板记录数</dt>
-                  <dd className="mt-1 font-semibold text-indigo-ink">
-                    {counts.total} 条（数值字段保留 null）
+                  <dd className="mt-1 font-semibold text-accent-hover">
+                    {counts.total} 条模板记录
                   </dd>
                 </div>
                 <div className="rounded-control border border-rule bg-paper px-3.5 py-2.5">
@@ -145,7 +141,7 @@ export default function MetricsPage() {
       <section aria-labelledby="coverage-matrix-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="coverage-matrix-heading" className="text-lg font-bold text-indigo-ink">
+            <h2 id="coverage-matrix-heading" className="text-lg font-bold text-accent-hover">
               各概念三类指标覆盖状态对照（仅列出状态，不合分、不排名）
             </h2>
             <p className="mt-1 text-xs text-secondary">
@@ -157,7 +153,7 @@ export default function MetricsPage() {
           </Link>
         </div>
 
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label="各概念的指标记录，可横向滚动">
           <table className="data-table">
             <thead>
               <tr>
@@ -184,20 +180,20 @@ export default function MetricsPage() {
                   if (slot.recordCount > 0) {
                     return (
                       <div>
-                        <span>{slot.recordCount} 条模板（数值 null）</span>
+                        <span>{slot.recordCount} 条模板（暂无数值）</span>
                         {slot.hasDemoChartPreview && (
                           <div className="text-xs text-warning">含独立图表示意预览</div>
                         )}
                       </div>
                     );
                   }
-                  return <span className="null-token">暂无记录（空态）</span>;
+                  return <span className="null-token">暂无记录</span>;
                 };
 
                 return (
                   <tr key={concept.conceptId}>
                     <td>
-                      <div className="font-semibold text-indigo-ink">{concept.conceptName}</div>
+                      <div className="font-semibold text-accent-hover">{concept.conceptName}</div>
                       <div className="font-mono text-xs text-secondary">{concept.conceptId}</div>
                     </td>
                     <td>{renderCell("subjective")}</td>
@@ -231,8 +227,8 @@ export default function MetricsPage() {
       <section aria-labelledby="assessment-framework-heading" className="panel space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ClipboardList size={18} className="text-indigo-ink" aria-hidden />
-            <h2 id="assessment-framework-heading" className="text-lg font-semibold text-indigo-ink">
+            <ClipboardList size={18} className="text-accent-hover" aria-hidden />
+            <h2 id="assessment-framework-heading" className="text-lg font-semibold text-accent-hover">
               儿童学习测评框架说明
             </h2>
           </div>

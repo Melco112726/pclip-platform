@@ -14,7 +14,7 @@ export default function ActivityDesignPage() {
   return (
     <PageShell
       title={title}
-      description="按儿童年龄段、教育场景、时长与学习目标匹配预置活动模板，输出结构化活动方案；所有结果显式标注「模拟演示（预置结果）」。"
+      description="选择年龄段、教学场景、活动时长和学习目标，查看对应的活动方案。"
       parent={navigation[3]}
       status="simulated"
     >

@@ -120,7 +120,7 @@ export function ActivityDesignClient() {
       <form onSubmit={handleSubmit} className="panel space-y-5" aria-labelledby="design-form-heading">
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-rule pb-3">
           <div>
-            <h2 id="design-form-heading" className="text-lg font-semibold text-indigo-ink">
+            <h2 id="design-form-heading" className="text-lg font-semibold text-accent-hover">
               配置情境化教育活动参数
             </h2>
             <p className="mt-0.5 text-sm text-secondary">
@@ -133,7 +133,7 @@ export function ActivityDesignClient() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* 概念选择 */}
           <label className="space-y-1.5 text-sm">
-            <span className="block font-semibold text-indigo-ink">可用示范概念</span>
+            <span className="block font-semibold text-accent-hover">可用示范概念</span>
             <select
               value={resourceId}
               onChange={(e) => setResourceId(e.target.value)}
@@ -149,7 +149,7 @@ export function ActivityDesignClient() {
 
           {/* 年龄段选择 */}
           <label className="space-y-1.5 text-sm">
-            <span className="block font-semibold text-indigo-ink">目标儿童年龄段</span>
+            <span className="block font-semibold text-accent-hover">目标儿童年龄段</span>
             <select
               value={ageGroup}
               onChange={(e) => setAgeGroup(e.target.value as AgeGroupOption)}
@@ -165,7 +165,7 @@ export function ActivityDesignClient() {
 
           {/* 活动时长 */}
           <label className="space-y-1.5 text-sm">
-            <span className="block font-semibold text-indigo-ink">活动时长</span>
+            <span className="block font-semibold text-accent-hover">活动时长</span>
             <select
               value={duration}
               onChange={(e) => setDuration(e.target.value as ActivityDuration)}
@@ -182,7 +182,7 @@ export function ActivityDesignClient() {
 
         {/* 教育场景单选卡 */}
         <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-indigo-ink">教育场景（三类场景）</legend>
+          <legend className="text-sm font-semibold text-accent-hover">教育场景（三类场景）</legend>
           <div className="grid gap-2.5 sm:grid-cols-3">
             {EDUCATION_CONTEXT_OPTIONS.map((opt) => {
               const active = context === opt.value;
@@ -194,7 +194,7 @@ export function ActivityDesignClient() {
                   aria-pressed={active}
                   className={`rounded-control border p-3 text-left transition-colors ${
                     active
-                      ? "border-accent bg-accent-tint/55 text-indigo-ink"
+                      ? "border-accent bg-accent-tint/55 text-accent-hover"
                       : "border-rule bg-paper text-ink hover:border-accent"
                   }`}
                 >
@@ -208,7 +208,7 @@ export function ActivityDesignClient() {
 
         {/* 核心学习目标 */}
         <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-indigo-ink">核心学习目标</legend>
+          <legend className="text-sm font-semibold text-accent-hover">核心学习目标</legend>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {LEARNING_GOAL_OPTIONS.map((opt) => {
               const active = learningGoal === opt.value;
@@ -220,7 +220,7 @@ export function ActivityDesignClient() {
                   aria-pressed={active}
                   className={`rounded-control border p-3 text-left transition-colors ${
                     active
-                      ? "border-indigo-ink bg-indigo-tint text-indigo-ink"
+                      ? "border-accent-hover bg-accent-tint text-accent-hover"
                       : "border-rule bg-paper text-ink hover:border-accent"
                   }`}
                 >
@@ -262,17 +262,17 @@ export function ActivityDesignClient() {
         plan && (
           <article aria-labelledby="activity-result-heading" className="panel space-y-6">
             {/* 顶部醒目标注预置演示方案 */}
-            <div className="rounded-control border border-indigo-ink/25 bg-indigo-tint/65 p-4 space-y-2">
+            <div className="rounded-control border border-accent-hover/25 bg-accent-tint/65 p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge status="simulated" label="预置演示方案 · 模拟演示（预置结果）" />
                   <span className="font-mono text-xs text-secondary">{plan.templateId}</span>
                 </div>
-                <span className="text-xs font-medium text-indigo-ink">
+                <span className="text-xs font-medium text-accent-hover">
                   结果来源：{plan.resultSource === "template" ? "本地预置模板（非实时 AI 生成）" : "AI 服务"}
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-indigo-ink">{plan.boundaryNotice}</p>
+              <p className="text-xs leading-relaxed text-accent-hover">{plan.boundaryNotice}</p>
             </div>
 
             {plan.fallbackNote && (
@@ -287,7 +287,7 @@ export function ActivityDesignClient() {
 
             {/* 方案标题与适用范围 */}
             <header className="space-y-2 border-b border-rule pb-4">
-              <h2 id="activity-result-heading" className="text-2xl font-bold text-indigo-ink">
+              <h2 id="activity-result-heading" className="text-2xl font-bold text-accent-hover">
                 {plan.title}
               </h2>
               <div className="flex flex-wrap gap-2 text-xs">
@@ -303,7 +303,7 @@ export function ActivityDesignClient() {
             {/* 活动目标与准备材料 */}
             <div className="grid gap-4 md:grid-cols-2">
               <section className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-base font-semibold text-indigo-ink">
+                <h3 className="flex items-center gap-1.5 text-base font-semibold text-accent-hover">
                   <BookOpen size={16} className="text-accent" aria-hidden />
                   活动目标
                 </h3>
@@ -315,7 +315,7 @@ export function ActivityDesignClient() {
               </section>
 
               <section className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-base font-semibold text-indigo-ink">
+                <h3 className="flex items-center gap-1.5 text-base font-semibold text-accent-hover">
                   <ClipboardList size={16} className="text-accent" aria-hidden />
                   准备材料
                 </h3>
@@ -329,7 +329,7 @@ export function ActivityDesignClient() {
 
             {/* 活动步骤 */}
             <section className="space-y-3">
-              <h3 className="text-base font-semibold text-indigo-ink">活动实施步骤</h3>
+              <h3 className="text-base font-semibold text-accent-hover">活动实施步骤</h3>
               <ol className="grid gap-3">
                 {plan.steps.map((step, idx) => (
                   <li
@@ -338,17 +338,17 @@ export function ActivityDesignClient() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-tint font-mono text-xs font-bold text-indigo-ink">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent-tint font-mono text-xs font-bold text-accent-hover">
                           {idx + 1}
                         </span>
                         <span className="text-xs font-semibold text-accent">{step.phase}</span>
-                        <h4 className="text-sm font-semibold text-indigo-ink">{step.title}</h4>
+                        <h4 className="text-sm font-semibold text-accent-hover">{step.title}</h4>
                       </div>
                       <span className="chip text-xs">{step.duration}</span>
                     </div>
                     <p className="text-sm leading-relaxed text-ink">{step.description}</p>
                     <p className="rounded-control bg-panel px-3 py-2 text-xs text-secondary border border-rule/70">
-                      <strong className="text-indigo-ink">参考引导语：</strong>
+                      <strong className="text-accent-hover">参考引导语：</strong>
                       {step.teacherPrompt}
                     </p>
                   </li>
@@ -359,8 +359,8 @@ export function ActivityDesignClient() {
             {/* 教师引导语 + 可观察行为要点 + 评价任务 */}
             <div className="grid gap-4 lg:grid-cols-3">
               <section className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-ink">
-                  <MessageSquareText size={15} className="text-indigo-ink" aria-hidden />
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent-hover">
+                  <MessageSquareText size={15} className="text-accent-hover" aria-hidden />
                   教师 / 家长核心引导语
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink">
@@ -371,7 +371,7 @@ export function ActivityDesignClient() {
               </section>
 
               <section className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-ink">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent-hover">
                   <Eye size={15} className="text-accent" aria-hidden />
                   可观察行为要点（非诊断口径）
                 </h3>
@@ -383,8 +383,8 @@ export function ActivityDesignClient() {
               </section>
 
               <section className="rounded-control border border-rule bg-paper p-4 space-y-2.5">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-indigo-ink">
-                  <CheckSquare size={15} className="text-indigo-ink" aria-hidden />
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-accent-hover">
+                  <CheckSquare size={15} className="text-accent-hover" aria-hidden />
                   衔接评价任务结构
                 </h3>
                 <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink">

@@ -1,70 +1,64 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { dataStatusLabels } from "@/lib/data/vocabulary";
+import { StatusBadge } from "@/components/status/status";
 import type { DataStatus } from "@/types/domain";
-
-type PageLink = { href: string; label: string };
 
 type PageShellProps = {
   title: string;
   description?: string;
   note?: string;
-  parent?: PageLink;
+  parent?: { href: string; label: string };
   status?: DataStatus;
   children: ReactNode;
 };
 
 export function PageShell({ title, description, note, parent, status, children }: PageShellProps) {
   return (
-    <div className="site-container py-10 md:py-14">
+    <div className="site-container subpage">
       {parent && (
-        <nav aria-label="当前位置" className="mb-6 text-sm text-secondary">
-          <ol className="flex flex-wrap items-center gap-x-2">
+        <nav aria-label="当前位置" className="crumbs">
+          <ol>
             <li>
               <Link href="/" className="text-link">
                 主页
               </Link>
             </li>
-            <li className="flex items-center gap-2">
-              <ChevronRight size={14} aria-hidden />
+            <li>
+              <ChevronRight size={15} aria-hidden />
               <Link href={parent.href} className="text-link">
                 {parent.label}
               </Link>
             </li>
-            <li className="flex items-center gap-2 text-ink" aria-current="page">
-              <ChevronRight size={14} aria-hidden />
+            <li aria-current="page">
+              <ChevronRight size={15} aria-hidden />
               {title}
             </li>
           </ol>
         </nav>
       )}
-
-      <header className="mb-10 border-b border-rule pb-6 md:mb-12">
-        <h1 className="paper-title">{title}</h1>
+      <header className="subpage-title">
+        <div>
+          <h1 className="paper-title">{title}</h1>
+          {status && <StatusBadge status={status} />}
+        </div>
         {description && <p className="paper-lead">{description}</p>}
-        {(status || note) && <p className="detail-note mt-3">{[status && dataStatusLabels[status], note].filter(Boolean).join("。")}</p>}
+        {note && <p className="paper-note">{note}</p>}
       </header>
-
-      <div className="space-y-12 md:space-y-16">{children}</div>
+      <div className="subpage-content">{children}</div>
     </div>
   );
 }
 
-export function SectionLinks({ links }: { links: readonly PageLink[] }) {
+export function EvaluationTabs({ current }: { current: "evaluation" | "cases" }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {links.map(({ href, label }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            className="flex h-full items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            {label}
-            <ChevronRight size={16} className="text-secondary" aria-hidden />
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <nav className="folds subpage-tabs" aria-label="领域测试与案例">
+      <Link href="/evaluation/" aria-current={current === "evaluation" ? "page" : undefined}>
+        领域测试
+      </Link>
+      <Link href="/cases/" aria-current={current === "cases" ? "page" : undefined}>
+        应用案例
+      </Link>
+    </nav>
   );
 }

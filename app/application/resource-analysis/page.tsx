@@ -14,7 +14,7 @@ export default function ResourceAnalysisPage() {
   return (
     <PageShell
       title={title}
-      description="从静态数据层读取选定示范概念的跨符号覆盖状态与三类独立指标，呈现预置特征摘要；不冒充 AI 实时识图。"
+      description="选择一个示范概念，对照实物与字形，查看已有材料、指标和缺失项。"
       parent={navigation[3]}
       status="simulated"
     >

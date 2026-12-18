@@ -40,9 +40,9 @@ interface MetricBarChartProps {
 
 // Neutral academic palette by indicator category (never traffic-light red/green evaluation).
 const BAR_COLORS: Record<IndicatorKind, string> = {
-  subjective: "#253454",
+  subjective: "#810f30",
   objective: "#17695f",
-  complexity: "#465b75",
+  complexity: "#8b5428",
 };
 
 interface TooltipPayloadEntry {
@@ -62,7 +62,7 @@ function CustomTooltip({
   const item = payload[0].payload;
   return (
     <div className="max-w-xs rounded-control border border-rule bg-panel p-3 text-xs shadow-sm">
-      <p className="font-semibold text-indigo-ink">{item.label}</p>
+      <p className="font-semibold text-accent-hover">{item.label}</p>
       <p className="mt-1 text-ink">
         数值：
         <strong>
@@ -108,7 +108,7 @@ export function MetricBarChart({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold text-indigo-ink">{title}</h3>
+            <h3 className="text-lg font-semibold text-accent-hover">{title}</h3>
             {isDemoFixture ? (
               <span className="status status-demo">{fixtureBanner}</span>
             ) : (
@@ -117,12 +117,12 @@ export function MetricBarChart({
           </div>
           <p className="text-sm text-secondary">{subtitle}</p>
         </div>
-        <span className="chip text-xs text-secondary">中性色阶 · 未定义方向不作优劣评判</span>
+        <span className="chip text-xs text-secondary">各项数值不用于评定优劣</span>
       </div>
 
       {hasNumericPoint ? (
         <div className="space-y-2">
-          <div className="overflow-x-auto rounded-control border border-rule bg-paper p-3">
+          <div role="region" tabIndex={0} aria-label="柱状图，可横向滚动" className="overflow-x-auto rounded-control border border-rule bg-paper p-3">
             <div className="min-w-[340px]" style={{ height: 280 }}>
               {mounted ? (
                 <ResponsiveContainer width="100%" height={280}>
@@ -130,29 +130,29 @@ export function MetricBarChart({
                     data={data}
                     margin={{ top: 24, right: 24, left: 8, bottom: 16 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#dce0e5" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ded8d4" vertical={false} />
                     <XAxis
                       dataKey="label"
-                      tick={{ fill: "#26344a", fontSize: 12 }}
-                      axisLine={{ stroke: "#dce0e5" }}
+                      tick={{ fill: "#2b252a", fontSize: 12 }}
+                      axisLine={{ stroke: "#ded8d4" }}
                       tickLine={false}
                     />
                     <YAxis
                       domain={domain ?? [0, "auto"]}
-                      tick={{ fill: "#526177", fontSize: 12 }}
-                      axisLine={{ stroke: "#dce0e5" }}
+                      tick={{ fill: "#605559", fontSize: 12 }}
+                      axisLine={{ stroke: "#ded8d4" }}
                       tickLine={false}
                       label={{
                         value: yAxisLabel,
                         angle: -90,
                         position: "insideLeft",
-                        fill: "#526177",
+                        fill: "#605559",
                         fontSize: 12,
                         offset: 10,
                       }}
                     />
                     <Tooltip
-                      cursor={{ fill: "#edf0f7", opacity: 0.5 }}
+                      cursor={{ fill: "#f8ecef", opacity: 0.5 }}
                       content={<CustomTooltip isDemoFixture={isDemoFixture} />}
                     />
                     <Bar
@@ -166,7 +166,7 @@ export function MetricBarChart({
                       <LabelList
                         dataKey="value"
                         position="top"
-                        fill="#253454"
+                        fill="#810f30"
                         fontSize={12}
                         formatter={(val: unknown) =>
                           val === null || val === undefined ? "" : String(val)
@@ -185,33 +185,33 @@ export function MetricBarChart({
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
             <span>
-              图例说明：柱体采用中性学术色调，仅呈现数值分布。
-              {hasNullSlot && "空位表示该条记录为 null（暂无数据），绝不以 0 替代绘制。"}
+              柱高表示对应的数值。
+              {hasNullSlot && "空位表示暂无数据。"}
             </span>
             {isDemoFixture && (
               <span className="font-semibold text-warning">
-                本图数值源自独立布局示意模块，不代表实验室研究结果
+                本图仅用于演示，数值不代表实验室研究结果
               </span>
             )}
           </div>
         </div>
       ) : (
         <div className="rounded-control border border-dashed border-rule bg-paper px-4 py-8 text-center">
-          <p className="font-semibold text-indigo-ink">暂无可绘制的数值数据</p>
+          <p className="font-semibold text-accent-hover">暂无可绘制的数值数据</p>
           <p className="mt-1 text-sm text-secondary">
-            当前筛选条件下研究数值字段均为 <code className="font-mono">null</code>，严格按「暂无数据」展示，不以 0 替代绘制柱形。
+            当前筛选条件下暂无研究数值。缺失项在图中留空。
           </p>
         </div>
       )}
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-sm font-semibold text-indigo-ink">
+          <h4 className="text-sm font-semibold text-accent-hover">
             同步可读数据表{isDemoFixture ? "（示意占位值，非真实研究结论）" : ""}
           </h4>
           <span className="text-xs text-secondary">与上方图表保持同一口径与逐项数值一致</span>
         </div>
-        <div className="data-table-wrap">
+        <div className="data-table-wrap" tabIndex={0} role="region" aria-label="图表数据，可横向滚动">
           <table className="data-table">
             <thead>
               <tr>
@@ -226,13 +226,13 @@ export function MetricBarChart({
             <tbody>
               {data.map((row) => (
                 <tr key={row.id}>
-                  <td className="font-medium text-indigo-ink">
+                  <td className="font-medium text-accent-hover">
                     {row.label}
                     {row.note && <p className="mt-0.5 text-xs text-secondary">{row.note}</p>}
                   </td>
                   <td className="font-mono">
                     {row.value === null ? (
-                      <span className="null-token">{MISSING_VALUE}（null）</span>
+                      <span className="null-token">{MISSING_VALUE}</span>
                     ) : (
                       <span>
                         {row.value}

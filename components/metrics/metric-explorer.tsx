@@ -64,8 +64,8 @@ function buildConceptFixtureData(kind: IndicatorKind): MetricChartDatum[] {
   const unitLabel = kind === "subjective" ? "示意量尺分" : "示意占位单位";
   const missingConceptNote =
     kind === "objective"
-      ? "DEMO_B 当前无客观指标记录（null），图表中保持空位，绝不画成 0"
-      : "DEMO_B 当前数值字段为 null，图表中保持空位，绝不画成 0";
+      ? "示范概念 B 暂无客观指标记录"
+      : "示范概念 B 暂无数值";
 
   return [
     ...chartDemo.series[kind].map((pt, idx) => ({
@@ -75,18 +75,18 @@ function buildConceptFixtureData(kind: IndicatorKind): MetricChartDatum[] {
       unitLabel,
       scopeLabel: "通用布局示意（与研究表隔离）",
       sampleOrVersion: "待实验室确认样本与版本",
-      sourceLabel: "lib/data/chart-demo.ts（独立占位）",
+      sourceLabel: "图表示例",
       status: "demo" as const,
-      note: "仅用于预览 Recharts 图表与同步表格交互",
+      note: "仅用于演示图表与数据表的对应关系",
     })),
     {
       id: `${kind}-fixture-null-b`,
       label: "示范概念 B（缺失对照）",
       value: null,
       unitLabel,
-      scopeLabel: "缺失值留空验证（null）",
+      scopeLabel: "缺失项留空",
       sampleOrVersion: UNPROVIDED_VALUE,
-      sourceLabel: "数据红线验证槽位",
+      sourceLabel: "图表示例",
       status: "demo" as const,
       note: missingConceptNote,
     },
@@ -296,9 +296,9 @@ export function MetricExplorer(props: MetricExplorerProps) {
       <section aria-label={`${indicatorLabels[kind]}筛选`} className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal size={16} className="text-indigo-ink" aria-hidden />
-            <h2 className="text-base font-semibold text-indigo-ink">
-              按概念与口径维度筛选（{indicatorLabels[kind]}）
+            <SlidersHorizontal size={16} className="text-accent-hover" aria-hidden />
+            <h2 className="text-base font-semibold text-accent-hover">
+              筛选{indicatorLabels[kind]}记录
             </h2>
           </div>
           {hasActiveFilter && (
@@ -379,11 +379,11 @@ export function MetricExplorer(props: MetricExplorerProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3 text-xs text-secondary">
           <span>
-            当前匹配研究记录：<strong className="text-indigo-ink">{activeRowCount}</strong> 条
+            当前匹配研究记录：<strong className="text-accent-hover">{activeRowCount}</strong> 条
             {selectedConcept && (
               <>
                 {" · "}当前查看概念：
-                <strong className="text-indigo-ink">{selectedConcept.conceptName}</strong>
+                <strong className="text-accent-hover">{selectedConcept.conceptName}</strong>
               </>
             )}
           </span>
@@ -411,8 +411,8 @@ export function MetricExplorer(props: MetricExplorerProps) {
       ) : showDemoFixturePreview ? (
         <MetricBarChart
           kind={kind}
-          title={`${indicatorLabels[kind]} · 示范概念 A 图表与同步表布局预览`}
-          subtitle="研究表中所有数值字段当前均保持 null（见下方研究记录表）；本图使用独立占位数据预览 Recharts 图表、同步数据表与缺失空位（DEMO_B / null）的呈现方式。"
+          title={`${indicatorLabels[kind]} · 示范概念 A 示例图表`}
+          subtitle="暂无实测数值。下图和配套表格使用独立演示样例，缺失项留空。"
           yAxisLabel="示意数值（中性展示）"
           domain={[0, 5]}
           data={buildConceptFixtureData(kind)}
@@ -422,7 +422,7 @@ export function MetricExplorer(props: MetricExplorerProps) {
       ) : (
         <section className="panel border-dashed space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-semibold text-indigo-ink">
+            <h2 className="text-lg font-semibold text-accent-hover">
               {indicatorLabels[kind]}图表视图 · 暂无可绘制数值
             </h2>
             {selectedConcept && <StatusBadge status={selectedConcept.dataStatus} />}
@@ -430,7 +430,7 @@ export function MetricExplorer(props: MetricExplorerProps) {
           <p className="text-sm text-secondary">
             {activeRowCount === 0
               ? `当前筛选条件下没有${indicatorLabels[kind]}记录（例如示范概念 B 缺客观指标、示范概念 C 待审核且未录入指标），严格呈现规范空状态，绝不以 0 或其他概念数据填充。`
-              : `当前筛选出的 ${activeRowCount} 条记录中，所有研究数值字段均为 null（暂无数据），因此图表不绘制高度为 0 的假柱；完整字段与空值明细见下方同步数据表。`}
+              : `当前筛选出的 ${activeRowCount} 条记录暂无研究数值。可在下方数据表中查看缺项。`}
           </p>
         </section>
       )}
@@ -439,11 +439,11 @@ export function MetricExplorer(props: MetricExplorerProps) {
       <section aria-labelledby="raw-table-heading" className="panel space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="raw-table-heading" className="text-lg font-semibold text-indigo-ink">
-              原始指标数据表（源自 <code className="font-mono text-sm">data/</code>）
+            <h2 id="raw-table-heading" className="text-lg font-semibold text-accent-hover">
+              原始指标数据表
             </h2>
             <p className="mt-0.5 text-xs text-secondary">
-              与资源详情页读取同一校验后静态 JSON 数据源，保留全部原始字段；任何缺失项均显示「暂无数据」或「未提供」，绝不补 0。
+              各项记录与资源详情页一致。未提供的数值显示「暂无数据」。
             </p>
           </div>
           <span className="font-mono text-xs text-secondary">共 {activeRowCount} 条记录</span>

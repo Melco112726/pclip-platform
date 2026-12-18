@@ -1,13 +1,13 @@
 import { ArrowRight, Building2, Home, School, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageShell } from "@/components/layout/page-shell";
+import { EvaluationTabs, PageShell } from "@/components/layout/page-shell";
 import { MissingValue, StatusBadge } from "@/components/status/status";
 import { navigation, resourceHref } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "应用案例",
-  description: "面向学校（幼儿园）、家庭与社会（博物馆）场景的应用案例登记规范与占位说明，严禁虚构合作机构或未经授权披露信息。",
+  description: "学校、家庭和博物馆三类场景的活动构想与案例公开说明。",
 };
 
 const plannedCaseSlots = [
@@ -35,42 +35,35 @@ export default function CasesPage() {
   return (
     <PageShell
       title="应用案例"
-      description="记录经授权核实的学校、家庭与社会教育应用实践。第一版尚未收录已获公开授权的真实机构案例，以下展示标准登记框架与示范演示入口。"
+      description="同一组字卡，在幼儿园、家里和博物馆可以怎样使用？"
       parent={navigation[1]}
       status="planned"
     >
       {/* 顶部二级切换 */}
-      <nav aria-label="测试案例栏目切换" className="flex flex-wrap items-center gap-2">
-        <Link href="/evaluation/" className="chip hover:border-accent">
-          领域测试与验证
-        </Link>
-        <Link href="/cases/" aria-current="page" className="chip chip-active">
-          应用案例（学校 / 家庭 / 社会）
-        </Link>
-      </nav>
+      <EvaluationTabs current="cases"/>
 
       {/* 1. 授权与真实性说明 */}
-      <section className="panel border-indigo-ink/20 bg-indigo-tint/50 space-y-2.5">
+      <section className="panel border-accent-hover/20 bg-accent-tint/50 space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <ShieldCheck size={18} className="text-indigo-ink" aria-hidden />
-          <h2 className="text-base font-semibold text-indigo-ink">
-            真实应用案例公开原则（待整理与授权审核）
+          <ShieldCheck size={18} className="text-accent-hover" aria-hidden />
+          <h2 className="text-base font-semibold text-accent-hover">
+            案例公开范围
           </h2>
           <StatusBadge status="planned" label="暂无已公开真实案例" />
         </div>
         <p className="text-sm leading-relaxed text-ink">
-          依据说明书第 6.11 节与第 11 章隐私要求，平台所有真实应用案例均须标明实施单位、时间、匿名对象范围、活动内容与证据来源；未经书面授权绝不公开机构名称或任何可识别的儿童与教师信息，亦不虚构合作案例。
+          以下场景为活动构想。真实案例须经授权与核实，记录实施时间、活动内容和证据来源，保护儿童与教师隐私。
         </p>
       </section>
 
       {/* 2. 三类场景案例登记占位卡片 */}
       <section aria-labelledby="case-slots-heading" className="space-y-4">
         <div className="space-y-1">
-          <h2 id="case-slots-heading" className="text-xl font-bold text-indigo-ink">
-            三类教育场景案例登记框架
+          <h2 id="case-slots-heading" className="text-xl font-bold text-accent-hover">
+            三种学习情境
           </h2>
           <p className="text-sm text-secondary">
-            以下为未来实验室导入已授权真实实践案例时的统一结构字段；当前所有未采集字段保持「暂无数据」。
+            教学材料和实践记录经授权后会在这里补充。
           </p>
         </div>
 
@@ -83,7 +76,7 @@ export default function CasesPage() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Icon size={18} className="text-accent" aria-hidden />
-                      <h3 className="text-lg font-semibold text-indigo-ink">{slot.scenario}</h3>
+                      <h3 className="text-lg font-semibold text-accent-hover">{slot.scenario}</h3>
                     </div>
                     <StatusBadge status="planned" label="规划中" />
                   </div>
@@ -116,21 +109,21 @@ export default function CasesPage() {
       <section className="panel border-accent/35 bg-accent-tint/25 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-semibold text-indigo-ink">
-              立即体验一期示范概念端到端演示闭环
+            <h2 className="text-lg font-semibold text-accent-hover">
+              以「马」为例，试做一次活动
             </h2>
             <StatusBadge status="demo" />
           </div>
           <p className="text-sm text-secondary">
-            在真实应用案例完成授权整理前，您可通过「示范概念 A（占位示例）」完整体验四图对照、三类指标、活动设计与匿名任务演示流程。
+            从四图对照开始，尝试选择教学情境、设计活动、完成匿名任务并查看示例报告。
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <Link href={resourceHref("DEMO_A")} className="btn-secondary text-sm">
             查看示范概念 A 详情
           </Link>
-          <Link href="/application/" className="btn-primary text-sm">
-            进入智能应用体验
+          <Link href="/application/resource-analysis/?concept=DEMO_A" className="btn-primary text-sm">
+            体验「马」的四步活动
             <ArrowRight size={15} aria-hidden />
           </Link>
         </div>
