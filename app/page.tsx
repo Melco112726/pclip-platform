@@ -84,12 +84,20 @@ export default function HomePage() {
   return (
     <div className="home-page">
       <header className="home-hero">
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <filter id="board-detail" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.25" edgeMode="duplicate" result="soft" />
+              <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.6" k3="-0.6" />
+            </filter>
+          </defs>
+        </svg>
         <img
           className="hero-scene"
-          src={assetPath("/assets/classroom/whiteboard.jpg")}
+          src={assetPath("/assets/classroom/whiteboard.jpg") + "?w=1456"}
           alt="两个孩子背对镜头，正在白板前对照图卡观察和描画字形"
           fetchPriority="high"
-          width={1314}
+          width={1456}
           height={840}
         />
         <div className="site-wide">

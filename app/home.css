@@ -19,7 +19,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 40%;
+  /* Light unsharp mask for the wider crop. The photo file keeps its original detail. */
+  filter: url("#board-detail");
 }
 .home-featured {
   --tag-width: clamp(44px, 3.7vw, 58px);
@@ -487,7 +489,8 @@ body:has(.home-page) .site-footer > .wave {
   .hero-scene {
     position: relative;
     height: clamp(208px, 64vw, 420px);
-    object-position: center;
+    object-position: left center;
+    filter: none;
   }
   .home-hero {
     background: transparent;
