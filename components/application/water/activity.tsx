@@ -3,15 +3,16 @@ import { useState } from "react";
 import { StoryPlayer } from "./story-player";
 import { Stream } from "@/components/layout/motifs";
 import { StatusBadge } from "@/components/status/status";
-import { ImageViewer } from "@/components/resource/image-viewer";
-import { gameCards, waterStory } from "@/lib/data/water";
+import { ImageViewer, type Slide } from "@/components/resource/image-viewer";
+import type { CharacterLesson } from "@/lib/data/character-lessons";
 
-export function WaterActivity({ active }: { active: boolean }) {
+export function CharacterActivity({ active, lesson }: { active: boolean; lesson: CharacterLesson }) {
+  const { study, schedule, book, video, story, game } = lesson;
   const [slide, setSlide] = useState<number | null>(null);
   return (
     <div className="water-activity">
       <div className="folio-row water-heading">
-        <h2>「水」的活动设计与游戏安排</h2>
+        <h2>「{study.concept}」的活动设计与游戏安排</h2>
         <StatusBadge status="simulated" />
       </div>
       <section className="water-schedule">
@@ -20,10 +21,10 @@ export function WaterActivity({ active }: { active: boolean }) {
           教学安排
         </h3>
         <p>
-          <b>中班</b>10 月第 3、4 周
+          <b>中班</b>{schedule.grade2}
         </p>
         <p>
-          <b>大班</b>10 月第 2、3 周，11 月第 1 周
+          <b>大班</b>{schedule.grade3}
         </p>
         <a
           className="go"
@@ -36,27 +37,35 @@ export function WaterActivity({ active }: { active: boolean }) {
           <ArrowUpRight aria-hidden />
         </a>
       </section>
-      <StoryPlayer active={active} />
+      <StoryPlayer active={active} fullBook={book} videoClip={video} />
       <section className="story-text">
-        <h3>水的造字故事</h3>
-        <p>{waterStory}</p>
+        <h3>{book.label}</h3>
+        <div>
+          {story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
       </section>
       <Stream />
       <section className="water-game" id="game" tabIndex={-1}>
         <div className="game-copy">
           <p className="page-flag">自主游戏任务</p>
-          <h3>给小河找字卡</h3>
-          <p>找出小河照片，把最像流水的字卡放在它旁边，再把今天的“水”字也摆过来吧！</p>
+          <h3>{game.title}</h3>
+          <p>{game.prompt}</p>
         </div>
         <div className="game-pictures" role="group" aria-label="自主游戏字卡">
-          {gameCards.map((card, i) => (
+          {game.cards.map((card: Slide, i) => (
             <button
               key={card.label}
               onClick={() => setSlide(i)}
               aria-label={"放大查看" + card.label}
               aria-haspopup="dialog"
             >
-              <img alt={card.alt} src={card.src} width={300} height={300} />
+              <img
+                alt={card.alt}
+                src={card.src}
+                data-rotate-left={card.rotateLeft}
+                width={300}
+                height={300}
+              />
               <span>
                 {card.label}
                 <ZoomIn aria-hidden size={16} />
@@ -65,7 +74,7 @@ export function WaterActivity({ active }: { active: boolean }) {
           ))}
         </div>
         {active && slide !== null && (
-          <ImageViewer images={gameCards} initial={slide} onClose={() => setSlide(null)} />
+          <ImageViewer images={game.cards} initial={slide} onClose={() => setSlide(null)} />
         )}
       </section>
     </div>

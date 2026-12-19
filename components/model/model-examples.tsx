@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { book, materialPhoto, materials, materialImage } from "@/lib/data/water";
+import { book, materials, materialImage } from "@/lib/data/water";
+import { materialPhoto } from "@/lib/data/character-study";
 import { dataStatusLabels } from "@/lib/data/vocabulary";
 
 const steps = [

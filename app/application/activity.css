@@ -37,6 +37,15 @@
   align-items: stretch;
   border-bottom: 4px solid var(--color-accent);
 }
+.reader-controls .reader-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(16px, 1.48vw, 22px);
+}
+.reader-heading svg {
+  width: 1.2em;
+}
 .reader-controls button {
   color: var(--color-accent);
   font-size: clamp(17px, 1.48vw, 22px);
@@ -126,6 +135,9 @@
   font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.85;
 }
+.story-text p + p {
+  margin-top: 0.55em;
+}
 .water-activity > .wave {
   margin: clamp(16px, 1.6vw, 24px) 0;
 }
@@ -156,6 +168,13 @@
   aspect-ratio: 1;
   object-fit: contain;
   margin-bottom: 0.62em;
+}
+.water-game img[data-rotate-left="true"] {
+  rotate: -90deg;
+}
+/* Keep the rotated square inside the viewer on short screens. */
+.water-game .viewer-pane:not(.zoomed) img[data-rotate-left="true"] {
+  width: min(100%, calc(94dvh - 150px));
 }
 .game-pictures span {
   justify-content: center;

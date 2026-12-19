@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { materials } from "@/lib/data/water";
 import {
-  materials,
   materialPhoto,
   objectiveIndex,
   indexText,
-  type WaterMaterial,
-} from "@/lib/data/water";
+  type StudyMaterial,
+} from "@/lib/data/character-study";
 import { StatusBadge } from "@/components/status/status";
 
 const topics = [
@@ -30,7 +30,7 @@ const topics = [
   },
 ];
 
-function measure(item: WaterMaterial, topic: number) {
+function measure(item: StudyMaterial, topic: number) {
   if (topic === 0) {
     const value = item.rating.all;
     return value == null ? null : { label: indexText(value), percent: (value - 1) * 25 };

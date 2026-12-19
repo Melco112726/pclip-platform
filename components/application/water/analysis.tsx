@@ -1,26 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { LayoutGrid, Search } from "lucide-react";
-import { groups, indexText, materials, materialPhoto, type ResearchGroup } from "@/lib/data/water";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { LayoutGrid, Search, X } from "lucide-react";
+import { groups, indexText, materialPhoto, type ResearchGroup } from "@/lib/data/character-study";
+import { findLesson, type CharacterLesson } from "@/lib/data/character-lessons";
 import { axisCounts, type AxisCount, type CountScale } from "@/lib/data/water-axes";
 import { StatusBadge } from "@/components/status/status";
 import { LearnerProfile } from "./learner-profile";
 import { MaterialRadar, RadarComparison } from "./material-radar";
 import { ReadingGuide } from "./reading-guide";
 
-export function WaterAnalysis() {
+export function CharacterAnalysis({ lesson }: { lesson: CharacterLesson }) {
+  const router = useRouter();
+  const { materials, concept } = lesson.study;
   const [group, setGroup] = useState<ResearchGroup>("all");
   const [count, setCount] = useState<AxisCount>(8);
   const [scale, setScale] = useState<CountScale>("log");
   const [selected, setSelected] = useState("oracle");
   const [compare, setCompare] = useState(false);
-  const [query, setQuery] = useState("水");
+  const searchInput = useRef<HTMLInputElement>(null);
   const [available, setAvailable] = useState(true);
   const searchPanel = useRef<HTMLDetailsElement>(null);
   const pictureList = useRef<HTMLDivElement>(null);
   const item = materials.find((m) => m.code === selected)!;
-  const options = { group, count, scale };
+  const options = { lesson, group, count, scale };
   function showSingle(code: string) {
     setSelected(code);
     setCompare(false);
@@ -28,25 +32,48 @@ export function WaterAnalysis() {
       pictureList.current?.querySelector<HTMLButtonElement>("[aria-pressed=true]")?.focus(),
     );
   }
-  function restore() {
-    setAvailable(true);
-    setQuery("水");
+  const closeSearch = useCallback((restoreFocus = true) => {
     const panel = searchPanel.current!;
     panel.open = false;
-    panel.querySelector("summary")?.focus();
+    searchInput.current!.value = "";
+    if (restoreFocus) panel.querySelector("summary")?.focus();
+  }, []);
+  useEffect(() => {
+    function closeOutside(event: MouseEvent) {
+      const panel = searchPanel.current;
+      if (panel?.open && !event.composedPath().includes(panel)) closeSearch(false);
+    }
+    document.addEventListener("click", closeOutside, true);
+    return () => document.removeEventListener("click", closeOutside, true);
+  }, [closeSearch]);
+  function restore() {
+    setAvailable(true);
+    closeSearch();
   }
   return (
     <div className="water-analysis">
       <div className="folio-row water-caption">
         <div className="water-heading">
           <h2>
-            {!available ? "查询字符" : compare ? "「水」的材料特征对比" : "「水」的主观象似性指数"}
+            {available ? `「${concept}」的${compare ? "材料特征对比" : "主观象似性指数"}` : "查询字符"}
           </h2>
           {available && <StatusBadge status="real" />}
         </div>
         <div className="analysis-tools">
-          <details className="query-panel" ref={searchPanel}>
-            <summary>
+          <details
+            className="query-panel"
+            ref={searchPanel}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && !e.nativeEvent.isComposing) closeSearch();
+            }}
+          >
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                searchPanel.current!.open = true;
+                searchInput.current!.focus();
+              }}
+            >
               <Search size={16} aria-hidden />
               查字
             </summary>
@@ -55,19 +82,32 @@ export function WaterAnalysis() {
               autoComplete="off"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (query.trim() === "水") restore();
-                else setAvailable(false);
+                const match = findLesson(searchInput.current!.value);
+                if (!match) {
+                  closeSearch();
+                  setAvailable(false);
+                } else if (match === lesson) {
+                  restore();
+                  setSelected("oracle");
+                  setCompare(false);
+                } else {
+                  restore();
+                  router.push(match.href);
+                }
               }}
             >
               <input
                 aria-label="查询字符"
                 maxLength={8}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="输入汉字"
+                ref={searchInput}
+                placeholder="输入要查的字"
+                enterKeyHint="search"
                 required
               />
-              <button className="btn-secondary">查询</button>
+              <button className="btn-secondary" type="submit">查询</button>
+              <button type="button" aria-label="收起查字" onClick={() => closeSearch()}>
+                <X size={18} aria-hidden />
+              </button>
             </form>
           </details>
           {available && (
@@ -86,9 +126,9 @@ export function WaterAnalysis() {
       </div>
       {!available && (
         <div className="water-empty">
-          <p role="status">暂无数据。当前体验收录「水」。</p>
+          <p role="status">暂无数据。当前体验收录「水」和「鱼」。</p>
           <button className="btn-secondary" onClick={restore}>
-            返回「水」
+            返回「{concept}」
           </button>
         </div>
       )}
@@ -138,7 +178,7 @@ export function WaterAnalysis() {
         <div className="analysis-split" hidden={compare}>
           <div>
             <div className="folio-row">
-              <h3>{item.label}「水」</h3>
+              <h3>{item.label}「{concept}」</h3>
               <span className="paper-note">点击上方材料切换</span>
             </div>
             <div aria-live="polite">
@@ -146,12 +186,12 @@ export function WaterAnalysis() {
             </div>
             {selected === "object" && (
               <figure className="original-photo">
-                <img src={materialPhoto(item, true).src} alt="原施测图中的水花" />
+                <img src={item.originalPhoto.src} alt={item.originalPhoto.alt} />
                 <figcaption>图像指标对应这张原施测图。</figcaption>
               </figure>
             )}
           </div>
-          <LearnerProfile />
+          <LearnerProfile concept={concept} />
         </div>
         <div id="comparison-board" hidden={!compare}>
           {compare && <RadarComparison options={options} selected={selected} choose={showSingle} />}

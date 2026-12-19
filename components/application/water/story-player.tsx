@@ -2,13 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, CirclePlay, Maximize, Play, RotateCcw } from "lucide-react";
-import { book, materialImage } from "@/lib/data/water";
-import { ImageViewer } from "@/components/resource/image-viewer";
+import { book, waterBook, waterVideo } from "@/lib/data/water";
+import { ImageViewer, type Slide } from "@/components/resource/image-viewer";
 
-const fullBook = { ...book, src: materialImage("storybook-hd.webp") };
-const clip = materialImage("water-story-clip.mp4");
+type StoryProps =
+  | { cover: true; active?: boolean }
+  | { cover?: false; active: boolean; fullBook: Slide; videoClip: typeof waterVideo | null };
 
-export function StoryPlayer({ cover = false, active = true }: { cover?: boolean; active?: boolean }) {
+export function StoryPlayer(props: StoryProps) {
+  const { cover, active = true } = props;
+  const fullBook = props.cover ? waterBook : props.fullBook;
+  const clip = props.cover ? waterVideo : props.videoClip;
   const video = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -17,7 +21,8 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    const player = video.current!;
+    const player = video.current;
+    if (!player) return;
     const pause = () => player.pause();
     const hide = () => {
       if (document.hidden) pause();
@@ -29,7 +34,7 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
       window.removeEventListener("pagehide", pause);
       document.removeEventListener("visibilitychange", hide);
     };
-  }, []);
+  }, [clip]);
   useEffect(() => {
     if (!active) {
       video.current?.pause();
@@ -37,7 +42,8 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
     }
   }, [active]);
   function play() {
-    const player = video.current!;
+    const player = video.current;
+    if (!player) return;
     setVisible(true);
     if (player.ended) player.currentTime = 0;
     // Keep play() inside the user gesture so mobile Safari can play with sound.
@@ -54,14 +60,20 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
     <div className={cover ? "story-cover" : "story-reader"}>
       {!cover && (
         <div className="reader-controls">
-          <button aria-pressed={!visible} onClick={read}>
-            <BookOpen aria-hidden />
-            绘本共读
-          </button>
-          <button aria-pressed={visible} onClick={() => (playing ? video.current?.pause() : play())}>
-            {ended ? <RotateCcw aria-hidden /> : <CirclePlay aria-hidden />}
-            {label}视频 <small>00:23</small>
-          </button>
+          {clip ? (
+            <>
+              <button aria-pressed={!visible} onClick={read}>
+                <BookOpen aria-hidden />
+                绘本共读
+              </button>
+              <button aria-pressed={visible} onClick={() => (playing ? video.current?.pause() : play())}>
+                {ended ? <RotateCcw aria-hidden /> : <CirclePlay aria-hidden />}
+                {label}视频 <small>{clip.duration}</small>
+              </button>
+            </>
+          ) : (
+            <h3 className="reader-heading"><BookOpen aria-hidden />绘本共读</h3>
+          )}
           <button
             className="reader-zoom"
             aria-haspopup="dialog"
@@ -81,7 +93,7 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
             <img src={book.src} alt={book.alt} loading="lazy" />
             <span>
               <Play size={22} aria-hidden fill="currentColor" />
-              {label}故事　00:23
+              {label}故事　{waterVideo.duration}
             </span>
           </button>
         ) : (
@@ -92,34 +104,36 @@ export function StoryPlayer({ cover = false, active = true }: { cover?: boolean;
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
           >
-            <img src={fullBook.src} alt={book.alt} width={1920} height={1080} />
+            <img src={fullBook.src} alt={fullBook.alt} width={1920} height={1080} />
           </button>
         )}
-        <video
-          hidden={!visible || failed}
-          ref={video}
-          controls
-          playsInline
-          preload="none"
-          poster={materialImage("story-poster.webp")}
-          aria-label="水的造字故事，原声视频"
-          src={clip}
-          onPlay={() => {
-            setHasStarted(true);
-            setPlaying(true);
-            setEnded(false);
-          }}
-          onPause={() => setPlaying(false)}
-          onEnded={() => {
-            setPlaying(false);
-            setEnded(true);
-          }}
-          onError={() => setFailed(true)}
-        />
-        {visible && failed && (
+        {clip && (
+          <video
+            hidden={!visible || failed}
+            ref={video}
+            controls
+            playsInline
+            preload="none"
+            poster={clip.poster}
+            aria-label={fullBook.label + "，原声视频"}
+            src={clip.src}
+            onPlay={() => {
+              setHasStarted(true);
+              setPlaying(true);
+              setEnded(false);
+            }}
+            onPause={() => setPlaying(false)}
+            onEnded={() => {
+              setPlaying(false);
+              setEnded(true);
+            }}
+            onError={() => setFailed(true)}
+          />
+        )}
+        {clip && visible && failed && (
           <p role="status">
             此设备暂时无法播放。
-            <a className="text-link" href={clip}>
+            <a className="text-link" href={clip.src}>
               打开原声视频
             </a>
           </p>

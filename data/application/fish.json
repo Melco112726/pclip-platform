@@ -1,0 +1,98 @@
+{
+  "dataStatus": "real",
+  "concept": "鱼",
+  "source": "儿童文化与脑智实验室「鱼」研究材料汇总",
+  "teacherCount": 10,
+  "teacherMean": 3.4,
+  "photoSemanticMean": 0.98,
+  "drawingSemanticMean": 0.995,
+  "records": [
+    {
+      "label": "实物图",
+      "code": "object",
+      "displayImage": "yu_photo_ref_01.webp",
+      "displayAlt": "一条银灰色的鱼，头朝左，尾巴分叉",
+      "original": "image/yu/yu6.jpg",
+      "rating": {
+        "grade2": null,
+        "grade3": null,
+        "all": null
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.129578,
+        "perimeter_px": 3306,
+        "perimeter_area_ratio": 0.097327,
+        "connected_components": 5,
+        "holes_count": 82
+      }
+    },
+    {
+      "label": "简笔画",
+      "code": "drawing",
+      "original": "image/yu/yu2.jpg",
+      "rating": {
+        "grade2": 4.586,
+        "grade3": 4.074,
+        "all": 4.339
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.108662,
+        "perimeter_px": 2701,
+        "perimeter_area_ratio": 0.094822,
+        "connected_components": 2,
+        "holes_count": 3
+      }
+    },
+    {
+      "label": "东巴文",
+      "code": "dongba",
+      "original": "image/yu/yu3.jpg",
+      "rating": {
+        "grade2": 3.448,
+        "grade3": 2.926,
+        "all": 3.196
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.128483,
+        "perimeter_px": 2670,
+        "perimeter_area_ratio": 0.079273,
+        "connected_components": 2,
+        "holes_count": 11
+      }
+    },
+    {
+      "label": "甲骨文",
+      "code": "oracle",
+      "original": "image/yu/yu4.jpg",
+      "rating": {
+        "grade2": 2.448,
+        "grade3": 2.37,
+        "all": 2.411
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.156322,
+        "perimeter_px": 3186,
+        "perimeter_area_ratio": 0.077747,
+        "connected_components": 1,
+        "holes_count": 10
+      }
+    },
+    {
+      "label": "简体汉字",
+      "code": "modern",
+      "original": "image/yu/yu5.png",
+      "rating": {
+        "grade2": 2.621,
+        "grade3": 3.185,
+        "all": 2.893
+      },
+      "complexity": {
+        "black_pixel_ratio": 0.110847,
+        "perimeter_px": 2560,
+        "perimeter_area_ratio": 0.0881,
+        "connected_components": 2,
+        "holes_count": 2
+      }
+    }
+  ]
+}

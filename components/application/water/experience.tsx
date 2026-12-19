@@ -2,9 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { WaterAnalysis } from "./analysis";
-import { WaterActivity } from "./activity";
-import { WaterAssessment } from "./assessment";
+import { lessons } from "@/lib/data/character-lessons";
+import { CharacterAnalysis } from "./analysis";
+import { CharacterActivity } from "./activity";
+import { CharacterAssessment } from "./assessment";
 
 const steps = [
   { id: "analysis", label: "字符分析" },
@@ -12,7 +13,8 @@ const steps = [
   { id: "assessment", label: "学习评测" },
 ] as const;
 
-export function WaterExperience() {
+export function CharacterExperience({ character }: { character: keyof typeof lessons }) {
+  const lesson = lessons[character];
   const [route, setRoute] = useState("");
   const active =
     route === "#game"
@@ -58,15 +60,15 @@ export function WaterExperience() {
         ))}
       </nav>
       <h1 className="sr-only" ref={heading} tabIndex={-1}>
-        「水」的应用体验 · {steps[active].label}
+        「{lesson.study.concept}」的应用体验 · {steps[active].label}
       </h1>
       <div className="folio water-sheet">
         <div hidden={active !== 0}>
-          <WaterAnalysis />
+          <CharacterAnalysis lesson={lesson} />
         </div>
-        <div hidden={active !== 1}>{visitedActivity && <WaterActivity active={active === 1} />}</div>
+        <div hidden={active !== 1}>{visitedActivity && <CharacterActivity lesson={lesson} active={active === 1} />}</div>
         <div hidden={active !== 2}>
-          <WaterAssessment />
+          <CharacterAssessment lesson={lesson} />
         </div>
         <div className="water-footer">
           {active > 0 && (

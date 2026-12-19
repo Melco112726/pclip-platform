@@ -7,7 +7,8 @@ import { SafeAssetImage } from "./safe-asset-image";
 import { ReviewBadge, StatusBadge } from "@/components/status/status";
 import type { ResourceSummary } from "@/lib/data";
 import { comparisonSystems, scriptLabels } from "@/lib/data/vocabulary";
-import { materials, materialPhoto } from "@/lib/data/water";
+import { materials } from "@/lib/data/water";
+import { materialPhoto } from "@/lib/data/character-study";
 import { assetPath } from "@/lib/paths";
 import { resourceHref } from "@/lib/routes";
 

@@ -4,7 +4,7 @@ import { dataStatusLabels } from "@/lib/data/vocabulary";
 
 const stops = [1, 2, 3, 4, 5];
 
-export function LearnerProfile() {
+export function LearnerProfile({ concept }: { concept: string }) {
   const [grade, setGrade] = useState("中班");
   const [age, setAge] = useState("4.5");
   const [literacy, setLiteracy] = useState("5");
@@ -118,7 +118,7 @@ export function LearnerProfile() {
       <div role="status">
         {matched && (
           <div className="profile-result">
-            <h4>{sample ? "甲骨文「水」 · 中班幼儿园案例" : "当前提供中班幼儿园案例，供参考。"}</h4>
+            <h4>{sample ? "甲骨文「" + concept + "」 · 中班幼儿园案例" : "当前提供中班幼儿园案例，供参考。"}</h4>
             <p>
               {grade} · {age} 岁 · 识字量 {literacy} 个 · 已有经验 {experience} 档 · {scene}
             </p>

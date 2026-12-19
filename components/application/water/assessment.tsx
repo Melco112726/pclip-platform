@@ -2,17 +2,13 @@
 
 import { useRef, useState } from "react";
 import { dataStatusLabels, MISSING_VALUE } from "@/lib/data/vocabulary";
-import { materialImage } from "@/lib/data/water";
+import type { CharacterLesson } from "@/lib/data/character-lessons";
 import { Joy, Ponder } from "./buddies";
 
 const example = [
   { stage: "前测", completed: 1, aligned: 0 },
   { stage: "过程", completed: 2, aligned: 2 },
   { stage: "后测 / 迁移", completed: 1, aligned: 1 },
-];
-const pictures = [
-  { code: "fire", alt: "火焰" },
-  { code: "drawing", alt: "落入水中的水滴" },
 ];
 
 function ExampleReport() {
@@ -53,11 +49,12 @@ function ExampleReport() {
   );
 }
 
-export function WaterAssessment() {
+export function CharacterAssessment({ lesson }: { lesson: CharacterLesson }) {
+  const { pictures, targetAlt, success } = lesson.task;
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const buttons = useRef<HTMLDivElement>(null);
-  const correct = choice !== null && pictures[choice].code === "drawing";
+  const correct = choice !== null && pictures[choice].correct;
   function verify() {
     if (choice === null) return;
     if (checked) {
@@ -73,15 +70,15 @@ export function WaterAssessment() {
       <h2 id="question">哪张图和这个字是一对？</h2>
       <img
         className="target"
-        alt="一个甲骨文字形，中间是弯线，两侧有短线"
-        src={materialImage("oracle.webp")}
+        alt={targetAlt}
+        src={lesson.study.image("oracle.webp")}
         width={155}
         height={155}
       />
       <div className="options" role="group" ref={buttons} aria-labelledby="question">
-        {pictures.map(({ code, alt }, i) => (
+        {pictures.map(({ src, alt }, i) => (
           <button
-            key={code}
+            key={src}
             aria-pressed={choice === i}
             className={checked && choice === i ? (correct ? "correct" : "retry") : undefined}
             onClick={() => {
@@ -91,7 +88,7 @@ export function WaterAssessment() {
               }
             }}
           >
-            <img src={materialImage(code + ".webp")} alt={alt} width={156} height={156} />
+            <img src={src} alt={alt} width={156} height={156} />
             <span className="spot" aria-hidden />
             {checked &&
               choice === i &&
@@ -118,7 +115,7 @@ export function WaterAssessment() {
       <div className="reaction" role="status" aria-live="polite" aria-atomic="true">
         {checked ? (
           <p id="ans" className={correct ? "good" : undefined}>
-            {correct ? "找对啦！水滴和这个字是一对。" : "再看看，换一张图试试吧！"}
+            {correct ? success : "再看看，换一张图试试吧！"}
           </p>
         ) : (
           <p id="hint">{choice === null ? "选一张图，再点“验证”" : "选好啦，点“验证”看一看"}</p>

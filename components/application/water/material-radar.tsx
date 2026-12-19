@@ -1,10 +1,10 @@
 import {
   groups,
   materialPhoto,
-  materials,
   type ResearchGroup,
-  type WaterMaterial,
-} from "@/lib/data/water";
+  type StudyMaterial,
+} from "@/lib/data/character-study";
+import type { CharacterLesson } from "@/lib/data/character-lessons";
 import {
   visibleAxes,
   describe,
@@ -13,7 +13,7 @@ import {
   type CountScale,
 } from "@/lib/data/water-axes";
 
-type Options = { group: ResearchGroup; count: AxisCount; scale: CountScale };
+type Options = { lesson: CharacterLesson; group: ResearchGroup; count: AxisCount; scale: CountScale };
 const labelPositions = {
   5: [
     [211, 16],
@@ -53,12 +53,13 @@ const labelPositions = {
 
 export function MaterialRadar({
   item,
+  lesson,
   group,
   count,
   scale,
   mini = false,
-}: Options & { item: WaterMaterial; mini?: boolean }) {
-  const axes = visibleAxes(count);
+}: Options & { item: StudyMaterial; mini?: boolean }) {
+  const axes = visibleAxes(lesson.axes, count);
   const [cx, cy, r] = mini ? [64, 64, 45] : [211, 160, 109];
   function position(i: number, length: number) {
     const theta = (2 * Math.PI * i) / count;
@@ -154,7 +155,8 @@ export function RadarComparison({
   selected: string;
   choose: (code: string) => void;
 }) {
-  const { group, count } = options;
+  const { group, count, lesson } = options;
+  const { materials, concept } = lesson.study;
   const chosen = (code: string) => (code === selected ? "chosen" : undefined);
   return (
     <>
@@ -171,7 +173,7 @@ export function RadarComparison({
         aria-label="五种材料的指标对照，可横向滚动"
       >
         <table className="radar-comparison">
-          <caption className="sr-only">「水」五图对比，图上编号对应每一行的指标</caption>
+          <caption className="sr-only">「{concept}」五图对比，图上编号对应每一行的指标</caption>
           <thead>
             <tr>
               <th scope="col">
@@ -192,7 +194,7 @@ export function RadarComparison({
             </tr>
           </thead>
           <tbody>
-            {visibleAxes(count).map((axis, i) => (
+            {visibleAxes(lesson.axes, count).map((axis, i) => (
               <tr key={axis.id}>
                 <th scope="row">
                   <span>{i + 1}</span>

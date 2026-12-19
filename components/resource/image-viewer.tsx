@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
-export type Slide = { src: string; alt: string; label: string };
+export type Slide = { src: string; alt: string; label: string; rotateLeft?: boolean };
 
 export function ImageViewer({
   images,
@@ -76,7 +76,7 @@ export function ImageViewer({
         aria-label="图片浏览"
         tabIndex={zoom ? 0 : -1}
       >
-        <img src={image.src} alt={image.alt} onLoad={align} />
+        <img src={image.src} alt={image.alt} data-rotate-left={image.rotateLeft} onLoad={align} />
       </div>
       {images.length > 1 && (
         <div className="folio-row viewer-controls">
