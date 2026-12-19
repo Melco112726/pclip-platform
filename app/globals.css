@@ -205,4 +205,16 @@
       gap: 11px;
     }
   }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .site-brand .site-mark,
+    .credits a svg {
+      transition: transform 260ms cubic-bezier(.2, .75, .25, 1);
+    }
+    .site-brand:hover .site-mark {
+      transform: translateY(-1.5px) scale(1.05);
+    }
+    .credits a:hover svg {
+      transform: translateY(-3px);
+    }
+  }
 }

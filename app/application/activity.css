@@ -86,6 +86,7 @@
 .story-reader .story-stage {
   aspect-ratio: 16/9;
   position: relative;
+  overflow: hidden;
   background: #f2e9df;
 }
 .reader-art,
@@ -383,5 +384,71 @@
   .example-report table td {
     padding: 0.6em 0.3em;
     font-size: 12px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reader-controls button {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .reader-controls button svg {
+    transition: transform 260ms cubic-bezier(.2, .8, .25, 1.2);
+  }
+  .reader-controls button:hover svg {
+    transform: scale(1.13);
+  }
+  .reader-controls .reader-zoom:hover svg {
+    transform: scale(1.15);
+  }
+  .reader-art img {
+    transition: transform 580ms cubic-bezier(.2, .7, .2, 1);
+  }
+  .reader-art:hover img {
+    transform: scale(1.032);
+  }
+
+  .story-text {
+    transition: background-color 240ms ease, box-shadow 240ms ease;
+  }
+  .story-text h3::before {
+    transform-origin: top center;
+    transition: transform 280ms cubic-bezier(.2, .8, .25, 1.2);
+  }
+  .story-text:hover {
+    background: #f7f0e6;
+    box-shadow: inset 3px 0 #810f3038;
+  }
+  .story-text:hover h3::before {
+    transform: scaleY(1.16);
+  }
+
+  .game-pictures button {
+    position: relative;
+    transition: color 220ms ease;
+  }
+  .game-pictures img {
+    transition:
+      translate 300ms cubic-bezier(.2, .8, .25, 1.2),
+      scale 300ms cubic-bezier(.2, .8, .25, 1.2),
+      filter 260ms ease,
+      outline-color 200ms ease;
+  }
+  .game-pictures span svg {
+    transition: transform 280ms cubic-bezier(.2, .8, .25, 1.2);
+  }
+  .game-pictures button:hover img {
+    translate: 0 -6px;
+    scale: 1.045;
+    filter: drop-shadow(0 10px 16px #3a172026);
+  }
+  .game-pictures button:hover span svg {
+    transform: scale(1.2) rotate(-8deg);
+  }
+
+  .example-report summary .text-link {
+    transition: color 200ms ease, text-underline-offset 200ms ease;
+  }
+  .example-report summary:hover .text-link {
+    text-underline-offset: 0.55em;
   }
 }

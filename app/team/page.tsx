@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, BookOpen, Search, MessagesSquare } from "lucide-react";
 import { Field, Stream } from "@/components/layout/motifs";
+import { HeroPhoto } from "@/components/home/hero-photo";
 import { labName } from "@/lib/routes";
 import { assetPath } from "@/lib/paths";
 export const metadata = { title: "团队" };
@@ -48,13 +49,15 @@ export default function TeamPage() {
           </a>
         </div>
         <figure>
-          <img
-            src={assetPath("/assets/illustrations/worktable.webp")}
-            alt="研究工作台示意插画，桌上摊开了田野与溪流绘本，旁边是图卡和彩笔"
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-          />
+          <HeroPhoto className="team-photo">
+            <img
+              src={assetPath("/assets/illustrations/worktable.webp")}
+              alt="研究工作台示意插画，桌上摊开了田野与溪流绘本，旁边是图卡和彩笔"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+            />
+          </HeroPhoto>
         </figure>
       </header>
       <section className="team-roles" aria-labelledby="team-roles">

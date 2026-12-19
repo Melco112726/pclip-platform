@@ -508,3 +508,41 @@
   --tone: #bc6375;
   --at: 165ms;
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .water-page .task .target {
+    transition: transform 320ms cubic-bezier(.2, .78, .25, 1.15);
+  }
+  .water-page .task .target:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+  .water-page .task .options button {
+    transition:
+      transform 240ms cubic-bezier(.2, .78, .25, 1.15),
+      border-color 220ms ease,
+      box-shadow 240ms ease,
+      background-color 220ms ease;
+  }
+  .water-page .task .options button img,
+  .water-page .options .spot {
+    transition: transform 280ms cubic-bezier(.2, .78, .25, 1.15), border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .water-page .task .options button:not(.correct):not(.retry):hover {
+    transform: translateY(-4px);
+    border-color: #c3929d;
+    box-shadow: 0 10px 20px #3d142018;
+  }
+  .water-page .task .options button:not(.correct):not(.retry):hover::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 6px;
+  }
+  .water-page .task .options button:not(.correct):not(.retry):hover img {
+    transform: scale(1.055);
+  }
+  .water-page .task .options button:not([aria-pressed="true"]):not(.correct):not(.retry):hover .spot {
+    border-color: var(--color-accent);
+    transform: scale(1.14);
+  }
+}

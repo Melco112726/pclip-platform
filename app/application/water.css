@@ -761,3 +761,111 @@
     font-size: 13px;
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .query-panel summary {
+    padding-inline: 8px;
+    margin-inline: -8px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .query-panel summary svg {
+    transition: transform 280ms cubic-bezier(.2, .8, .25, 1.25);
+  }
+  .query-panel summary:hover {
+    background: #faeff1;
+  }
+  .query-panel summary:hover svg {
+    transform: scale(1.16) rotate(-10deg);
+  }
+
+  .water-materials button {
+    transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease;
+  }
+  .water-materials button img {
+    transition: transform 320ms cubic-bezier(.2, .78, .25, 1.15);
+  }
+  .water-materials button:hover img {
+    transform: translateY(-5px) scale(1.08);
+  }
+
+  .dimension-controls button {
+    transition: background-color 190ms ease, color 190ms ease, border-color 190ms ease;
+  }
+  .compare-button:hover .lucide-layout-grid {
+    transform: scale(1.13) rotate(-4deg);
+  }
+
+  .original-photo img,
+  .original-measures figure img {
+    transition: transform 280ms ease;
+  }
+  .original-photo:hover img,
+  .original-measures figure:hover img {
+    transform: scale(1.09);
+  }
+
+  .slider-track input::-webkit-slider-thumb {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .slider-track input::-moz-range-thumb {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .slider-track:hover input::-webkit-slider-thumb {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 7px #810f3020;
+  }
+  .slider-track:hover input::-moz-range-thumb {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 7px #810f3020;
+  }
+  .slider-steps button {
+    transition: transform 180ms ease, color 180ms ease;
+  }
+  .slider-steps button:hover {
+    transform: translateY(-2px) scale(1.12);
+  }
+
+  .reading-guide summary::after {
+    display: inline-grid;
+    place-items: center;
+    width: 1.45em;
+    height: 1.45em;
+    border-radius: 50%;
+    transition: transform 260ms ease, background-color 220ms ease, color 220ms ease;
+  }
+  .reading-guide details:not([open]) summary:hover::after {
+    background: var(--color-accent);
+    color: white;
+    transform: rotate(90deg) scale(1.1);
+  }
+  .reading-guide details[open] summary:hover::after {
+    background: var(--color-accent-tint);
+    transform: scale(1.1);
+  }
+
+  .radar-comparison thead button {
+    transition: background-color 220ms ease;
+  }
+  .radar-comparison thead button img,
+  .radar-comparison thead button .water-mini {
+    transition: transform 280ms cubic-bezier(.2, .78, .25, 1.15);
+  }
+  .radar-comparison thead button:hover img {
+    transform: translateY(-4px) scale(1.09);
+  }
+  .radar-comparison thead button:hover .water-mini {
+    transform: scale(1.045);
+  }
+  .radar-comparison tbody tr :is(th, td) {
+    transition: background-color 180ms ease;
+  }
+  .radar-comparison tbody tr:hover td {
+    background: #fbf4f5;
+  }
+  .radar-comparison tbody tr:hover td.chosen {
+    background: #f8e8ec;
+  }
+  .radar-comparison tbody tr:hover th:first-child {
+    background: #f2eae8;
+  }
+}

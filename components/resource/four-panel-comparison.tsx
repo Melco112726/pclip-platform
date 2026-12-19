@@ -98,7 +98,7 @@ export function FourPanelComparison({
             <section
               key={panel.system}
               aria-label={`${conceptName} ${panel.label}`}
-              className="flex flex-col justify-between gap-3 rounded-lg border border-rule bg-white p-4"
+              className="comparison-card flex flex-col justify-between gap-3 rounded-lg border border-rule bg-white p-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -151,7 +151,7 @@ export function FourPanelComparison({
                             type="button"
                             onClick={() => setActiveImageId(image.imageId)}
                             aria-label={`放大查看来源与版本，${panel.label}`}
-                            className="group block w-full cursor-pointer text-left"
+                            className="comparison-trigger group block w-full cursor-pointer text-left"
                           >
                             <SafeAssetImage
                               image={image}

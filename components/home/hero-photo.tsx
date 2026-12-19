@@ -5,7 +5,13 @@ import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 type Ripple = { x: number; y: number; time: number };
 const motionQuery = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-export function HeroPhoto({ children }: { children: ReactNode }) {
+export function HeroPhoto({
+  children,
+  className = "hero-photo",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const last = useRef<Ripple | null>(null);
   const [ripples, setRipples] = useState<Ripple[]>([]);
 
@@ -27,7 +33,7 @@ export function HeroPhoto({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="hero-photo" onPointerMove={ripple} onPointerLeave={() => { last.current = null; }}>
+    <div className={className} onPointerMove={ripple} onPointerLeave={() => { last.current = null; }}>
       {children}
       {ripples.map(({ x, y, time }) => (
         <span

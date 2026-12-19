@@ -812,32 +812,6 @@ body:has(.home-page) .site-footer > .wave {
   .hero-photo:hover .hero-scene {
     transform: scale(1.025);
   }
-  .photo-ripple {
-    position: absolute;
-    pointer-events: none;
-    width: 156px;
-    height: 65px;
-    translate: -50% -50%;
-    border-radius: 50%;
-    border: 2px solid #fffaf0;
-    box-shadow: 0 2px 3px #50121f50, inset 0 0 10px #fff9e47a;
-    opacity: 0;
-    animation: photo-ripple 820ms ease-out;
-  }
-  .photo-ripple::after {
-    content: "";
-    position: absolute;
-    inset: 16% 13%;
-    border-radius: 50%;
-    border: 2px solid #fffaf0;
-    border-inline-color: transparent;
-    transform: rotate(-5deg);
-  }
-  @keyframes photo-ripple {
-    from { transform: scale(.12); opacity: 0; }
-    18% { opacity: .95; }
-    to { transform: scale(1.15); opacity: 0; }
-  }
 
   .home-featured article {
     transition: box-shadow 230ms ease;
