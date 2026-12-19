@@ -126,7 +126,7 @@ NEXT_PUBLIC_BASE_PATH=/pclip-platform npm run build
 ### 5.1 已实现功能
 - 第六版首页与测试集、模型、应用体验、团队共用酒红页头、黑体和折角页签。首页课堂实拍的公开取景存于 `public/assets/classroom/`，团队页工作台插画存于 `public/assets/illustrations/`。二者只用于展示。更新照片时，在项目外裁去可识别信息并去除元数据，保留原片在项目外。
 - 「水」「鱼」的汇总、参照图和施测材料与示范概念分开。默认全体、八轴、甲骨文单图，可切换研究分组、五至八轴和五图对比。取用位置见[材料索引](docs/材料包/应用体验/取用索引.md)。
-- 「水」的共读绘本、原声片段与三张实拍字卡在 `public/assets/water/`。「鱼」的绘本和字卡在 `public/assets/fish/`。待收到视频后，将片段和封面放入该目录，在 `lib/data/character-lessons.ts` 填写 `lessons.fish.video` 的 `src`、`poster` 和 `duration`，并相应更新媒体校验。字段为空时，页面只提供绘本共读和放大。
+- 「水」与「鱼」的共读绘本、原声造字短片、封面及三张教学字卡分别位于 `public/assets/water/` 与 `public/assets/fish/`，由 `lib/data/character-lessons.ts` 配置并在构建前校验媒体存在性。若后续新增概念暂缺视频，`video` 置 `null` 时页面只提供绘本共读和放大。
 - 全站静态生成、响应式桌面/平板/手机适配、详情页面包屑与导航。
 - 7 张静态 JSON 数据表的严格 TypeScript 类型约束与构建期红线体检脚本（拦截 `0` 代 `null`、敏感 PII 字段、禁写表述、断链图片与伪造真实出处）。
 - 概念翻页、四图对照、键盘可访问的放大查验及缺图占位。

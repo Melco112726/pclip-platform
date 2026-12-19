@@ -105,7 +105,8 @@ test("查字区分水、鱼和未收录的字符，两个示例有独立的教�
   assert.equal(findLesson(""), undefined);
   assert.equal(findLesson("水鱼"), undefined);
   assert.notEqual(water.href, fish.href);
-  assert.equal(fish.video, null);
+  assert.ok(fish.video);
+  assert.equal(fish.video.duration, "00:31");
   assert.ok(water.video);
   for (const lesson of [fish, water]) {
     assert.equal(lesson.task.pictures.filter((p) => p.correct).length, 1);
@@ -116,7 +117,7 @@ test("查字区分水、鱼和未收录的字符，两个示例有独立的教�
 });
 
 test("鱼的五种施测材料、原值与刻度独立，游戏字卡和绘本可加载", () => {
-  const { study, axes, book: fishBook, game } = lessons.fish;
+  const { study, axes, book: fishBook, video: fishVideo, game } = lessons.fish;
   const [photo, drawing, dongba, oracle, modern] = study.materials;
   assert.deepEqual(study.materials.map((m) => m.original), [
     "image/yu/yu6.jpg", "image/yu/yu2.jpg", "image/yu/yu3.jpg", "image/yu/yu4.jpg", "image/yu/yu5.png",
@@ -135,6 +136,8 @@ test("鱼的五种施测材料、原值与刻度独立，游戏字卡和绘本�
     ...study.materials.flatMap((m) => [materialPhoto(m).src, materialPhoto(m, true).src]),
     ...game.cards.map((card) => card.src),
     fishBook.src,
+    fishVideo.src,
+    fishVideo.poster,
     study.image("glossary.webp"),
   ];
   for (const src of new Set(files)) {

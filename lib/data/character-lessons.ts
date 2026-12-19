@@ -42,7 +42,11 @@ export const lessons = {
       label: "鱼的造字故事",
       alt: "仓颉蹲在水边，看着游动的小鱼在沙地上画鱼。右上角并列展示图画、甲骨文和现代字。",
     },
-    video: null,
+    video: {
+      src: fishImage("fish-story-clip.mp4"),
+      poster: fishImage("story-poster.webp"),
+      duration: "00:31",
+    },
     story: [
       "走到水边，一条鱼正游着。它有尖尖的头、带着格子花纹的鱼鳞身子，下面还有分叉的尾巴。仓颉照着画下这条鱼——“这就是鱼，它可以长这样”。",
       "小朋友们，快看看现在鱼字的魔法。",
