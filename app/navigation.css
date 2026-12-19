@@ -86,33 +86,55 @@
   .site-links > [data-wave] > .nav-link {
     color: var(--color-accent);
   }
-  .nav-link svg {
+  .nav-link > svg {
     width: .7em;
     height: .7em;
     transition: transform .2s;
   }
-  .nav-link[aria-expanded="true"] svg {
+  .nav-link[aria-expanded="true"] > svg {
     transform: rotate(180deg);
   }
-  .menu-wave, .mobile-wave {
+  .menu-wave, .mobile-wave, .word-wave {
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
     pointer-events: none;
   }
-  .menu-wave {
+  .menu-wave, .word-wave {
     display: none;
     position: absolute;
-    left: 0;
     bottom: calc(3px + var(--menu-extra) / 2);
-    width: min(calc(var(--word) + .35em), 4.5em);
+    width: min(calc(var(--word, 100%) + .35em), 4.5em);
     height: .3em;
-    transform: translateX(calc(var(--center) - 50%));
     color: var(--color-accent);
+    max-width: none;
+  }
+  .menu-wave {
+    left: 0;
+    transform: translateX(calc(var(--center) - 50%));
     transition: transform .35s cubic-bezier(.2,.76,.22,1), width .32s ease;
   }
   .menu-wave[style] {
     display: block;
+  }
+  @media (width >= 751px) {
+    .nav-word {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .word-wave {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .nav-link[aria-current] .word-wave,
+    .primary-nav:not(:has(.menu-wave[style])) .nav-link:is(:hover, :focus-visible) .word-wave {
+      display: block;
+    }
+    .primary-nav:has(.menu-wave[style]) .word-wave {
+      opacity: .5;
+    }
   }
   .menu-wave path:first-child {
     animation: ink-ripple .46s ease-in-out;

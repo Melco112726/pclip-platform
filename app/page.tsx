@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Featured } from "@/components/home/featured";
+import { HeroPhoto } from "@/components/home/hero-photo";
 import { Indices } from "@/components/home/indices";
 import { StoryPlayer } from "@/components/application/water/story-player";
 import { Field, River } from "@/components/layout/motifs";
@@ -48,14 +49,9 @@ function Classroom() {
       <div className="classroom-activities">
         {activities.map(({ kind, title, body, href, photo, alt, width, height }) => (
           <article key={kind}>
-            <img
-              className="activity-art"
-              src={assetPath(photo)}
-              alt={alt}
-              width={width}
-              height={height}
-              loading="lazy"
-            />
+            <div className="activity-art">
+              <img src={assetPath(photo)} alt={alt} width={width} height={height} loading="lazy" />
+            </div>
             <div>
               <small>{kind}</small>
               <h3>
@@ -91,14 +87,16 @@ export default function HomePage() {
             </filter>
           </defs>
         </svg>
-        <img
-          className="hero-scene"
-          src={assetPath("/assets/classroom/whiteboard.jpg") + "?w=1456"}
-          alt="两个孩子背对镜头，正在白板前对照图卡观察和描画字形"
-          fetchPriority="high"
-          width={1456}
-          height={840}
-        />
+        <HeroPhoto>
+          <img
+            className="hero-scene"
+            src={assetPath("/assets/classroom/whiteboard.jpg") + "?w=1456"}
+            alt="两个孩子背对镜头，正在白板前对照图卡观察和描画字形"
+            fetchPriority="high"
+            width={1456}
+            height={840}
+          />
+        </HeroPhoto>
         <div className="site-wide">
           <Featured />
         </div>

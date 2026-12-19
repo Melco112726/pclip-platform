@@ -24,6 +24,15 @@ function InkStrokes() {
   );
 }
 
+// The static mark is available before hydration and stays under the current page.
+function WordWave() {
+  return (
+    <svg className="word-wave" aria-hidden viewBox="0 0 88 10" preserveAspectRatio="none">
+      <InkStrokes />
+    </svg>
+  );
+}
+
 // One shared underline slides between text boxes, even when the labels change at tablet widths.
 function MenuWave({ target }: { target?: string }) {
   const wave = useRef<SVGSVGElement>(null);
@@ -169,7 +178,7 @@ function SiteMenu({ path }: { path: string }) {
                       }
                     }}
                   >
-                    <span className="nav-word">{item.label}</span>
+                    <span className="nav-word">{item.label}<WordWave /></span>
                     <ChevronDown aria-hidden />
                   </button>
                   <ul id="application-links" className="application-links" ref={submenu} hidden={!apps}>
@@ -196,6 +205,7 @@ function SiteMenu({ path }: { path: string }) {
                         <span className="nav-short">{item.short}</span>
                       </>
                     ) : item.label}
+                    <WordWave />
                   </span>
                 </Link>
               )}
