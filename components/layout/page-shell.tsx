@@ -10,7 +10,7 @@ type PageShellProps = {
   note?: string;
   parent?: { href: string; label: string };
   status?: DataStatus;
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export function PageShell({ title, description, note, parent, status, children }: PageShellProps) {
@@ -45,7 +45,7 @@ export function PageShell({ title, description, note, parent, status, children }
         {description && <p className="paper-lead">{description}</p>}
         {note && <p className="paper-note">{note}</p>}
       </header>
-      <div className="subpage-content">{children}</div>
+      {children && <div className="subpage-content">{children}</div>}
     </div>
   );
 }

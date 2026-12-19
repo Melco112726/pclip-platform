@@ -6,7 +6,6 @@ import { StoryPlayer } from "@/components/application/water/story-player";
 import { Field, River } from "@/components/layout/motifs";
 import { assetPath } from "@/lib/paths";
 import { gameCards, materialImage } from "@/lib/data/water";
-import { dataStatusLabels } from "@/lib/data/vocabulary";
 import "./home.css";
 
 const activities = [
@@ -133,7 +132,6 @@ export default function HomePage() {
         <div className="home-practice">
           <div className="folio-row">
             <h3>怎样和孩子一起探索「水」？</h3>
-            <span>{dataStatusLabels.simulated}</span>
           </div>
           <div className="home-actions">
             <Link href="/application/#activity">听造字故事</Link>

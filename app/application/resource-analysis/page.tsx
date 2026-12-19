@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ResourceAnalysisClient } from "@/components/application/resource-analysis-client";
 import { PageShell } from "@/components/layout/page-shell";
-import { applicationPages, navigation } from "@/lib/routes";
+import { applicationPages, kindergarten } from "@/lib/routes";
 
 const title = applicationPages[0].label;
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function ResourceAnalysisPage() {
     <PageShell
       title={title}
       description="选择一个示范概念，对照实物与字形，查看已有材料、指标和缺失项。"
-      parent={navigation[3]}
+      parent={kindergarten}
       status="simulated"
     >
       <Suspense fallback={<section className="panel text-sm text-secondary">正在加载资源分析体验…</section>}>

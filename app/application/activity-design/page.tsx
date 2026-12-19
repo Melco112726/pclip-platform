@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ActivityDesignClient } from "@/components/application/activity-design-client";
 import { PageShell } from "@/components/layout/page-shell";
-import { applicationPages, navigation } from "@/lib/routes";
+import { applicationPages, kindergarten } from "@/lib/routes";
 
 const title = applicationPages[1].label;
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function ActivityDesignPage() {
     <PageShell
       title={title}
       description="选择年龄段、教学场景、活动时长和学习目标，查看对应的活动方案。"
-      parent={navigation[3]}
+      parent={kindergarten}
       status="simulated"
     >
       <Suspense fallback={<section className="panel text-sm text-secondary">正在加载活动设计参数…</section>}>

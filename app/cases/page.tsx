@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EvaluationTabs, PageShell } from "@/components/layout/page-shell";
 import { MissingValue, StatusBadge } from "@/components/status/status";
-import { navigation, resourceHref } from "@/lib/routes";
+import { resourceHref, testSet } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "应用案例",
@@ -36,7 +36,7 @@ export default function CasesPage() {
     <PageShell
       title="应用案例"
       description="同一组字卡，在幼儿园、家里和博物馆可以怎样使用？"
-      parent={navigation[1]}
+      parent={testSet}
       status="planned"
     >
       {/* 顶部二级切换 */}

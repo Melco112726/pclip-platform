@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LearningReportClient } from "@/components/application/learning-report-client";
 import { PageShell } from "@/components/layout/page-shell";
-import { applicationPages, navigation } from "@/lib/routes";
+import { applicationPages, kindergarten } from "@/lib/routes";
 
 const title = applicationPages[3].label;
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function LearningReportPage() {
     <PageShell
       title={title}
       description="查看本次匿名作答或载入示例报告，了解前测、过程与后测记录，以及可参考的教学建议。"
-      parent={navigation[3]}
+      parent={kindergarten}
       status="simulated"
     >
       <Suspense fallback={<section className="panel text-sm text-secondary">正在准备学习表现报告…</section>}>

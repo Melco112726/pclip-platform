@@ -36,7 +36,7 @@ import {
   scriptLabels,
   sourceTypeLabels,
 } from "@/lib/data/vocabulary";
-import { navigation } from "@/lib/routes";
+import { testSet } from "@/lib/routes";
 import type { IndicatorKind } from "@/types/domain";
 
 type ResourcePageProps = { params: Promise<{ resourceId: string }> };
@@ -152,7 +152,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
         concept.description ??
         "四图按同一对象并列展示。点击图像可查看大图、来源与版本。"
       }
-      parent={navigation[1]}
+      parent={testSet}
       status={concept.dataStatus}
     >
       <nav className="detail-index" aria-label="概念详情目录"><a href="#comparison-title">四图对照</a><a href="#object-meta-heading">基本信息</a><a href="#mapping-title">概念对应</a><a href="#metrics-section-title">三类指标</a><a href="#sources-heading">来源与审核</a></nav>

@@ -2,7 +2,6 @@ import { PageShell } from "@/components/layout/page-shell";
 import { MetricExplorer } from "@/components/metrics/metric-explorer";
 import { data, getIndicatorMethodology } from "@/lib/data";
 import { indicatorLabels } from "@/lib/data/vocabulary";
-import { navigation } from "@/lib/routes";
 import type { IndicatorKind } from "@/types/domain";
 
 const pageDescriptions: Record<IndicatorKind, string> = {
