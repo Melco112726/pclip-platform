@@ -10,56 +10,53 @@ import { dataStatusLabels } from "@/lib/data/vocabulary";
 import "./home.css";
 
 const activities = [
-  [
-    "主题墙",
-    "在丰收的田野里找甲骨文",
-    "从稻田找到池塘。哪一张字卡，最像穿过田野的小河？",
-    "/application/#game",
-  ],
-  [
-    "同伴游戏",
-    "谁和谁是一对？",
-    "两人一组，一人选字卡，另一人找出相配的图片。",
-    "/application/#assessment",
-  ],
-  [
-    "白板绘画",
-    "画在小白板上的字",
-    "画一条弯弯的线，再在两旁添上几滴水珠。你想到了哪个字？",
-    "/application/#activity",
-  ],
-];
+  {
+    kind: "主题墙",
+    title: "在丰收的田野里找甲骨文",
+    body: "从田野找到池塘，看看「土」「水」和「鱼」的字卡分别藏在哪里。",
+    href: "/application/#game",
+    photo: "/assets/classroom/harvest.jpg",
+    alt: "丰收主题墙的池塘下方挂着土、水、鱼的字卡",
+    width: 1148,
+    height: 736,
+  },
+  {
+    kind: "同伴游戏",
+    title: "谁和谁是一对？",
+    body: "两人一组，一人选字卡，另一人找出相配的图片。",
+    href: "/application/#assessment",
+    photo: "/assets/classroom/pairing.jpg",
+    alt: "两只手分别指向桌上的甲骨文字卡和实物图片",
+    width: 748,
+    height: 528,
+  },
+  {
+    kind: "幼儿作品",
+    title: "画在小白板上的字",
+    body: "画一条弯弯的线，再在两旁添上几滴水珠。你还能认出哪些字？",
+    href: "/application/#activity",
+    photo: "/assets/classroom/drawings.jpg",
+    alt: "小白板上用黑笔画着水、田、鱼等字形",
+    width: 1312,
+    height: 926,
+  },
+] as const;
 
 function Classroom() {
-  const illustrations = [
-    <img
-      key="field"
-      loading="lazy"
-      src={assetPath("/assets/illustrations/field.webp")}
-      alt="秋日主题墙示意图，小河穿过稻田流向池塘"
-      width={1536}
-      height={1024}
-    />,
-    <div className="card-table" key="match" aria-hidden>
-      {gameCards.map((card) => (
-        <img key={card.label} src={card.src} loading="lazy" alt="" />
-      ))}
-    </div>,
-    <div className="drawing-board" key="draw" aria-hidden>
-      <span>
-        <img src={materialImage("drawing.webp")} alt="" loading="lazy" />
-        <img src={materialImage("oracle.webp")} alt="" loading="lazy" />
-      </span>
-    </div>,
-  ];
   return (
     <section className="site-container home-class tape">
       <h2 className="paper-heading">幼儿园里的甲骨文</h2>
-      <p className="paper-note">课堂情境示意</p>
       <div className="classroom-activities">
-        {activities.map(([kind, title, body, href], i) => (
+        {activities.map(({ kind, title, body, href, photo, alt, width, height }) => (
           <article key={kind}>
-            <div className="activity-art">{illustrations[i]}</div>
+            <img
+              className="activity-art"
+              src={assetPath(photo)}
+              alt={alt}
+              width={width}
+              height={height}
+              loading="lazy"
+            />
             <div>
               <small>{kind}</small>
               <h3>
@@ -89,11 +86,11 @@ export default function HomePage() {
       <header className="home-hero">
         <img
           className="hero-scene"
-          src={assetPath("/assets/illustrations/classroom.webp")}
-          alt="教学情境插画，两个孩子在白板前观察弯曲的水流和水滴"
+          src={assetPath("/assets/classroom/whiteboard.jpg")}
+          alt="两个孩子背对镜头，正在白板前对照图卡观察和描画字形"
           fetchPriority="high"
-          width={2079}
-          height={756}
+          width={1314}
+          height={840}
         />
         <div className="site-wide">
           <Featured />

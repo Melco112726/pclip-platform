@@ -19,7 +19,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 48%;
+  object-position: center 38%;
 }
 .home-featured {
   --tag-width: clamp(44px, 3.7vw, 58px);
@@ -407,9 +407,6 @@
 .home-class h2 {
   color: var(--color-ink);
 }
-.home-class > .paper-note {
-  margin-top: 5px;
-}
 .classroom-activities {
   display: grid;
   grid-template-columns: 42% 1fr;
@@ -427,18 +424,12 @@
   gap: clamp(14px, 1.7vw, 25px);
 }
 .activity-art {
-  overflow: hidden;
-  position: relative;
-  aspect-ratio: 1.42;
+  display: block;
+  width: 100%;
+  height: auto;
   background: #f3ebdf;
 }
-.activity-art > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .classroom-activities article:first-child .activity-art {
-  aspect-ratio: 1.55;
   margin-bottom: 15px;
 }
 .classroom-activities .go {
@@ -453,61 +444,6 @@
   margin-top: 0.5em;
   text-wrap: balance;
   max-width: 21em;
-}
-.card-table,
-.drawing-board {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background:
-    repeating-linear-gradient(4deg, #eed9ba50 2px, transparent 2px 17px),
-    linear-gradient(125deg, #dfcbaa, #f4e3c8 56%, #e7cda4);
-}
-.card-table img {
-  width: 42%;
-  box-shadow: 2px 4px 9px #30161240;
-  background: white;
-  border: 3px solid white;
-  transform: translateY(-10%) rotate(-12deg);
-}
-.card-table img + img {
-  margin-left: -20%;
-  transform: translateY(5%) rotate(2deg);
-}
-.card-table img:last-child {
-  transform: translateY(15%) rotate(14deg);
-}
-.drawing-board {
-  background: #b9c7b4;
-}
-.drawing-board span {
-  background: #fffef9;
-  box-shadow: 0 4px 7px #54370a2c;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  transform: rotate(-5deg);
-  width: 85%;
-  height: 75%;
-  border: 7px solid #d6953a;
-  border-radius: 9px;
-}
-.drawing-board img {
-  width: 42%;
-  mix-blend-mode: multiply;
-}
-.drawing-board span::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  right: 11%;
-  width: 32%;
-  height: 7px;
-  transform: rotate(3deg);
-  border-radius: 2px;
-  background: linear-gradient(90deg, #92233d 25%, #ded7ce 25% 90%, #763145 90%);
 }
 .home-class .field-art {
   position: absolute;
@@ -551,7 +487,7 @@ body:has(.home-page) .site-footer > .wave {
   .hero-scene {
     position: relative;
     height: clamp(208px, 64vw, 420px);
-    object-position: 95% center;
+    object-position: center;
   }
   .home-hero {
     background: transparent;
@@ -625,7 +561,6 @@ body:has(.home-page) .site-footer > .wave {
   }
   .classroom-activities article + article .activity-art {
     margin-bottom: 13px;
-    aspect-ratio: 1.65;
   }
   .book-copy {
     --inset: 30px;
@@ -800,7 +735,6 @@ body:has(.home-page) .site-footer > .wave {
     gap: 13px;
   }
   .classroom-activities article + article .activity-art {
-    aspect-ratio: 1/1;
     margin: 0;
   }
   .classroom-activities .go {
@@ -811,13 +745,6 @@ body:has(.home-page) .site-footer > .wave {
   }
   .classroom-activities .go svg {
     display: none;
-  }
-  .drawing-board span {
-    height: 55%;
-    border-width: 4px;
-  }
-  .card-table img {
-    border-width: 2px;
   }
   .home-class > .btn-primary {
     min-width: 60%;
